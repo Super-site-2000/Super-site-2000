@@ -4,29 +4,100 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mapa Interativo — CCS 2027</title>
-  <meta name="description" content="Mapa interativo dos polos da Universidade Politécnica de Lisboa." />
+  <meta name="description" content="Mapa interativo das escolas e campus da Universidade Politécnica de Lisboa, transportes públicos e pontos sustentáveis." />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body class="bg-blush text-obsidian font-sans">
+
   <main id="main-content">
-    <section class="bg-obsidian text-white py-16 md:py-20">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
+
+    <!-- ════════════════════════════════════════════════════
+         HEADER BAND — Dark Obsidian (#06070E)
+         ════════════════════════════════════════════════════ -->
+    <section class="bg-obsidian text-white relative overflow-hidden py-12 md:py-16">
+      <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <span class="eyebrow text-mint mb-3 block">Mapa Interativo</span>
-        <h1 class="display-h2 text-white mb-4">Mapa dos Polos UPL</h1>
-        <p class="text-white/60 text-lg max-w-2xl mx-auto">
-          Explore todos os polos da Universidade Politécnica de Lisboa, estações de Metro, docas GIRA e pontos de alimentação sustentável.
+        <h1 class="display-h2 text-white mb-3">Mapa das Escolas e Campus da UPL</h1>
+        <p class="text-white/65 text-base md:text-lg max-w-2xl leading-relaxed">
+          Explore todas as escolas da Universidade Politécnica de Lisboa, ligações de Metro, Comboio (CP) e Carris,
+          e pontos de água e alimentação sustentável.
         </p>
       </div>
     </section>
-    <section class="light-section bg-blush py-16 md:py-24">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-        <p class="text-obsidian/60 text-lg">Mapa interativo em construção — brevemente disponível.</p>
+
+    <!-- ════════════════════════════════════════════════════
+         INTERACTIVE MAP WORKSPACE — Blush (#F3E8EE)
+         ════════════════════════════════════════════════════ -->
+    <section class="light-section bg-blush py-8 md:py-12">
+      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+
+        <!-- Category Filters + Controls Bar -->
+        <div class="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div id="map-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar locais por categoria">
+            <!-- Preenchido via src/pages/mapa.js -->
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="location-count" class="rounded-full bg-lavender border border-[rgba(6,7,14,0.12)] px-3.5 py-1.5 text-xs font-semibold text-obsidian">
+              0 locais
+            </span>
+            <button type="button" id="reset-map-btn"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(6,7,14,0.16)] bg-white px-4 py-2 text-xs font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Centrar Mapa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Split View: Map top on mobile / right 62% on desktop; List bottom on mobile / left 38% on desktop -->
+        <div class="flex flex-col lg:flex-row gap-5 items-stretch">
+
+          <!-- Leaflet Map Container -->
+          <div id="map-wrapper"
+            class="order-1 lg:order-2 w-full lg:w-[62%] h-[55vh] min-h-[340px] lg:h-[70vh] relative rounded-lg overflow-hidden border border-[rgba(6,7,14,0.16)] bg-white shadow-sm">
+            <div id="upl-map" class="w-full h-full" aria-label="Mapa interativo de Lisboa com as escolas da UPL e transportes públicos"></div>
+
+            <!-- Scroll-hijack prevention subtle status pill -->
+            <div id="map-zoom-hint"
+              class="pointer-events-none absolute top-3 right-3 z-[400] max-w-[calc(100%-4.5rem)] inline-flex items-center gap-2 rounded-full bg-obsidian/90 px-3.5 py-2 text-xs font-medium text-white shadow-md border border-white/15 backdrop-blur-sm">
+              <svg class="w-3.5 h-3.5 text-mint shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+              <span id="map-zoom-hint-text" class="truncate">Clique no mapa para ativar zoom</span>
+            </div>
+          </div>
+
+          <!-- Scrollable Location List -->
+          <div id="location-list"
+            class="order-2 lg:order-1 w-full lg:w-[38%] lg:h-[70vh] lg:overflow-y-auto space-y-3 lg:pr-1"
+            role="region"
+            aria-label="Lista de locais no mapa">
+            <!-- Preenchido via src/pages/mapa.js -->
+          </div>
+
+        </div>
+
+        <!-- Compact Legend -->
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-[rgba(6,7,14,0.12)] bg-white px-4 py-3 text-xs text-obsidian/80">
+          <span class="font-semibold text-obsidian uppercase tracking-wider text-[11px]">Legenda:</span>
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-block h-3.5 w-3.5 rounded bg-forest border border-white shadow-xs" aria-hidden="true"></span>
+            Escolas &amp; Auditórios UPL
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-block h-3.5 w-3.5 rounded-full bg-obsidian border border-white shadow-xs" aria-hidden="true"></span>
+            Metro, Comboio (CP) &amp; Carris
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-block h-3.5 w-3.5 rounded-full bg-lavender border-2 border-forest shadow-xs" aria-hidden="true"></span>
+            Água &amp; Alimentação Sustentável
+          </span>
+        </div>
+
       </div>
     </section>
+
   </main>
-  <script type="module">
-    import { initLayout } from '/src/components/layout.js';
-    initLayout();
-  </script>
+
+  <script type="module" src="/src/pages/mapa.js"></script>
 </body>
 </html>

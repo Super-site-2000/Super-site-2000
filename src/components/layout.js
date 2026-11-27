@@ -1,25 +1,10 @@
 /**
- * Layout partilhado — Navbar + Footer
- * Injeta skip-link, barra de navegação sticky e rodapé institucional em todas as páginas.
- * Usa inline SVGs para todos os ícones (Lucide 2px stroke).
+ * Layout partilhado — Navbar + Modal de Alertas + Footer
+ * Injeta skip-link, barra de navegação sticky, modal de subscrição de alertas e rodapé institucional em todas as páginas.
  */
+import { icon } from './icons.js';
 
-// ── Inline SVG icons (Lucide, 24×24 viewBox, 2px stroke) ──
-const ICONS = {
-  leaf: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 20 .5 20 .5s-1.5 5-4 8.5c-2.5 3.5-5 5-5 5"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
-  'arrow-right': `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
-  menu: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`,
-  x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
-};
-
-/**
- * Returns an inline SVG string for a given icon name and CSS classes.
- */
-function icon(name, classes = '') {
-  const svg = ICONS[name] || '';
-  if (!svg) return '';
-  return svg.replace('<svg ', `<svg class="${classes}" `);
-}
+const STORAGE_KEY = 'ccs2027_alerts_subscription';
 
 const NAV_ITEMS = [
   { href: '/index.html', label: 'Início', page: 'index' },
@@ -27,6 +12,24 @@ const NAV_ITEMS = [
   { href: '/programa.html', label: 'Programa', page: 'programa' },
   { href: '/projetos.html', label: 'Projetos', page: 'projetos' },
   { href: '/guia.html', label: 'Guia', page: 'guia' },
+];
+
+const ALERT_TOPICS = [
+  {
+    id: 'programa',
+    label: 'Alterações de Programa',
+    description: 'Mudanças de sala, horários e novos oradores convidados.',
+  },
+  {
+    id: 'ecocampus',
+    label: 'Novos Projetos EcoCampus',
+    description: 'Publicação de pósteres e iniciativas do Eco-Politécnico de Lisboa.',
+  },
+  {
+    id: 'mobilidade',
+    label: 'Avisos de Mobilidade & Campus',
+    description: 'Recomendações de Metro, Comboio, Carris e acessos às escolas da UPL.',
+  },
 ];
 
 /**
@@ -37,6 +40,40 @@ function getActivePage() {
   if (path === '/' || path.endsWith('index.html')) return 'index';
   const match = path.match(/(\w+)\.html/);
   return match ? match[1] : 'index';
+}
+
+/**
+ * Lê subscrição guardada no localStorage
+ */
+function loadSubscription() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Guarda subscrição no localStorage
+ */
+function saveSubscription(data) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // Ignore storage errors in private browsing
+  }
+}
+
+/**
+ * Remove subscrição do localStorage
+ */
+function clearSubscription() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 /**
@@ -51,9 +88,335 @@ function renderSkipLink() {
 }
 
 /**
+ * Renderiza e gere o Modal acessível "Receber Alertas"
+ */
+function createAlertsModal(onStateChange) {
+  const overlay = document.createElement('div');
+  overlay.id = 'alerts-modal';
+  overlay.className =
+    'fixed inset-0 z-[120] hidden items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'alerts-modal-title');
+  overlay.setAttribute('aria-hidden', 'true');
+
+  const panel = document.createElement('div');
+  panel.className =
+    'light-section relative w-full max-w-md rounded-lg border border-[rgba(6,7,14,0.16)] bg-white text-obsidian shadow-2xl overflow-hidden';
+  overlay.appendChild(panel);
+
+  let previouslyFocused = null;
+  let isEditing = false;
+
+  function getFocusableElements() {
+    return Array.from(
+      panel.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+      )
+    );
+  }
+
+  function renderContent() {
+    const saved = loadSubscription();
+    const showConfirmation = Boolean(saved) && !isEditing;
+
+    if (showConfirmation) {
+      const selectedLabels = ALERT_TOPICS.filter(t => saved.preferences.includes(t.id)).map(
+        t => t.label
+      );
+
+      panel.innerHTML = `
+        <div class="flex items-start justify-between gap-4 border-b border-[rgba(6,7,14,0.1)] bg-blush px-6 py-5">
+          <div>
+            <span class="eyebrow text-forest block mb-1">Atualizações CCS 2027</span>
+            <h2 id="alerts-modal-title" class="text-xl font-bold text-obsidian leading-tight">
+              Alertas Ativos
+            </h2>
+          </div>
+          <button type="button" id="alerts-close-btn"
+            class="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-obsidian/70 hover:bg-white hover:text-obsidian transition cursor-pointer"
+            aria-label="Fechar janela de alertas">
+            ${icon('x', 'w-5 h-5')}
+          </button>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <div class="rounded-lg border border-forest/30 bg-lavender p-4 flex items-start gap-3">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest text-white">
+              ${icon('check', 'w-4 h-4')}
+            </span>
+            <div>
+              <p class="font-semibold text-obsidian text-sm">Subscrição confirmada!</p>
+              <p class="text-obsidian/80 text-sm mt-1">
+                Irá receber notificações da conferência em <strong class="text-obsidian break-all">${escapeHtml(saved.email)}</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow text-forest mb-2">Preferências selecionadas</p>
+            <ul class="space-y-1.5 list-none m-0 p-0">
+              ${selectedLabels
+                .map(
+                  label => `
+                <li class="flex items-center gap-2 text-sm text-obsidian/85">
+                  <span class="text-forest shrink-0">${icon('check-circle', 'w-4 h-4')}</span>
+                  <span>${escapeHtml(label)}</span>
+                </li>`
+                )
+                .join('')}
+            </ul>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="button" id="alerts-edit-btn"
+              class="flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(6,7,14,0.2)] bg-white px-5 py-2.5 text-sm font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">
+              Alterar preferências
+            </button>
+            <button type="button" id="alerts-done-btn"
+              class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer">
+              Concluir
+            </button>
+          </div>
+
+          <div class="border-t border-[rgba(6,7,14,0.1)] pt-4 text-center">
+            <button type="button" id="alerts-unsubscribe-btn"
+              class="inline-flex items-center justify-center px-3 py-2 text-xs font-semibold text-crimson hover:underline min-h-[44px] cursor-pointer">
+              Cancelar subscrição de alertas
+            </button>
+          </div>
+        </div>
+      `;
+
+      panel.querySelector('#alerts-close-btn').addEventListener('click', close);
+      panel.querySelector('#alerts-done-btn').addEventListener('click', close);
+      panel.querySelector('#alerts-edit-btn').addEventListener('click', () => {
+        isEditing = true;
+        renderContent();
+        const emailInput = panel.querySelector('#alerts-email');
+        if (emailInput) emailInput.focus();
+      });
+      panel.querySelector('#alerts-unsubscribe-btn').addEventListener('click', () => {
+        clearSubscription();
+        isEditing = false;
+        onStateChange(false);
+        renderContent();
+        const emailInput = panel.querySelector('#alerts-email');
+        if (emailInput) emailInput.focus();
+      });
+      return;
+    }
+
+    const defaultEmail = saved ? saved.email : '';
+    const defaultPrefs = saved ? saved.preferences : ['programa', 'ecocampus'];
+
+    panel.innerHTML = `
+      <div class="flex items-start justify-between gap-4 border-b border-[rgba(6,7,14,0.1)] bg-blush px-6 py-5">
+        <div>
+          <span class="eyebrow text-forest block mb-1">Notificações UPL</span>
+          <h2 id="alerts-modal-title" class="text-xl font-bold text-obsidian leading-tight">
+            Receber Alertas da Conferência
+          </h2>
+        </div>
+        <button type="button" id="alerts-close-btn"
+          class="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-obsidian/70 hover:bg-white hover:text-obsidian transition cursor-pointer"
+          aria-label="Fechar janela de alertas">
+          ${icon('x', 'w-5 h-5')}
+        </button>
+      </div>
+
+      <form id="alerts-form" class="p-6 space-y-5" novalidate>
+        <p class="text-sm text-obsidian/75 leading-relaxed">
+          Receba atualizações em tempo real sobre alterações de salas, novos projetos EcoCampus e informações úteis de mobilidade em Lisboa.
+        </p>
+
+        <div>
+          <label for="alerts-email" class="block text-sm font-semibold text-obsidian mb-1.5">
+            Endereço de e-mail
+          </label>
+          <input
+            id="alerts-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            value="${escapeHtml(defaultEmail)}"
+            placeholder="nome@upl.pt"
+            class="w-full min-h-[44px] rounded-lg border border-[rgba(6,7,14,0.2)] bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-obsidian/40 focus:border-forest focus:outline-none"
+          />
+          <p id="alerts-email-error" class="mt-1.5 hidden text-xs font-semibold text-crimson" role="alert"></p>
+        </div>
+
+        <fieldset class="border-0 m-0 p-0">
+          <legend class="text-sm font-semibold text-obsidian mb-2">Preferências de atualização</legend>
+          <div class="space-y-2">
+            ${ALERT_TOPICS.map(topic => {
+              const checked = defaultPrefs.includes(topic.id) ? 'checked' : '';
+              return `
+                <label class="flex items-start gap-3 rounded-lg border border-[rgba(6,7,14,0.12)] bg-lavender/60 p-3 min-h-[44px] cursor-pointer hover:border-forest transition">
+                  <input
+                    type="checkbox"
+                    name="topic"
+                    value="${topic.id}"
+                    ${checked}
+                    class="mt-0.5 h-5 w-5 shrink-0 rounded accent-forest cursor-pointer"
+                  />
+                  <span>
+                    <span class="block text-sm font-semibold text-obsidian leading-snug">${topic.label}</span>
+                    <span class="block text-xs text-obsidian/70 mt-0.5">${topic.description}</span>
+                  </span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+          <p id="alerts-topics-error" class="mt-1.5 hidden text-xs font-semibold text-crimson" role="alert"></p>
+        </fieldset>
+
+        <div class="flex items-center justify-end gap-3 pt-1">
+          <button type="button" id="alerts-cancel-btn"
+            class="inline-flex items-center justify-center rounded-full border border-[rgba(6,7,14,0.2)] bg-white px-5 py-2.5 text-sm font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-6 py-2.5 text-sm font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer">
+            ${icon('bell', 'w-4 h-4 shrink-0')}
+            Ativar Alertas
+          </button>
+        </div>
+      </form>
+    `;
+
+    panel.querySelector('#alerts-close-btn').addEventListener('click', close);
+    panel.querySelector('#alerts-cancel-btn').addEventListener('click', close);
+
+    const form = panel.querySelector('#alerts-form');
+    const emailInput = panel.querySelector('#alerts-email');
+    const emailError = panel.querySelector('#alerts-email-error');
+    const topicsError = panel.querySelector('#alerts-topics-error');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const selectedTopics = Array.from(form.querySelectorAll('input[name="topic"]:checked')).map(
+        el => el.value
+      );
+
+      let valid = true;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      if (!email) {
+        emailError.textContent = 'Introduza um endereço de e-mail para continuar.';
+        emailError.classList.remove('hidden');
+        emailInput.setAttribute('aria-invalid', 'true');
+        emailInput.setAttribute('aria-describedby', 'alerts-email-error');
+        valid = false;
+      } else if (!emailRegex.test(email)) {
+        emailError.textContent = 'O formato do e-mail é inválido (ex.: participante@upl.pt).';
+        emailError.classList.remove('hidden');
+        emailInput.setAttribute('aria-invalid', 'true');
+        emailInput.setAttribute('aria-describedby', 'alerts-email-error');
+        valid = false;
+      } else {
+        emailError.classList.add('hidden');
+        emailInput.removeAttribute('aria-invalid');
+        emailInput.removeAttribute('aria-describedby');
+      }
+
+      if (selectedTopics.length === 0) {
+        topicsError.textContent = 'Selecione pelo menos um tipo de atualização.';
+        topicsError.classList.remove('hidden');
+        valid = false;
+      } else {
+        topicsError.classList.add('hidden');
+      }
+
+      if (!valid) {
+        if (emailInput.getAttribute('aria-invalid') === 'true') {
+          emailInput.focus();
+        }
+        return;
+      }
+
+      saveSubscription({
+        email,
+        preferences: selectedTopics,
+        subscribedAt: new Date().toISOString(),
+      });
+      isEditing = false;
+      onStateChange(true);
+      renderContent();
+      const doneBtn = panel.querySelector('#alerts-done-btn');
+      if (doneBtn) doneBtn.focus();
+    });
+  }
+
+  function open() {
+    previouslyFocused = document.activeElement;
+    isEditing = false;
+    renderContent();
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    const firstTarget = panel.querySelector('#alerts-email') || panel.querySelector('#alerts-close-btn');
+    if (firstTarget) firstTarget.focus();
+  }
+
+  function close() {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+      previouslyFocused.focus();
+    }
+  }
+
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) close();
+  });
+
+  overlay.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = getFocusableElements();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  return { overlay, open, close };
+}
+
+/**
+ * Escapa HTML básico para prevenir injeção ao renderizar valores do utilizador
+ */
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+/**
  * Renderiza a Navbar sticky
  */
-function renderNavbar(activePage) {
+function renderNavbar(activePage, onOpenAlerts) {
   const header = document.createElement('header');
   header.className = 'sticky top-0 z-50 bg-obsidian border-b border-white/10';
   header.setAttribute('role', 'banner');
@@ -65,7 +428,7 @@ function renderNavbar(activePage) {
   // ── Logo ──
   const logoLink = document.createElement('a');
   logoLink.href = '/index.html';
-  logoLink.className = 'inline-flex items-center justify-center gap-2 text-white font-bold text-lg no-underline';
+  logoLink.className = 'inline-flex items-center justify-center gap-2 text-white font-bold text-lg no-underline min-h-[44px]';
   logoLink.setAttribute('aria-label', 'CCS 2027 — Página Inicial');
   logoLink.innerHTML = `
     ${icon('leaf', 'w-6 h-6 text-mint shrink-0')}
@@ -93,20 +456,23 @@ function renderNavbar(activePage) {
     desktopLinks.appendChild(li);
   });
 
-  // ── Desktop CTA ──
+  // ── Desktop CTA: Receber Alertas ──
   const ctaWrapper = document.createElement('div');
   ctaWrapper.className = 'hidden md:block';
-  const ctaBtn = document.createElement('a');
-  ctaBtn.href = '/mapa.html';
+  const ctaBtn = document.createElement('button');
+  ctaBtn.type = 'button';
   ctaBtn.className =
-    'inline-flex items-center justify-center gap-2 rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-obsidian hover:brightness-110 transition no-underline min-h-[44px]';
-  ctaBtn.innerHTML = `Explorar Mapa ${icon('arrow-right', 'w-4 h-4 shrink-0')}`;
+    'inline-flex items-center justify-center gap-2 rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer';
+  ctaBtn.setAttribute('aria-haspopup', 'dialog');
+  ctaBtn.innerHTML = `${icon('bell', 'w-4 h-4 shrink-0')} <span>Receber Alertas</span>`;
+  ctaBtn.addEventListener('click', onOpenAlerts);
   ctaWrapper.appendChild(ctaBtn);
 
   // ── Mobile hamburger ──
   const hamburger = document.createElement('button');
+  hamburger.type = 'button';
   hamburger.className =
-    'md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-white hover:bg-white/10 transition';
+    'md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-white hover:bg-white/10 transition cursor-pointer';
   hamburger.setAttribute('aria-label', 'Abrir menu de navegação');
   hamburger.setAttribute('aria-expanded', 'false');
   hamburger.setAttribute('aria-controls', 'mobile-menu');
@@ -120,8 +486,9 @@ function renderNavbar(activePage) {
   drawer.setAttribute('aria-hidden', 'true');
 
   const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
   closeBtn.className =
-    'absolute top-4 right-4 inline-flex items-center justify-center w-11 h-11 rounded-lg text-white hover:bg-white/10 transition';
+    'absolute top-4 right-4 inline-flex items-center justify-center w-11 h-11 rounded-lg text-white hover:bg-white/10 transition cursor-pointer';
   closeBtn.setAttribute('aria-label', 'Fechar menu de navegação');
   closeBtn.innerHTML = icon('x', 'w-6 h-6');
 
@@ -145,11 +512,16 @@ function renderNavbar(activePage) {
     mobileLinks.appendChild(li);
   });
 
-  const mobileCta = document.createElement('a');
-  mobileCta.href = '/mapa.html';
+  const mobileCta = document.createElement('button');
+  mobileCta.type = 'button';
   mobileCta.className =
-    'mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-mint px-8 py-3 text-lg font-semibold text-obsidian hover:brightness-110 transition no-underline min-h-[44px]';
-  mobileCta.innerHTML = `Explorar Mapa ${icon('arrow-right', 'w-5 h-5 shrink-0')}`;
+    'mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-mint px-8 py-3 text-lg font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer';
+  mobileCta.setAttribute('aria-haspopup', 'dialog');
+  mobileCta.innerHTML = `${icon('bell', 'w-5 h-5 shrink-0')} <span>Receber Alertas</span>`;
+  mobileCta.addEventListener('click', () => {
+    closeDrawer(false);
+    onOpenAlerts();
+  });
 
   drawer.appendChild(closeBtn);
   drawer.appendChild(mobileLinks);
@@ -165,19 +537,19 @@ function renderNavbar(activePage) {
     closeBtn.focus();
   }
 
-  function closeDrawer() {
+  function closeDrawer(restoreFocus = true) {
     drawer.classList.add('opacity-0', 'pointer-events-none');
     drawer.classList.remove('opacity-100', 'pointer-events-auto');
     drawer.setAttribute('aria-hidden', 'true');
     hamburger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    hamburger.focus();
+    if (restoreFocus) hamburger.focus();
   }
 
   hamburger.addEventListener('click', openDrawer);
-  closeBtn.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', () => closeDrawer(true));
   drawer.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'Escape') closeDrawer(true);
   });
 
   // ── Assemble nav ──
@@ -188,7 +560,7 @@ function renderNavbar(activePage) {
 
   header.appendChild(nav);
 
-  return { header, drawer };
+  return { header, drawer, ctaBtn, mobileCta };
 }
 
 /**
@@ -249,26 +621,36 @@ function renderFooter() {
 }
 
 /**
- * Inicializa o layout: skip-link, navbar e footer
+ * Inicializa o layout: skip-link, navbar, modal de alertas e footer
  * Chamar no início de cada página
  */
 export function initLayout() {
   const activePage = getActivePage();
   const body = document.body;
 
-  // Skip link
+  let ctaRefs = [];
+  function updateSubscriptionBadges(subscribed) {
+    ctaRefs.forEach(btn => {
+      btn.setAttribute('data-subscribed', subscribed ? 'true' : 'false');
+    });
+  }
+
+  const modal = createAlertsModal(updateSubscriptionBadges);
+  const { header, drawer, ctaBtn, mobileCta } = renderNavbar(activePage, modal.open);
+  ctaRefs = [ctaBtn, mobileCta];
+  updateSubscriptionBadges(Boolean(loadSubscription()));
+
+  // Ordem no DOM: skip-link -> header -> main -> footer -> drawer -> modal
+  body.prepend(header);
   body.prepend(renderSkipLink());
 
-  // Navbar + drawer
-  const { header, drawer } = renderNavbar(activePage);
-  body.prepend(header);
-  body.appendChild(drawer);
-
-  // Footer — inserir antes do drawer (que está no fim)
   const main = document.querySelector('main') || document.querySelector('#main-content');
   if (main && main.nextSibling) {
     body.insertBefore(renderFooter(), main.nextSibling);
   } else {
-    body.insertBefore(renderFooter(), drawer);
+    body.appendChild(renderFooter());
   }
+
+  body.appendChild(drawer);
+  body.appendChild(modal.overlay);
 }

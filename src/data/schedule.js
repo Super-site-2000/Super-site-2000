@@ -130,13 +130,13 @@ export const sessions = [
     day: 'dia2',
     time: '09:30',
     duration: '1h',
-    title: 'Painel: Mobilidade Sustentável — Ligar os Polos UPL sem Carbono',
+    title: 'Painel: Mobilidade Sustentável — Ligar os Campus da UPL sem Carbono',
     speaker: 'Eng. Pedro Rodrigues, Câmara Municipal de Lisboa & UPL',
     location: 'ISEL — Auditório A',
     locationId: 'isel',
     axis: 'mobility',
     description:
-      'Plano de mobilidade inter-campus da UPL: ciclovias dedicadas, parcerias com GIRA e Carris, shuttle elétrico piloto entre Benfica e Chelas, e incentivos ao transporte público para estudantes e docentes.',
+      'Plano de mobilidade inter-campus da UPL: ciclovias dedicadas, parcerias com o Metro de Lisboa, CP e Carris, shuttle elétrico piloto entre Benfica e Chelas, e incentivos ao transporte público para estudantes e docentes.',
   },
   {
     id: 's10',

@@ -11,7 +11,7 @@ export const projects = [
     school: 'ISEL',
     partner: 'ADENE — Agência para a Energia',
     summary:
-      'Instalação de 480 painéis fotovoltaicos nos telhados do ISEL e da ESCS, com capacidade total de 210 kWp. Sistema de autoconsumo coletivo que cobre 38% das necessidades energéticas dos dois polos.',
+      'Instalação de 480 painéis fotovoltaicos nos telhados do ISEL e da ESCS, com capacidade total de 210 kWp. Sistema de autoconsumo coletivo que cobre 38% das necessidades energéticas dos dois campus.',
     impact: [
       { label: 'Capacidade instalada', value: '210 kWp' },
       { label: 'Redução de CO₂/ano', value: '– 92 ton' },
@@ -28,7 +28,7 @@ export const projects = [
     school: 'ISEL',
     partner: 'EPAL — Empresa Portuguesa das Águas Livres',
     summary:
-      'Rede de sensores IoT para monitorização do consumo hídrico em tempo real nos 5 polos da UPL. Deteção automática de fugas e otimização da rega dos espaços verdes com recurso a dados meteorológicos.',
+      'Rede de sensores IoT para monitorização do consumo hídrico em tempo real nos campus da UPL. Deteção automática de fugas e otimização da rega dos espaços verdes com recurso a dados meteorológicos.',
     impact: [
       { label: 'Redução de consumo', value: '– 28%' },
       { label: 'Fugas detetadas', value: '14 em 6 meses' },
@@ -74,20 +74,20 @@ export const projects = [
   },
   {
     id: 'p05',
-    title: 'PedalaUPL — Mobilidade Ciclável Inter-Campus',
+    title: 'MoveUPL — Mobilidade Sustentável Inter-Campus',
     axis: 'mobility',
     school: 'UPL (transversal)',
-    partner: 'Câmara Municipal de Lisboa / GIRA',
+    partner: 'Metro de Lisboa · Carris · CP',
     summary:
-      'Programa de incentivo à mobilidade ciclável com 6 novas docas GIRA junto aos campus, 120 bicicletas dedicadas, estacionamento coberto e duches para ciclistas. App de registo de km e cálculo de CO₂ evitado.',
+      'Programa de incentivo ao transporte público e mobilidade ativa entre as escolas da UPL, com passes intermodais subsidiados, ligação direta por Metro e Carris e estacionamento coberto para bicicletas.',
     impact: [
-      { label: 'Viagens registadas/mês', value: '3.200' },
+      { label: 'Deslocações verdes/mês', value: '3.200' },
       { label: 'CO₂ evitado/ano', value: '– 18 ton' },
-      { label: 'Novas docas GIRA', value: '6' },
+      { label: 'Linhas interligadas', value: '6' },
     ],
     ods: [11, 13, 3],
     objectives:
-      'Reduzir o uso do automóvel nas deslocações inter-campus, melhorar a saúde e bem-estar da comunidade académica e integrar a mobilidade ativa na cultura institucional da UPL.',
+      'Reduzir o uso do automóvel nas deslocações entre campus, melhorar a saúde da comunidade académica e integrar o transporte público na cultura institucional da UPL.',
   },
   {
     id: 'p06',
@@ -113,7 +113,7 @@ export const projects = [
     school: 'UPL (transversal)',
     partner: 'Rede Campus Sustentável / UI GreenMetric',
     summary:
-      'Plano estratégico integrado para atingir a neutralidade carbónica em todos os polos da UPL até 2035: auditoria energética completa, roadmap de descarbonização, sistema MRV e relatório anual de progresso.',
+      'Plano estratégico integrado para atingir a neutralidade carbónica em todos os campus da UPL até 2035: auditoria energética completa, roadmap de descarbonização, sistema MRV e relatório anual de progresso.',
     impact: [
       { label: 'Meta de redução', value: '– 100% até 2035' },
       { label: 'Escolas envolvidas', value: '8' },

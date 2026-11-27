@@ -1,7 +1,7 @@
-@import "tailwindcss";
-
-/* ── Google Fonts ── */
+/* ── Google Fonts (must precede @import "tailwindcss" so CSS @import stays at top) ── */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
 
 /* ── Theme Tokens ── */
 @theme {
@@ -121,4 +121,89 @@ img {
 .hero-dot-grid {
   background-image: radial-gradient(circle, rgba(172, 243, 157, 0.07) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+/* ── Custom Leaflet Markers & Popups ── */
+.ccs-map-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.ccs-map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(6, 7, 14, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ccs-map-pin--campus {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  background-color: var(--color-forest);
+  color: var(--color-mint);
+}
+
+.ccs-map-pin--mobility {
+  border-radius: 9999px;
+  background-color: var(--color-obsidian);
+  color: var(--color-mint);
+}
+
+.ccs-map-pin--food {
+  border-radius: 9999px;
+  background-color: var(--color-lavender);
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+
+.ccs-map-pin--active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 4px var(--color-mint), 0 8px 20px rgba(6, 7, 14, 0.4);
+}
+
+.ccs-leaflet-popup .leaflet-popup-content-wrapper {
+  border-radius: 0.5rem;
+  border: 1px solid rgba(6, 7, 14, 0.14);
+  box-shadow: 0 12px 30px rgba(6, 7, 14, 0.18);
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-obsidian);
+}
+
+.ccs-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: 270px !important;
+  line-height: 1.5;
+}
+
+.ccs-leaflet-popup .leaflet-popup-close-button {
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  color: var(--color-obsidian);
+  font-size: 18px;
+}
+
+.ccs-leaflet-popup .leaflet-popup-close-button:hover {
+  background-color: var(--color-blush);
+}
+
+.leaflet-container a.ccs-popup-cta {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.leaflet-container a.ccs-popup-cta:hover {
+  color: #ffffff;
+  filter: brightness(1.1);
 }
