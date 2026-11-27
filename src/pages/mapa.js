@@ -1,6 +1,6 @@
 /**
  * Mapa Interativo das Escolas e Campus da UPL — CCS 2027
- * Leaflet.js com CartoDB Positron, marcadores personalizados, filtros sincronizados
+ * Leaflet.js com OpenStreetMap, marcadores personalizados, filtros sincronizados
  * e proteção contra scroll-hijack.
  */
 import L from 'leaflet';
@@ -31,7 +31,7 @@ const zoomHintText = document.getElementById('map-zoom-hint-text');
 const sessionById = new Map(sessions.map(s => [s.id, s]));
 
 // ── Initialize Leaflet Map (scrollWheelZoom disabled by default) ──
-const LISBON_CENTER = [38.7585, -9.148];
+const LISBON_CENTER = [38.760, -9.146];
 const map = L.map(mapEl, {
   center: LISBON_CENTER,
   zoom: 13,
@@ -39,10 +39,9 @@ const map = L.map(mapEl, {
   zoomControl: true,
 });
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  subdomains: 'abcd',
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom: 19,
 }).addTo(map);
 
@@ -120,7 +119,21 @@ function buildPopupHtml(loc) {
         ? 'bg-obsidian text-white'
         : 'bg-lavender text-forest border border-forest/30';
 
-  const sessionsHtml =
+  const gpsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    `${loc.lat},${loc.lng}`
+  )}&travelmode=transit`;
+
+  const gpsButtonHtml = `
+    <a href="${gpsUrl}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="ccs-popup-gps inline-flex items-center justify-center gap-1.5 w-full rounded-full border border-forest/30 bg-white px-4 py-2 text-xs font-semibold text-forest hover:bg-lavender transition min-h-[44px]">
+      ${icon('navigation', 'w-3.5 h-3.5 shrink-0')}
+      <span>Como chegar (GPS)</span>
+    </a>
+  `;
+
+  const actionsHtml =
     locSessions.length > 0
       ? `
       <div class="mt-3 pt-3 border-t border-[rgba(6,7,14,0.1)]">
@@ -137,22 +150,36 @@ function buildPopupHtml(loc) {
             )
             .join('')}
         </ul>
-        <a href="/programa.html?local=${encodeURIComponent(loc.id)}"
-          class="ccs-popup-cta inline-flex items-center justify-center gap-1.5 w-full rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white min-h-[44px] transition">
-          <span>Ver sessões no Programa</span>
-          ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
-        </a>
+        <div class="space-y-2">
+          <a href="/programa.html?local=${encodeURIComponent(loc.id)}"
+            class="ccs-popup-cta inline-flex items-center justify-center gap-1.5 w-full rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white min-h-[44px] transition">
+            <span>Ver sessões no Programa</span>
+            ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
+          </a>
+          ${gpsButtonHtml}
+        </div>
       </div>`
       : loc.category === 'campus'
         ? `
-      <div class="mt-3 pt-3 border-t border-[rgba(6,7,14,0.1)]">
+      <div class="mt-3 pt-3 border-t border-[rgba(6,7,14,0.1)] space-y-2">
         <a href="/programa.html"
           class="ccs-popup-cta inline-flex items-center justify-center gap-1.5 w-full rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white min-h-[44px] transition">
           <span>Consultar Programa</span>
           ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
         </a>
+        ${gpsButtonHtml}
       </div>`
-        : '';
+        : `
+      <div class="mt-3 pt-3 border-t border-[rgba(6,7,14,0.1)]">
+        ${gpsButtonHtml}
+      </div>`;
+
+  const floorHtml = loc.floor
+    ? `<p class="text-xs font-medium text-obsidian/85 flex items-start gap-1.5 mb-2">
+        ${icon('layers', 'w-3.5 h-3.5 text-forest shrink-0 mt-0.5')}
+        <span><strong class="text-obsidian">Piso / Localização:</strong> ${escapeHtml(loc.floor)}</span>
+      </p>`
+    : '';
 
   return `
     <div class="p-4 font-sans text-obsidian">
@@ -160,13 +187,14 @@ function buildPopupHtml(loc) {
         ${escapeHtml(loc.badge || '')}
       </span>
       <h3 class="text-sm font-bold text-obsidian leading-snug mb-1">${escapeHtml(loc.name)}</h3>
-      <p class="text-xs font-medium text-forest mb-2">${escapeHtml(loc.address)}</p>
+      <p class="text-xs font-medium text-forest mb-1.5">${escapeHtml(loc.address)}</p>
+      ${floorHtml}
       <p class="text-xs text-obsidian/75 leading-relaxed mb-2">${escapeHtml(loc.description)}</p>
-      <p class="text-[11px] text-obsidian/65 flex items-center gap-1.5">
-        ${icon('accessibility', 'w-3.5 h-3.5 text-forest shrink-0')}
+      <p class="text-[11px] text-obsidian/65 flex items-start gap-1.5">
+        ${icon('accessibility', 'w-3.5 h-3.5 text-forest shrink-0 mt-0.5')}
         <span>${escapeHtml(loc.accessibility)}</span>
       </p>
-      ${sessionsHtml}
+      ${actionsHtml}
     </div>
   `;
 }
@@ -206,14 +234,17 @@ function renderFilters() {
 }
 
 /**
- * Atualiza destaques nos marcadores e cartões
+ * Atualiza destaques nos marcadores e cartões sem recriar os ícones DOM
  */
 function updateActiveStyles() {
   locations.forEach(loc => {
     const marker = markersById.get(loc.id);
     if (marker) {
       const isSelected = loc.id === activeLocationId;
-      marker.setIcon(createCustomDivIcon(loc, isSelected));
+      const pinEl = marker.getElement()?.querySelector('.ccs-map-pin');
+      if (pinEl) {
+        pinEl.classList.toggle('ccs-map-pin--active', isSelected);
+      }
       marker.setZIndexOffset(isSelected ? 1000 : 0);
     }
   });
@@ -237,7 +268,7 @@ function updateActiveStyles() {
 }
 
 /**
- * Seleciona um local: sincroniza cartão e marcador
+ * Seleciona um local: sincroniza cartão e marcador sem conflito de scroll
  */
 function selectLocation(locId, { flyToMarker = true, openPopup = true, scrollCard = false } = {}) {
   const loc = locations.find(item => item.id === locId);
@@ -249,21 +280,21 @@ function selectLocation(locId, { flyToMarker = true, openPopup = true, scrollCar
   const marker = markersById.get(locId);
   if (marker) {
     if (flyToMarker) {
-      map.flyTo([loc.lat, loc.lng], 16, { duration: 0.7 });
+      map.stop();
+      map.flyTo([loc.lat, loc.lng], 16, { duration: 0.65 });
     }
     if (openPopup) {
       marker.openPopup();
     }
   }
 
-  if (scrollCard) {
+  // Em desktop (lista rolável independente), deslocar apenas o contentor da lista
+  if (scrollCard && window.innerWidth >= 1024 && listEl.scrollHeight > listEl.clientHeight) {
     const targetCard = listEl.querySelector(`[data-location-id="${locId}"]`);
     if (targetCard) {
-      targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const offsetTop = targetCard.offsetTop - listEl.offsetTop - 12;
+      listEl.scrollTo({ top: Math.max(0, offsetTop), behavior: 'smooth' });
     }
-  } else if (window.innerWidth < 1024) {
-    // Em ecrãs móveis/tablet, assegurar que o mapa fica visível ao clicar num cartão
-    mapWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 }
 
@@ -274,6 +305,7 @@ function renderLocationsAndMarkers(fitToBounds = false) {
   const filtered = getFilteredLocations();
   countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'local' : 'locais'}`;
 
+  map.closePopup();
   markerLayer.clearLayers();
   markersById.clear();
   listEl.innerHTML = '';
@@ -290,6 +322,7 @@ function renderLocationsAndMarkers(fitToBounds = false) {
 
     marker.bindPopup(buildPopupHtml(loc), {
       maxWidth: 290,
+      autoPan: false,
       className: 'ccs-leaflet-popup',
     });
 
@@ -340,6 +373,14 @@ function renderLocationsAndMarkers(fitToBounds = false) {
             </div>
             <h3 class="text-sm font-bold text-obsidian leading-snug mb-1">${escapeHtml(loc.name)}</h3>
             <p class="text-xs font-medium text-forest mb-1.5">${escapeHtml(loc.address)}</p>
+            ${
+              loc.floor
+                ? `<p class="text-xs font-medium text-obsidian/85 flex items-start gap-1.5 mb-1.5">
+                    ${icon('layers', 'w-3.5 h-3.5 text-forest shrink-0 mt-0.5')}
+                    <span>${escapeHtml(loc.floor)}</span>
+                  </p>`
+                : ''
+            }
             <p class="text-xs text-obsidian/70 leading-relaxed">${escapeHtml(loc.description)}</p>
           </div>
         </div>
@@ -371,7 +412,7 @@ function renderLocationsAndMarkers(fitToBounds = false) {
   });
 
   if (fitToBounds && bounds.length > 0) {
-    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+    map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15 });
   }
 }
 
@@ -383,7 +424,7 @@ resetBtn.addEventListener('click', () => {
   const filtered = getFilteredLocations();
   if (filtered.length > 0) {
     const bounds = filtered.map(loc => [loc.lat, loc.lng]);
-    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+    map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15 });
   } else {
     map.setView(LISBON_CENTER, 13);
   }

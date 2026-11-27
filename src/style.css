@@ -1,6 +1,3 @@
-/* ── Google Fonts (must precede @import "tailwindcss" so CSS @import stays at top) ── */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
-
 @import "tailwindcss";
 
 /* ── Theme Tokens ── */
@@ -29,6 +26,7 @@ html {
   line-height: 1.6;
   color: var(--color-obsidian);
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -104,12 +102,46 @@ body {
 a,
 button {
   transition: color 0.15s ease, background-color 0.15s ease,
-    border-color 0.15s ease, opacity 0.15s ease;
+    border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Tactile press feedback on pill buttons & filters */
+button.rounded-full:active:not(:disabled),
+a.rounded-full:active {
+  transform: scale(0.98);
+}
+
+/* Navbar animated underline */
+.ccs-nav-link {
+  position: relative;
+}
+
+.ccs-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.35rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-mint);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-nav-link:hover::after,
+.ccs-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 /* ── Leaflet fixes ── */
 .leaflet-container {
   font-family: var(--font-sans) !important;
+}
+
+#upl-map .leaflet-tile-pane {
+  filter: saturate(0.28) contrast(0.95) brightness(1.03);
 }
 
 img {
@@ -162,8 +194,9 @@ img {
 }
 
 .ccs-map-pin--active {
-  transform: scale(1.18);
+  transform: scale(1.15);
   box-shadow: 0 0 0 4px var(--color-mint), 0 8px 20px rgba(6, 7, 14, 0.4);
+  animation: ccsPinPulse 2.2s ease-in-out infinite;
 }
 
 .ccs-leaflet-popup .leaflet-popup-content-wrapper {
@@ -206,4 +239,138 @@ img {
 .leaflet-container a.ccs-popup-cta:hover {
   color: #ffffff;
   filter: brightness(1.1);
+}
+
+.leaflet-container a.ccs-popup-gps {
+  color: var(--color-forest);
+  text-decoration: none;
+}
+
+.leaflet-container a.ccs-popup-gps:hover {
+  color: var(--color-forest);
+}
+
+/* ── Save-session button hover/focus swap ── */
+.save-session-btn.is-saved .saved-hover-label {
+  display: none;
+}
+
+.save-session-btn.is-saved:hover .saved-default-label,
+.save-session-btn.is-saved:focus-visible .saved-default-label {
+  display: none;
+}
+
+.save-session-btn.is-saved:hover .saved-hover-label,
+.save-session-btn.is-saved:focus-visible .saved-hover-label {
+  display: inline-flex;
+}
+
+/* ── Editorial Animations (Zero Dependencies) ── */
+@keyframes ccsHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ccs-hero-enter {
+  animation: ccsHeroEnter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ccs-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes ccsPinPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px var(--color-mint), 0 8px 20px rgba(6, 7, 14, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(172, 243, 157, 0.55), 0 8px 22px rgba(6, 7, 14, 0.45);
+  }
+}
+
+@keyframes ccsBadgePop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.26);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ccs-badge-pop {
+  animation: ccsBadgePop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Project modal entrance/exit */
+.ccs-modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.ccs-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ccs-modal-panel {
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-modal-backdrop.is-open .ccs-modal-panel {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* ── Acessibilidade: desativar movimento quando solicitado ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ccs-hero-enter,
+  .ccs-badge-pop,
+  .ccs-map-pin--active {
+    animation: none !important;
+  }
+
+  .ccs-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ccs-modal-backdrop,
+  .ccs-modal-panel,
+  .ccs-nav-link::after,
+  button.rounded-full,
+  a.rounded-full {
+    transition: none !important;
+  }
+
+  button.rounded-full:active:not(:disabled),
+  a.rounded-full:active {
+    transform: none !important;
+  }
 }

@@ -42,7 +42,7 @@ export const projects = [
     id: 'p03',
     title: 'CircularLab — Economia Circular no Laboratório',
     axis: 'circular',
-    school: 'ISEL / ESTeSL',
+    school: 'ISEL / ESSL (ESTeSL)',
     partner: 'Lipor — Serviço Intermunicipalizado de Gestão de Resíduos',
     summary:
       'Programa de reutilização e reciclagem de materiais de laboratório: reagentes, vidro, plástico e equipamentos eletrónicos. Inclui plataforma digital de partilha entre escolas da UPL.',

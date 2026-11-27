@@ -3,30 +3,257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guia de Mobilidade — CCS 2027</title>
-  <meta name="description" content="Guia prático de mobilidade sustentável para as escolas e campus da UPL." />
+  <title>Guia de Mobilidade &amp; Evento Sustentável — CCS 2027</title>
+  <meta name="description" content="Guia de transportes públicos para as escolas da UPL, estimador de emissões de CO₂ e checklist do participante sustentável." />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body class="bg-blush text-obsidian font-sans">
+
   <main id="main-content">
-    <section class="bg-obsidian text-white py-16 md:py-20">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-        <span class="eyebrow text-mint mb-3 block">Guia Prático</span>
-        <h1 class="display-h2 text-white mb-4">Guia de Mobilidade & Evento Sustentável</h1>
-        <p class="text-white/60 text-lg max-w-2xl mx-auto">
-          Como chegar às escolas e campus da UPL com o menor impacto ambiental. Dicas, calculadora de CO₂ e checklist do participante sustentável.
+
+    <!-- ════════════════════════════════════════════════════
+         HEADER BAND — Dark Obsidian (#06070E)
+         ════════════════════════════════════════════════════ -->
+    <section class="bg-obsidian text-white relative overflow-hidden pt-16 pb-12 md:pt-20 md:pb-16">
+      <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <span data-hero-stagger class="eyebrow text-mint mb-3 block">Guia Prático</span>
+        <h1 data-hero-stagger class="display-h2 text-white mb-3">Guia de Mobilidade &amp; Evento Sustentável</h1>
+        <p data-hero-stagger class="text-white/65 text-base md:text-lg max-w-2xl leading-relaxed">
+          Como chegar às escolas da UPL em Lisboa em transportes públicos (Metro, Comboio CP e Carris),
+          comparador de emissões de CO₂ e lista prática de boas práticas para participantes.
         </p>
       </div>
     </section>
-    <section class="light-section bg-blush py-16 md:py-24">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-        <p class="text-obsidian/60 text-lg">Guia de mobilidade em construção — brevemente disponível.</p>
+
+    <!-- ════════════════════════════════════════════════════
+         TRANSIT GUIDE — Blush (#F3E8EE)
+         ════════════════════════════════════════════════════ -->
+    <section class="light-section bg-blush py-12 md:py-16">
+      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="eyebrow text-forest mb-2 block">Transportes Públicos em Lisboa</span>
+            <h2 class="display-h2 text-obsidian">Como Chegar às Escolas da UPL</h2>
+          </div>
+          <a href="/mapa.html"
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(6,7,14,0.2)] bg-white px-5 py-2.5 text-sm font-semibold text-obsidian hover:border-forest transition no-underline min-h-[44px]">
+            <span>Abrir Mapa dos Campus</span>
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Campus de Benfica -->
+          <article data-reveal data-reveal-delay="0" class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 flex flex-col justify-between transition hover:border-forest">
+            <div>
+              <span class="eyebrow rounded-full bg-forest text-white px-3 py-1 inline-block mb-3">Campus de Benfica</span>
+              <h3 class="text-lg font-bold text-obsidian mb-1">ESCS, ESELx, ESML &amp; Presidência da UPL</h3>
+              <p class="text-xs font-medium text-forest mb-4">Estrada de Benfica / Calhariz</p>
+              <ul class="space-y-2.5 text-sm text-obsidian/80 list-none m-0 p-0 mb-5">
+                <li><strong>Metro:</strong> Linha Azul — <em>Colégio Militar / Luz</em> (~10–12 min a pé).</li>
+                <li><strong>Comboio (CP):</strong> Linha de Sintra/Azambuja — Estação de <em>Benfica</em> (~6–8 min a pé do Campus).</li>
+                <li><strong>Autocarro (Carris):</strong> Carreiras <code>716</code>, <code>729</code>, <code>746</code>, <code>750</code> (até à Gare do Oriente), <code>758</code> e <code>767</code> na Estrada de Benfica (paragens Escola Pedro Santarém / Calhariz).</li>
+              </ul>
+            </div>
+            <a href="/mapa.html?local=escs"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-lavender border border-forest/20 px-4 py-2 text-xs font-semibold text-forest hover:bg-forest hover:text-white transition no-underline min-h-[44px] self-start">
+              <span>Ver no Mapa</span>
+              <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <!-- ISEL — Chelas -->
+          <article data-reveal data-reveal-delay="80" class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 flex flex-col justify-between transition hover:border-forest">
+            <div>
+              <span class="eyebrow rounded-full bg-forest text-white px-3 py-1 inline-block mb-3">Chelas</span>
+              <h3 class="text-lg font-bold text-obsidian mb-1">ISEL — Engenharia</h3>
+              <p class="text-xs font-medium text-forest mb-4">Rua Conselheiro Emídio Navarro, 1</p>
+              <ul class="space-y-2.5 text-sm text-obsidian/80 list-none m-0 p-0 mb-5">
+                <li><strong>Metro:</strong> Linha Vermelha — Estação <em>Chelas</em> (~3 min a pé, 250 m).</li>
+                <li><strong>Comboio (CP) + Metro:</strong> Transbordo na <em>Gare do Oriente</em> para a Linha Vermelha (3 estações até Chelas).</li>
+                <li><strong>Autocarro (Carris):</strong> Carreiras <code>718</code> (terminal ISEL), <code>749</code>, <code>755</code>, <code>759</code>, <code>794</code> e <code>31B</code>/<code>32B</code> na Rua Conselheiro Emídio Navarro.</li>
+              </ul>
+            </div>
+            <a href="/mapa.html?local=isel"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-lavender border border-forest/20 px-4 py-2 text-xs font-semibold text-forest hover:bg-forest hover:text-white transition no-underline min-h-[44px] self-start">
+              <span>Ver no Mapa</span>
+              <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <!-- ESSL (antiga ESTeSL) — Parque das Nações -->
+          <article data-reveal data-reveal-delay="160" class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 flex flex-col justify-between transition hover:border-forest md:col-span-2 lg:col-span-1">
+            <div>
+              <span class="eyebrow rounded-full bg-forest text-white px-3 py-1 inline-block mb-3">Parque das Nações</span>
+              <h3 class="text-lg font-bold text-obsidian mb-1">ESSL (antiga ESTeSL) — Saúde de Lisboa</h3>
+              <p class="text-xs font-medium text-forest mb-4">Av. D. João II, Lote 4.69.01</p>
+              <ul class="space-y-2.5 text-sm text-obsidian/80 list-none m-0 p-0 mb-5">
+                <li><strong>Metro:</strong> Linha Vermelha — Estação <em>Moscavide</em> (~6 min a pé) ou <em>Oriente</em> (~12 min a pé).</li>
+                <li><strong>Comboio (CP):</strong> Estação de <em>Moscavide</em> (~3 min a pé, 220 m) ou <em>Gare do Oriente</em>.</li>
+                <li><strong>Autocarro (Carris):</strong> Carreiras <code>708</code>, <code>728</code>, <code>744</code> e <code>782</code> junto à Av. D. João II / Moscavide (mais <code>705</code>, <code>731</code> e <code>759</code> na zona).</li>
+              </ul>
+            </div>
+            <a href="/mapa.html?local=estesl"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-lavender border border-forest/20 px-4 py-2 text-xs font-semibold text-forest hover:bg-forest hover:text-white transition no-underline min-h-[44px] self-start">
+              <span>Ver no Mapa</span>
+              <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <!-- Inter-school tip bar -->
+        <div class="mt-6 rounded-lg border border-forest/25 bg-lavender p-5 flex flex-col sm:flex-row sm:items-center gap-3">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest text-white">
+            <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </span>
+          <p class="text-sm text-obsidian/85 leading-relaxed">
+            <strong>Ligação rápida entre escolas da UPL:</strong> A carreira Carris <code>750</code> liga o Campus de Benfica (Estrada de Benfica) à <em>Gare do Oriente</em> (onde se faz ligação rápida à ESSL a pé ou 1 paragem de comboio/metro até <em>Moscavide</em>),
+            e a Linha Vermelha do Metro liga diretamente o ISEL (<em>Chelas</em>) à ESSL (<em>Moscavide</em>) em cerca de 8 minutos.
+          </p>
+        </div>
       </div>
     </section>
+
+    <!-- ════════════════════════════════════════════════════
+         INTERACTIVE CO2 TRAVEL ESTIMATOR — Deep Forest band
+         with crisp Light Card inside for WCAG AA bars
+         ════════════════════════════════════════════════════ -->
+    <section class="bg-forest text-white py-14 md:py-20">
+      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div class="mb-8 max-w-2xl">
+          <span class="eyebrow text-mint mb-2 block">Simulador Ambiental</span>
+          <h2 class="display-h2 text-white mb-3">Estimador de Emissões de CO₂</h2>
+          <p class="text-white/75 text-base leading-relaxed">
+            Calcule a pegada carbónica estimada da sua viagem de ida e volta até às escolas da UPL e compare os diferentes modos de transporte.
+          </p>
+        </div>
+
+        <div data-reveal class="light-section rounded-lg border border-[rgba(6,7,14,0.16)] bg-white text-obsidian p-6 md:p-8 shadow-xl">
+          <div class="grid gap-8 lg:grid-cols-12">
+
+            <!-- Controls (Left 5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <label for="co2-distance-num" class="text-sm font-bold text-obsidian">
+                    Distância só de ida (km)
+                  </label>
+                  <span id="co2-roundtrip-label" class="text-xs font-semibold text-forest">
+                    Ida e volta: 24 km
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-3 mb-3">
+                  <input id="co2-distance-range" type="range" min="1" max="100" value="12"
+                    aria-label="Selecionar distância só de ida em quilómetros"
+                    class="w-full accent-forest cursor-pointer h-2" />
+                  <input id="co2-distance-num" type="number" min="1" max="300" value="12"
+                    class="w-20 min-h-[44px] rounded-lg border border-[rgba(6,7,14,0.2)] bg-white px-3 py-2 text-sm font-bold text-obsidian text-center focus:border-forest focus:outline-none" />
+                </div>
+
+                <div class="flex flex-wrap gap-2" aria-label="Distâncias rápidas">
+                  <button type="button" data-km="3" class="km-preset inline-flex items-center justify-center rounded-full border border-[rgba(6,7,14,0.16)] bg-blush/60 px-3.5 py-1.5 text-xs font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">3 km</button>
+                  <button type="button" data-km="12" class="km-preset inline-flex items-center justify-center rounded-full border border-[rgba(6,7,14,0.16)] bg-blush/60 px-3.5 py-1.5 text-xs font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">12 km</button>
+                  <button type="button" data-km="25" class="km-preset inline-flex items-center justify-center rounded-full border border-[rgba(6,7,14,0.16)] bg-blush/60 px-3.5 py-1.5 text-xs font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">25 km</button>
+                  <button type="button" data-km="50" class="km-preset inline-flex items-center justify-center rounded-full border border-[rgba(6,7,14,0.16)] bg-blush/60 px-3.5 py-1.5 text-xs font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">50 km</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-sm font-bold text-obsidian mb-2.5">Modo de transporte</p>
+                <div id="co2-mode-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Selecionar modo de transporte">
+                  <!-- Preenchido via src/pages/guia.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Results & Visual Comparison Bars (Right 7 cols) -->
+            <div class="lg:col-span-7 flex flex-col justify-between rounded-lg border border-[rgba(6,7,14,0.12)] bg-blush/50 p-5 md:p-6">
+              <div>
+                <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[rgba(6,7,14,0.1)] mb-5">
+                  <div>
+                    <span class="eyebrow text-forest block mb-1">Estimativa Ida e Volta</span>
+                    <p id="co2-result-value" class="text-3xl md:text-4xl font-extrabold text-obsidian leading-none">
+                      0,67 kg CO₂
+                    </p>
+                  </div>
+                  <div id="co2-result-badge" class="rounded-lg px-3.5 py-2 text-xs font-semibold">
+                    <!-- Preenchido via src/pages/guia.js -->
+                  </div>
+                </div>
+
+                <h3 class="eyebrow text-forest mb-4">Comparação por Modo (Ida e Volta)</h3>
+                <div id="co2-comparison-bars" class="space-y-4">
+                  <!-- Preenchido via src/pages/guia.js -->
+                </div>
+              </div>
+
+              <p class="mt-6 text-[11px] text-obsidian/65 leading-relaxed">
+                Fatores médios de emissão por passageiro-km: Carro a combustão (0,171 kg/km), Autocarro urbano (0,089 kg/km),
+                Metro / Comboio elétrico em Portugal (0,028 kg/km), Bicicleta / A pé (0,000 kg/km).
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         SUSTAINABLE PARTICIPANT CHECKLIST — Blush (#F3E8EE)
+         ════════════════════════════════════════════════════ -->
+    <section class="light-section bg-blush py-12 md:py-20">
+      <div class="mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
+        <div class="mb-8 text-center">
+          <span class="eyebrow text-forest mb-2 block">Compromisso Individual</span>
+          <h2 class="display-h2 text-obsidian mb-3">Checklist do Participante Sustentável</h2>
+          <p class="text-obsidian/70 text-base max-w-xl mx-auto">
+            Pequenos gestos reduzem significativamente o impacto ambiental da conferência. O seu progresso fica guardado neste dispositivo.
+          </p>
+        </div>
+
+        <div data-reveal class="rounded-lg border border-[rgba(6,7,14,0.14)] bg-white p-6 md:p-8 shadow-sm">
+          <!-- Progress Bar Header -->
+          <div class="mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span id="checklist-status-text" class="text-sm font-bold text-obsidian">
+                0 de 7 ações concluídas (0%)
+              </span>
+              <span id="checklist-complete-badge" class="hidden rounded-full bg-mint px-3 py-1 text-xs font-bold text-obsidian">
+                Objetivo atingido!
+              </span>
+            </div>
+            <div class="h-3 w-full overflow-hidden rounded-full bg-lavender border border-[rgba(6,7,14,0.1)]"
+              role="progressbar"
+              id="checklist-progressbar"
+              aria-label="Progresso da checklist do participante sustentável"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0">
+              <div id="checklist-progress-fill" class="h-full bg-forest transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Checklist Items -->
+          <ul id="checklist-items" class="space-y-3 list-none m-0 p-0">
+            <!-- Preenchido via src/pages/guia.js -->
+          </ul>
+
+          <!-- Reset Action -->
+          <div class="mt-6 pt-5 border-t border-[rgba(6,7,14,0.1)] flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-obsidian/65">Estado guardado automaticamente em <code>localStorage</code>.</p>
+            <button type="button" id="checklist-reset-btn"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(6,7,14,0.2)] bg-white px-4 py-2 text-xs font-semibold text-crimson hover:bg-blush transition min-h-[44px] cursor-pointer">
+              Reiniciar lista
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
-  <script type="module">
-    import { initLayout } from '/src/components/layout.js';
-    initLayout();
-  </script>
+
+  <script type="module" src="/src/pages/guia.js"></script>
 </body>
 </html>

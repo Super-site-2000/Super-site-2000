@@ -1,32 +1,102 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Programa — CCS 2027</title>
-  <meta name="description" content="Programa completo da 9.ª Conferência Campus Sustentável 2027." />
+  <title>Programa &amp; Meu Percurso — CCS 2027</title>
+  <meta name="description"
+    content="Programa completo dos dois dias da 9.ª Conferência Campus Sustentável 2027 na UPL. Filtre por eixo temático e guarde o seu percurso." />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
+
 <body class="bg-blush text-obsidian font-sans">
+
   <main id="main-content">
-    <section class="bg-obsidian text-white py-16 md:py-20">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-        <span class="eyebrow text-mint mb-3 block">Programa & Meu Percurso</span>
-        <h1 class="display-h2 text-white mb-4">Programa da Conferência</h1>
-        <p class="text-white/60 text-lg max-w-2xl mx-auto">
-          Dois dias de painéis, workshops e sessões sobre sustentabilidade no ensino superior.
+
+    <!-- ════════════════════════════════════════════════════
+         HEADER BAND — Dark Obsidian (#06070E)
+         ════════════════════════════════════════════════════ -->
+    <section class="bg-obsidian text-white relative overflow-hidden pt-16 pb-12 md:pt-20 md:pb-16">
+      <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <span data-hero-stagger class="eyebrow text-mint mb-3 block">Programa &amp; Meu Percurso</span>
+        <h1 data-hero-stagger class="display-h2 text-white mb-3">Programa da Conferência</h1>
+        <p data-hero-stagger class="text-white/65 text-base md:text-lg max-w-2xl leading-relaxed">
+          Dois dias de conferências, painéis técnicos e workshops nas escolas da UPL.
+          Guarde as suas sessões do seu interesse para construir o seu percurso personalizado.
         </p>
       </div>
     </section>
-    <section class="light-section bg-blush py-16 md:py-24">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-        <p class="text-obsidian/60 text-lg">Programa completo em construção — brevemente disponível.</p>
+
+    <!-- ════════════════════════════════════════════════════
+         PROGRAMA & FILTROS — Blush (#F3E8EE)
+         ════════════════════════════════════════════════════ -->
+    <section class="light-section bg-blush py-10 md:py-16">
+      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+
+        <!-- Optional ?local= filter notice -->
+        <div id="local-filter-banner"
+          class="hidden mb-6 rounded-lg border border-forest/30 bg-lavender px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm font-medium text-obsidian">
+            A mostrar sessões em: <strong id="local-filter-name" class="text-forest"></strong>
+          </p>
+          <button type="button" id="clear-local-filter"
+            class="inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-[rgba(6,7,14,0.16)] px-4 py-2 text-xs font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">
+            Mostrar todas as escolas
+          </button>
+        </div>
+
+        <!-- Day Tabs + My Route Toggle -->
+        <div
+          class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6 pb-6 border-b border-[rgba(6,7,14,0.1)]">
+          <div id="day-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por dia">
+            <!-- Preenchido via src/pages/programa.js -->
+          </div>
+
+          <button type="button" id="my-route-toggle" aria-pressed="false"
+            class="inline-flex items-center justify-center gap-2.5 rounded-full border border-[rgba(6,7,14,0.2)] bg-white px-5 py-2.5 text-sm font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer self-start lg:self-auto">
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+              <path d="m9 10 2 2 4-4" />
+            </svg>
+            <span>Ver Apenas o Meu Percurso</span>
+            <span id="saved-count-badge"
+              class="inline-flex items-center justify-center rounded-full bg-mint px-2.5 py-0.5 text-xs font-bold text-obsidian">
+              0
+            </span>
+          </button>
+        </div>
+
+        <!-- Thematic Axis Filter Chips + Count -->
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-8">
+          <div id="axis-filters" class="flex flex-wrap items-center gap-2" role="group"
+            aria-label="Filtrar por eixo temático">
+            <!-- Preenchido via src/pages/programa.js -->
+          </div>
+
+          <span id="sessions-count" class="text-xs font-semibold text-obsidian/70 uppercase tracking-wider shrink-0">
+            0 sessões
+          </span>
+        </div>
+
+        <!-- Active Day Theme Heading -->
+        <div id="day-theme-banner" class="mb-6">
+          <h2 id="day-theme-title" class="display-h3 text-obsidian"></h2>
+        </div>
+
+        <!-- Sessions Grid (1 col mobile/tablet, 2 cols desktop) -->
+        <div id="sessions-grid" class="grid gap-5 lg:grid-cols-2" aria-live="polite">
+          <!-- Preenchido via src/pages/programa.js -->
+        </div>
+
       </div>
     </section>
+
   </main>
-  <script type="module">
-    import { initLayout } from '/src/components/layout.js';
-    initLayout();
-  </script>
+
+  <script type="module" src="/src/pages/programa.js"></script>
 </body>
+
 </html>

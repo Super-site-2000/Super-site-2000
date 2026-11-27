@@ -2,7 +2,13 @@
  * Layout partilhado — Navbar + Modal de Alertas + Footer
  * Injeta skip-link, barra de navegação sticky, modal de subscrição de alertas e rodapé institucional em todas as páginas.
  */
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
 import { icon } from './icons.js';
+import { initAnimations } from './animations.js';
 
 const STORAGE_KEY = 'ccs2027_alerts_subscription';
 
@@ -36,10 +42,12 @@ const ALERT_TOPICS = [
  * Detecta a página ativa a partir do pathname
  */
 function getActivePage() {
-  const path = window.location.pathname;
-  if (path === '/' || path.endsWith('index.html')) return 'index';
-  const match = path.match(/(\w+)\.html/);
-  return match ? match[1] : 'index';
+  const clean = window.location.pathname.replace(/\/+$/, '');
+  if (!clean || clean === '/' || clean.endsWith('/index.html') || clean === '/index') {
+    return 'index';
+  }
+  const slug = clean.split('/').pop().replace(/\.html$/i, '');
+  return NAV_ITEMS.some(item => item.page === slug) ? slug : 'index';
 }
 
 /**
@@ -94,7 +102,7 @@ function createAlertsModal(onStateChange) {
   const overlay = document.createElement('div');
   overlay.id = 'alerts-modal';
   overlay.className =
-    'fixed inset-0 z-[120] hidden items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4';
+    'fixed inset-0 z-[120] hidden items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4 pointer-events-none';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
   overlay.setAttribute('aria-labelledby', 'alerts-modal-title');
@@ -354,8 +362,8 @@ function createAlertsModal(onStateChange) {
     previouslyFocused = document.activeElement;
     isEditing = false;
     renderContent();
-    overlay.classList.remove('hidden');
-    overlay.classList.add('flex');
+    overlay.classList.remove('hidden', 'pointer-events-none');
+    overlay.classList.add('flex', 'pointer-events-auto');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
@@ -364,8 +372,8 @@ function createAlertsModal(onStateChange) {
   }
 
   function close() {
-    overlay.classList.add('hidden');
-    overlay.classList.remove('flex');
+    overlay.classList.add('hidden', 'pointer-events-none');
+    overlay.classList.remove('flex', 'pointer-events-auto');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
@@ -444,7 +452,7 @@ function renderNavbar(activePage, onOpenAlerts) {
     const a = document.createElement('a');
     a.href = item.href;
     a.textContent = item.label;
-    a.className = `px-3 py-2 rounded-lg text-sm font-medium transition-colors no-underline min-h-[44px] inline-flex items-center justify-center ${
+    a.className = `ccs-nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors no-underline min-h-[44px] inline-flex items-center justify-center ${
       activePage === item.page
         ? 'text-mint bg-white/10'
         : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -452,6 +460,9 @@ function renderNavbar(activePage, onOpenAlerts) {
     if (activePage === item.page) {
       a.setAttribute('aria-current', 'page');
     }
+    a.addEventListener('click', () => {
+      document.body.style.overflow = '';
+    });
     li.appendChild(a);
     desktopLinks.appendChild(li);
   });
@@ -508,6 +519,9 @@ function renderNavbar(activePage, onOpenAlerts) {
     if (activePage === item.page) {
       a.setAttribute('aria-current', 'page');
     }
+    a.addEventListener('click', () => {
+      closeDrawer(false);
+    });
     li.appendChild(a);
     mobileLinks.appendChild(li);
   });
@@ -653,4 +667,12 @@ export function initLayout() {
 
   body.appendChild(drawer);
   body.appendChild(modal.overlay);
+
+  // Garantir que scroll do body nunca fica bloqueado ao voltar via histórico (bfcache)
+  window.addEventListener('pageshow', () => {
+    document.body.style.overflow = '';
+  });
+
+  // Inicializar animações editoriais (hero stagger, scroll-reveal, count-up)
+  initAnimations();
 }

@@ -26,7 +26,7 @@ export const sessions = [
     duration: '30 min',
     title: 'Sessão de Abertura — Compromisso UPL com a Sustentabilidade',
     speaker: 'Prof.ª Maria Teresa Pinto, Presidente da UPL',
-    location: 'ESCS — Anfiteatro Principal',
+    location: 'ESCS — Auditório Vítor Macieira (Piso -1)',
     locationId: 'escs',
     axis: 'education',
     description:
@@ -39,7 +39,7 @@ export const sessions = [
     duration: '45 min',
     title: 'Keynote: Da Declaração à Ação — Governação Climática nas IES Portuguesas',
     speaker: 'Prof. João Santos, Coordenador da Rede Campus Sustentável',
-    location: 'ESCS — Anfiteatro Principal',
+    location: 'ESCS — Auditório Vítor Macieira (Piso -1)',
     locationId: 'escs',
     axis: 'education',
     description:
@@ -65,7 +65,7 @@ export const sessions = [
     duration: '1h 15min',
     title: 'Painel: Eficiência Energética em Edifícios Académicos — Caso ISEL',
     speaker: 'Eng. Carlos Mendes & Eng.ª Sofia Lopes, ISEL',
-    location: 'ISEL — Auditório A',
+    location: 'ISEL — Auditório Principal (Edifício P, Piso 1)',
     locationId: 'isel',
     axis: 'energy',
     description:
@@ -78,7 +78,7 @@ export const sessions = [
     duration: '1h',
     title: 'Mesa Redonda: Economia Circular no Campus — Do Desperdício ao Recurso',
     speaker: 'Moderadora: Dra. Inês Duarte, Eco-Politécnico de Lisboa',
-    location: 'ESCS — Anfiteatro Principal',
+    location: 'ESCS — Auditório Vítor Macieira (Piso -1)',
     locationId: 'escs',
     axis: 'circular',
     description:
@@ -91,7 +91,7 @@ export const sessions = [
     duration: '1h',
     title: 'Laboratório Aberto: Monitorização da Qualidade da Água no ISEL',
     speaker: 'Prof. Rui Almeida, Departamento de Eng.ª Civil, ISEL',
-    location: 'ISEL — Laboratório de Hidráulica',
+    location: 'ISEL — Laboratório de Hidráulica (Campus de Chelas)',
     locationId: 'isel',
     axis: 'energy',
     description:
@@ -103,12 +103,12 @@ export const sessions = [
     time: '15:30',
     duration: '45 min',
     title: 'Comunicação: Saúde Ambiental e Qualidade do Ar em Campus Urbanos',
-    speaker: 'Dr.ª Marta Vieira, ESTeSL',
-    location: 'ESTeSL — Anfiteatro',
+    speaker: 'Dr.ª Marta Vieira, ESSL (ESTeSL)',
+    location: 'ESSL (ESTeSL) — Auditório Principal (Piso 0)',
     locationId: 'estesl',
     axis: 'energy',
     description:
-      'Apresentação do estudo da ESTeSL sobre a qualidade do ar interior e exterior nos campus da UPL, com medições de PM2.5, CO₂ e compostos orgânicos voláteis. Propostas de mitigação baseadas em infraestrutura verde.',
+      'Apresentação do estudo da ESSL (antiga ESTeSL) sobre a qualidade do ar interior e exterior nos campus da UPL, com medições de PM2.5, CO₂ e compostos orgânicos voláteis. Propostas de mitigação baseadas em infraestrutura verde.',
   },
 
   // ═══ DIA 2 ═══
@@ -132,7 +132,7 @@ export const sessions = [
     duration: '1h',
     title: 'Painel: Mobilidade Sustentável — Ligar os Campus da UPL sem Carbono',
     speaker: 'Eng. Pedro Rodrigues, Câmara Municipal de Lisboa & UPL',
-    location: 'ISEL — Auditório A',
+    location: 'ISEL — Auditório Principal (Edifício P, Piso 1)',
     locationId: 'isel',
     axis: 'mobility',
     description:
@@ -144,8 +144,8 @@ export const sessions = [
     time: '11:00',
     duration: '1h 15min',
     title: 'Workshop: Biodiversidade Urbana — Hortas e Jardins nos Campus da UPL',
-    speaker: 'Dra. Helena Marques, ESTeSL & Associação QUERCUS',
-    location: 'ESTeSL — Anfiteatro',
+    speaker: 'Dra. Helena Marques, ESSL (ESTeSL) & Associação QUERCUS',
+    location: 'ESSL (ESTeSL) — Auditório Principal (Piso 0)',
     locationId: 'estesl',
     axis: 'circular',
     description:

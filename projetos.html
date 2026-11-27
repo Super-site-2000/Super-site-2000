@@ -3,30 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projetos EcoCampus — CCS 2027</title>
-  <meta name="description" content="Projetos do Eco-Politécnico de Lisboa e iniciativas EcoCampus." />
+  <title>Projetos EcoCampus &amp; Pósteres — CCS 2027</title>
+  <meta name="description" content="Arquivo vivo de projetos do Eco-Politécnico de Lisboa e da Rede Campus Sustentável." />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body class="bg-blush text-obsidian font-sans">
+
   <main id="main-content">
-    <section class="bg-obsidian text-white py-16 md:py-20">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-        <span class="eyebrow text-mint mb-3 block">Eco-Politécnico de Lisboa</span>
-        <h1 class="display-h2 text-white mb-4">Projetos EcoCampus & Pósteres</h1>
-        <p class="text-white/60 text-lg max-w-2xl mx-auto">
-          Descubra as iniciativas que estão a transformar os campus da UPL em referências de sustentabilidade.
+
+    <!-- ════════════════════════════════════════════════════
+         HEADER BAND — Dark Obsidian (#06070E)
+         ════════════════════════════════════════════════════ -->
+    <section class="bg-obsidian text-white relative overflow-hidden pt-16 pb-12 md:pt-20 md:pb-16">
+      <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <span data-hero-stagger class="eyebrow text-mint mb-3 block">Eco-Politécnico de Lisboa · Rede Campus Sustentável</span>
+        <h1 data-hero-stagger class="display-h2 text-white mb-3">Projetos EcoCampus &amp; Pósteres</h1>
+        <p data-hero-stagger class="text-white/65 text-base md:text-lg max-w-2xl leading-relaxed">
+          Arquivo vivo das iniciativas que estão a transformar os campus da UPL em laboratórios de sustentabilidade,
+          economia circular, eficiência energética e mobilidade de baixo carbono.
         </p>
       </div>
     </section>
-    <section class="light-section bg-blush py-16 md:py-24">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center">
-        <p class="text-obsidian/60 text-lg">Projetos EcoCampus em construção — brevemente disponível.</p>
+
+    <!-- ════════════════════════════════════════════════════
+         SEARCH, FILTERS & PROJECT GRID — Blush (#F3E8EE)
+         ════════════════════════════════════════════════════ -->
+    <section class="light-section bg-blush py-10 md:py-16">
+      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+
+        <!-- Search + Results Count -->
+        <div class="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="relative w-full md:max-w-md">
+            <label for="project-search" class="sr-only">Pesquisar projetos por palavra-chave</label>
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-obsidian/50">
+              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Pesquisar por título, escola, parceiro ou ODS..."
+              class="w-full min-h-[44px] rounded-lg border border-[rgba(6,7,14,0.18)] bg-white pl-10 pr-11 py-2.5 text-sm text-obsidian placeholder:text-obsidian/45 focus:border-forest focus:outline-none"
+            />
+            <button type="button" id="clear-search-btn"
+              class="hidden absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-obsidian/60 hover:text-obsidian cursor-pointer"
+              aria-label="Limpar pesquisa">
+              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+
+          <span id="projects-count" class="text-xs font-semibold text-obsidian/70 uppercase tracking-wider">
+            0 projetos
+          </span>
+        </div>
+
+        <!-- Axis Filter Chips -->
+        <div id="project-axis-filters" class="mb-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar projetos por eixo temático">
+          <!-- Preenchido via src/pages/projetos.js -->
+        </div>
+
+        <!-- Projects Grid: 1 col mobile, 2 cols tablet, 3 cols desktop -->
+        <div id="projects-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+          <!-- Preenchido via src/pages/projetos.js -->
+        </div>
+
       </div>
     </section>
+
   </main>
-  <script type="module">
-    import { initLayout } from '/src/components/layout.js';
-    initLayout();
-  </script>
+
+  <!-- Accessible Detail Modal -->
+  <div id="project-modal"
+    class="ccs-modal-backdrop fixed inset-0 z-[120] hidden items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="project-modal-title"
+    aria-hidden="true">
+    <div id="project-modal-panel"
+      class="ccs-modal-panel light-section relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-lg border border-[rgba(6,7,14,0.16)] bg-white text-obsidian shadow-2xl">
+      <!-- Preenchido dinamicamente via src/pages/projetos.js -->
+    </div>
+  </div>
+
+  <script type="module" src="/src/pages/projetos.js"></script>
 </body>
 </html>
