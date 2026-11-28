@@ -2,6 +2,6 @@
   "name": "super-site-2000",
   "compatibility_date": "2026-11-28",
   "assets": {
-    "directory": "."
+    "directory": "./dist"
   }
 }
