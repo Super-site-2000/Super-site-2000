@@ -265,7 +265,7 @@ function renderProjects() {
     const axisLabel = axisLabelById.get(project.axis) || project.axis;
     const card = document.createElement('article');
     card.className =
-      'rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 flex flex-col justify-between transition hover:border-forest hover:shadow-md';
+      'rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 flex flex-col h-full justify-between transition hover:border-forest hover:shadow-md';
 
     card.innerHTML = `
       <div>
@@ -282,7 +282,7 @@ function renderProjects() {
         <p class="text-sm text-obsidian/75 leading-relaxed mb-4">${escapeHtml(project.summary)}</p>
       </div>
 
-      <div class="space-y-4">
+      <div class="mt-auto space-y-4">
         <div class="grid grid-cols-2 gap-2 rounded-lg bg-blush/70 border border-[rgba(6,7,14,0.08)] p-3">
           ${project.impact
             .slice(0, 2)

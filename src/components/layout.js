@@ -17,8 +17,11 @@ const NAV_ITEMS = [
   { href: '/mapa.html', label: 'Mapa', page: 'mapa' },
   { href: '/programa.html', label: 'Programa', page: 'programa' },
   { href: '/projetos.html', label: 'Projetos', page: 'projetos' },
+  { href: '/parcerias.html', label: 'Parcerias', page: 'parcerias' },
   { href: '/guia.html', label: 'Guia', page: 'guia' },
 ];
+
+const KNOWN_PAGES = new Set([...NAV_ITEMS.map(item => item.page), 'privacidade']);
 
 const ALERT_TOPICS = [
   {
@@ -47,7 +50,7 @@ function getActivePage() {
     return 'index';
   }
   const slug = clean.split('/').pop().replace(/\.html$/i, '');
-  return NAV_ITEMS.some(item => item.page === slug) ? slug : 'index';
+  return KNOWN_PAGES.has(slug) ? slug : 'index';
 }
 
 /**
@@ -452,7 +455,7 @@ function renderNavbar(activePage, onOpenAlerts) {
     const a = document.createElement('a');
     a.href = item.href;
     a.textContent = item.label;
-    a.className = `ccs-nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors no-underline min-h-[44px] inline-flex items-center justify-center ${
+    a.className = `ccs-nav-link px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium transition-colors no-underline min-h-[44px] inline-flex items-center justify-center ${
       activePage === item.page
         ? 'text-mint bg-white/10'
         : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -608,6 +611,7 @@ function renderFooter() {
             <li><a href="/mapa.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Mapa Interativo</a></li>
             <li><a href="/programa.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Programa</a></li>
             <li><a href="/projetos.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Projetos EcoCampus</a></li>
+            <li><a href="/parcerias.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Parcerias &amp; Contactos</a></li>
             <li><a href="/guia.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Guia de Mobilidade</a></li>
           </ul>
         </div>
@@ -616,17 +620,57 @@ function renderFooter() {
         <div>
           <h3 class="text-white font-semibold text-sm mb-4">Parceiros Institucionais</h3>
           <ul class="space-y-2 list-none m-0 p-0 text-sm">
-            <li>Universidade Politécnica de Lisboa</li>
-            <li>Rede Campus Sustentável</li>
-            <li>Eco-Politécnico de Lisboa</li>
-            <li>UI GreenMetric</li>
+            <li>
+              <a href="https://www.upl.pt/" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
+                <span>Universidade Politécnica de Lisboa</span>
+                ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
+              </a>
+            </li>
+            <li>
+              <a href="https://www.redecampussustentavel.pt/" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
+                <span>Rede Campus Sustentável</span>
+                ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
+              </a>
+            </li>
+            <li>
+              <a href="https://www.upl.pt/comunidade/sustentabilidade/eco-politecnico-de-lisboa" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
+                <span>Eco-Politécnico de Lisboa</span>
+                ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
+              </a>
+            </li>
+            <li>
+              <a href="https://ecocampus.abaae.pt/" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
+                <span>Programa EcoCampus (ABAAE)</span>
+                ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
+              </a>
+            </li>
+            <li>
+              <a href="https://uigreenmetric.com/" target="_blank" rel="noopener noreferrer"
+                class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
+                <span>UI GreenMetric</span>
+                ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
+              </a>
+            </li>
           </ul>
+          <a href="/parcerias.html"
+            class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-mint hover:underline transition no-underline">
+            <span>Ver todos os parceiros e contactos</span>
+            ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
+          </a>
         </div>
       </div>
 
-      <div class="mt-10 border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/40">
-        <p>© 2027 CCS — Conferência Campus Sustentável. Todos os direitos reservados.</p>
-        <p>Companheiro Digital desenvolvido para a UPL · Lisboa · 2027</p>
+      <div class="mt-10 border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>© 2027 CCS — Conferência Campus Sustentável · Companheiro Digital UPL, Lisboa.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/privacidade.html#privacidade" class="text-white/60 hover:text-mint transition no-underline py-1">Política de Privacidade</a>
+          <span aria-hidden="true" class="text-white/25">·</span>
+          <a href="/privacidade.html#termos" class="text-white/60 hover:text-mint transition no-underline py-1">Termos de Utilização</a>
+        </div>
       </div>
     </div>
   `;

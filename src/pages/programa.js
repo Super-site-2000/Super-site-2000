@@ -225,7 +225,7 @@ function renderSessions() {
     const axisLabel = axisLabelById.get(s.axis) || s.axis;
 
     const card = document.createElement('article');
-    card.className = `rounded-lg border p-6 flex flex-col justify-between transition ${
+    card.className = `rounded-lg border p-6 flex flex-col h-full justify-between transition ${
       isSaved
         ? 'bg-lavender/50 border-forest shadow-sm'
         : 'bg-white border-[rgba(6,7,14,0.12)] hover:border-forest'
@@ -252,7 +252,7 @@ function renderSessions() {
         <p class="text-sm text-obsidian/75 leading-relaxed mb-4">${escapeHtml(s.description)}</p>
       </div>
 
-      <div class="pt-4 border-t border-[rgba(6,7,14,0.08)] space-y-3">
+      <div class="mt-auto pt-4 border-t border-[rgba(6,7,14,0.08)] space-y-3">
         <div class="flex items-start gap-2 text-sm font-medium text-forest">
           ${icon('users', 'w-4 h-4 shrink-0 mt-0.5')}
           <span>${escapeHtml(s.speaker)}</span>

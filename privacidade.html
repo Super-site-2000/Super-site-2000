@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacidade &amp; Termos de Utilização — CCS 2027</title>
+  <meta name="description" content="Política de privacidade sem cookies de rastreio, uso de armazenamento local e termos de utilização do Companheiro Digital CCS 2027." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="bg-blush text-obsidian font-sans">
+
+  <main id="main-content">
+
+    <!-- ════════════════════════════════════════════════════
+         HEADER BAND — Dark Obsidian (#06070E)
+         ════════════════════════════════════════════════════ -->
+    <section class="bg-obsidian text-white relative overflow-hidden pt-16 pb-12 md:pt-20 md:pb-16">
+      <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
+        <span data-hero-stagger class="eyebrow text-mint mb-3 block">Transparência &amp; Dados</span>
+        <h1 data-hero-stagger class="display-h2 text-white mb-4">Privacidade &amp; Termos de Utilização</h1>
+        <p data-hero-stagger class="text-white/65 text-base md:text-lg leading-relaxed mb-6">
+          O Companheiro Digital da 9.ª Conferência Campus Sustentável 2027 foi concebido segundo princípios de privacidade por defeito e baixa pegada digital.
+        </p>
+        <div data-hero-stagger class="flex flex-wrap gap-3">
+          <a href="#privacidade"
+            class="inline-flex items-center justify-center rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-obsidian hover:brightness-110 transition no-underline min-h-[44px]">
+            Política de Privacidade
+          </a>
+          <a href="#termos"
+            class="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:border-white/60 hover:bg-white/5 transition no-underline min-h-[44px]">
+            Termos de Utilização
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         PRIVACY & TERMS CONTENT — Blush (#F3E8EE)
+         ════════════════════════════════════════════════════ -->
+    <section class="light-section bg-blush py-12 md:py-16">
+      <div class="mx-auto max-w-4xl px-4 md:px-6 lg:px-8 space-y-12">
+
+        <!-- Secção 1: Política de Privacidade & Dados -->
+        <article id="privacidade" data-reveal class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 md:p-8 space-y-6">
+          <div>
+            <span class="eyebrow text-forest block mb-2">Privacy by Design</span>
+            <h2 class="display-h2 text-obsidian">Política de Privacidade &amp; Dados</h2>
+          </div>
+
+          <div class="space-y-5 text-sm md:text-base text-obsidian/80 leading-relaxed">
+            <div class="rounded-lg bg-lavender/60 border border-forest/20 p-5">
+              <h3 class="text-base font-bold text-obsidian mb-1.5">Zero cookies de rastreio e zero analytics externos</h3>
+              <p class="text-sm text-obsidian/80 leading-relaxed">
+                Este website não utiliza cookies de publicidade, perfis comportamentais nem serviços de análise externos. Por não existir qualquer rastreio nem recolha de dados por terceiros, não é apresentado um banner de consentimento de cookies durante a navegação.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-base font-bold text-obsidian mb-1.5">Fontes alojadas localmente</h3>
+              <p class="text-sm md:text-base text-obsidian/80">
+                A família tipográfica <strong>Inter</strong> é servida integralmente a partir de ficheiros locais do próprio site, evitando pedidos a servidores externos de fontes e garantindo carregamento rápido e privado em qualquer página.
+              </p>
+            </div>
+
+            <div class="border-t border-[rgba(6,7,14,0.1)] pt-5">
+              <h3 class="text-base font-bold text-obsidian mb-1.5">Armazenamento local no dispositivo (<code>localStorage</code>)</h3>
+              <p class="text-sm md:text-base text-obsidian/80 mb-4">
+                Apenas funcionalidades estritamente solicitadas pelo utilizador guardam preferências localmente no próprio browser — nomeadamente as sessões guardadas em <strong>&ldquo;Meu Percurso&rdquo;</strong> (<a href="/programa.html" class="text-forest font-semibold hover:underline">Programa</a>) e o progresso da <strong>&ldquo;Checklist Sustentável&rdquo;</strong> (<a href="/guia.html" class="text-forest font-semibold hover:underline">Guia de Mobilidade</a>). Estes dados permanecem exclusivamente no seu dispositivo e nunca são transmitidos a servidores externos.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" id="clear-local-data-btn"
+                  class="inline-flex items-center justify-center gap-2 rounded-full border border-crimson bg-white px-5 py-2.5 text-sm font-semibold text-crimson hover:bg-blush transition min-h-[44px] cursor-pointer">
+                  <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                  <span>Limpar dados guardados neste dispositivo</span>
+                </button>
+              </div>
+              <p id="clear-local-data-feedback" role="status" aria-live="polite"
+                class="hidden mt-3 rounded-lg border border-forest/30 bg-lavender px-4 py-2.5 text-xs md:text-sm font-semibold text-forest">
+              </p>
+            </div>
+
+            <div class="border-t border-[rgba(6,7,14,0.1)] pt-5">
+              <h3 class="text-base font-bold text-obsidian mb-1.5">Formulário &ldquo;Receber Alertas&rdquo;</h3>
+              <p class="text-sm md:text-base text-obsidian/80">
+                O modal <strong>&ldquo;Receber Alertas&rdquo;</strong> presente na barra de navegação funciona exclusivamente como protótipo académico interativo, sem envio, recolha ou armazenamento real de endereços de e-mail em qualquer base de dados ou lista de distribuição externa.
+              </p>
+            </div>
+
+            <div class="border-t border-[rgba(6,7,14,0.1)] pt-5">
+              <h3 class="text-base font-bold text-obsidian mb-1.5">Cartografia (OpenStreetMap)</h3>
+              <p class="text-sm md:text-base text-obsidian/80">
+                Ao aceder à página <a href="/mapa.html" class="text-forest font-semibold hover:underline">Mapa Interativo</a>, o browser carrega mosaicos cartográficos diretamente dos servidores do projeto OpenStreetMap (dados sob licença aberta ODbL), sujeitos à política técnica de privacidade na entrega de tiles dessa infraestrutura.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secção 2: Termos de Utilização -->
+        <article id="termos" data-reveal class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 md:p-8 space-y-5">
+          <div>
+            <span class="eyebrow text-forest block mb-2">Condições Académicas</span>
+            <h2 class="display-h2 text-obsidian">Termos de Utilização</h2>
+          </div>
+
+          <div class="space-y-4 text-sm md:text-base text-obsidian/80 leading-relaxed">
+            <p>
+              Este website constitui um <strong>protótipo académico</strong> concebido como Companheiro Digital de apoio à 9.ª Conferência Campus Sustentável 2027 na Universidade Politécnica de Lisboa (UPL).
+            </p>
+            <p>
+              As informações relativas a horários de transportes públicos, acessos pedonais, funcionamento de cantinas e salas das escolas da UPL são apresentadas para fins informativos e devem ser confirmadas previamente junto dos canais oficiais da <a href="https://www.upl.pt/" target="_blank" rel="noopener noreferrer" class="text-forest font-semibold hover:underline">UPL</a>, Carris, Metro de Lisboa e CP — Comboios de Portugal.
+            </p>
+
+            <div class="rounded-lg bg-blush/70 border border-[rgba(6,7,14,0.1)] p-4 text-xs md:text-sm text-obsidian/75 space-y-1.5">
+              <p><strong>Dados abertos e atribuições:</strong></p>
+              <ul class="list-disc pl-5 space-y-1 m-0">
+                <li>Cartografia base: &copy; OpenStreetMap contributors (licença Open Database License — ODbL).</li>
+                <li>Iconografia vetorial baseada no conjunto Lucide Icons (licença ISC).</li>
+                <li>Tipografia: Inter (SIL Open Font License 1.1), servida localmente via <code>@fontsource/inter</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/src/pages/privacidade.js"></script>
+</body>
+</html>
