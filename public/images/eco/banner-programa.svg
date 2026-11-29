@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="progBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="50%" stop-color="#192830"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+    <linearGradient id="waveRibbon" x1="0" y1="450" x2="1600" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ACF39D" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#ACF39D" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#E9E6FF" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#progBg)"/>
+
+  <!-- Auditorium curved seating tiers radiating right -->
+  <g stroke="#E9E6FF" stroke-opacity="0.18" stroke-width="1.5">
+    <path d="M980 860 A480 480 0 0 1 1540 310"/>
+    <path d="M1070 860 A390 390 0 0 1 1540 400"/>
+    <path d="M1160 860 A300 300 0 0 1 1540 490"/>
+    <path d="M1250 860 A210 210 0 0 1 1540 580"/>
+  </g>
+
+  <!-- Conference rhythm & acoustic harmonic waves -->
+  <path d="M-40 410 C220 320, 440 510, 720 390 C990 275, 1260 470, 1640 340" stroke="url(#waveRibbon)" stroke-width="4"/>
+  <path d="M-40 465 C250 375, 480 565, 760 445 C1030 330, 1290 520, 1640 395" stroke="#ACF39D" stroke-opacity="0.32" stroke-width="2"/>
+  <path d="M-40 520 C290 435, 520 615, 810 500 C1080 395, 1320 570, 1640 455" stroke="#E9E6FF" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Time-slot vertical frequency bars -->
+  <g stroke="#ACF39D" stroke-opacity="0.36" stroke-width="3" stroke-linecap="round">
+    <line x1="920" y1="210" x2="920" y2="290"/>
+    <line x1="960" y1="180" x2="960" y2="320"/>
+    <line x1="1000" y1="145" x2="1000" y2="355"/>
+    <line x1="1040" y1="195" x2="1040" y2="305"/>
+    <line x1="1080" y1="160" x2="1080" y2="340"/>
+    <line x1="1120" y1="205" x2="1120" y2="295"/>
+  </g>
+</svg>

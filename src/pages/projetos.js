@@ -32,6 +32,7 @@ let activeAxis = 'all';
 let searchQuery = '';
 let lastFocusedElement = null;
 let closeTimer = null;
+let hasRenderedInitial = false;
 
 // ── DOM References ──
 const searchInputEl = document.getElementById('project-search');
@@ -212,6 +213,18 @@ function closeProjectModal() {
   modalEl.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
 
+  try {
+    const currentUrl = new URL(window.location.href);
+    if (currentUrl.searchParams.has('projeto')) {
+      currentUrl.searchParams.delete('projeto');
+      const remainingSearch = currentUrl.searchParams.toString();
+      const nextUrl = `${currentUrl.pathname}${remainingSearch ? `?${remainingSearch}` : ''}${currentUrl.hash}`;
+      window.history.replaceState({}, '', nextUrl);
+    }
+  } catch {
+    // Ignore URL/history errors
+  }
+
   const finishClose = () => {
     closeTimer = null;
     if (modalEl.classList.contains('is-open')) return;
@@ -263,12 +276,25 @@ function renderProjects() {
 
   filtered.forEach(project => {
     const axisLabel = axisLabelById.get(project.axis) || project.axis;
+    const ecoImageSrc = project.image;
     const card = document.createElement('article');
+    card.setAttribute('data-motion-card', '');
+    card.setAttribute('data-tilt-card', '');
+    card.setAttribute('data-cursor-card', '');
+    card.setAttribute('data-cursor-label', 'Ver');
+    card.setAttribute('data-project-id', project.id);
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `Ver detalhes e impacto de ${project.title}`);
     card.className =
-      'rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 flex flex-col h-full justify-between transition hover:border-forest hover:shadow-md';
+      'group rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 flex flex-col h-full justify-between transition hover:border-forest hover:shadow-md overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-forest';
 
     card.innerHTML = `
       <div>
+        <div class="eco-media -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[7px] bg-obsidian/15 aspect-[16/9]" aria-hidden="true">
+          <img data-eco-src="${escapeHtml(ecoImageSrc)}" alt="" loading="lazy" decoding="async"
+            class="eco-media-img h-full w-full object-cover block" />
+        </div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span class="eyebrow rounded-full bg-lavender border border-forest/20 px-3 py-1 text-forest">
             ${escapeHtml(axisLabel)}
@@ -278,7 +304,7 @@ function renderProjects() {
           </span>
         </div>
 
-        <h2 class="text-lg font-bold text-obsidian leading-snug mb-2">${escapeHtml(project.title)}</h2>
+        <h2 class="text-lg font-bold text-obsidian group-hover:text-forest transition-colors leading-snug mb-2">${escapeHtml(project.title)}</h2>
         <p class="text-sm text-obsidian/75 leading-relaxed mb-4">${escapeHtml(project.summary)}</p>
       </div>
 
@@ -308,21 +334,31 @@ function renderProjects() {
               .join('')}
           </div>
 
-          <button type="button"
-            class="open-project-btn inline-flex items-center justify-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white hover:brightness-110 transition min-h-[44px] cursor-pointer"
-            aria-label="Ver detalhes e impacto de ${escapeHtml(project.title)}">
+          <span
+            class="open-project-btn inline-flex items-center justify-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white group-hover:brightness-110 transition min-h-[44px]"
+            aria-hidden="true">
             <span>Ver detalhes</span>
             ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
-          </button>
+          </span>
         </div>
       </div>
     `;
 
-    const openBtn = card.querySelector('.open-project-btn');
-    openBtn.addEventListener('click', () => openProjectModal(project, openBtn));
+    card.addEventListener('click', () => openProjectModal(project, card));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProjectModal(project, card);
+      }
+    });
 
     gridEl.appendChild(card);
   });
+
+  if (hasRenderedInitial) {
+    window.dispatchEvent(new CustomEvent('ccs:projects-rendered'));
+  }
+  hasRenderedInitial = true;
 }
 
 // ── Search & Modal Events ──
@@ -379,3 +415,12 @@ modalEl.addEventListener('keydown', e => {
 // ── Boot ──
 renderFilters();
 renderProjects();
+
+const requestedProjectId = new URLSearchParams(window.location.search).get('projeto');
+if (requestedProjectId) {
+  const matchedProject = projects.find(p => p.id === requestedProjectId);
+  if (matchedProject) {
+    const matchedCard = gridEl.querySelector(`[data-project-id="${CSS.escape(matchedProject.id)}"]`);
+    openProjectModal(matchedProject, matchedCard || undefined);
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="spBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="60%" stop-color="#17332D"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+    <radialGradient id="spSun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(645 95) scale(170)">
+      <stop offset="0%" stop-color="#ACF39D" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#ACF39D" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ACF39D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#spBg)"/>
+  <circle cx="645" cy="95" r="170" fill="url(#spSun)"/>
+  <circle cx="645" cy="95" r="42" fill="#ACF39D"/>
+  <circle cx="645" cy="95" r="76" stroke="#ACF39D" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="5 6"/>
+
+  <!-- Campus shed rooftops & dual tilted photovoltaic arrays -->
+  <polygon points="85,355 185,205 445,205 365,355" fill="#0B181A" stroke="#ACF39D" stroke-width="2"/>
+  <polygon points="395,355 475,235 675,235 615,355" fill="#102523" stroke="#ACF39D" stroke-opacity="0.8" stroke-width="2"/>
+  <path d="M135 280 H405 M160 242 H425 M110 318 H385 M270 205 L180 355 M355 205 L270 355" stroke="#ACF39D" stroke-opacity="0.38" stroke-width="1.4"/>
+  <path d="M435 295 H645 M545 235 L485 355 M610 235 L550 355" stroke="#E9E6FF" stroke-opacity="0.32" stroke-width="1.4"/>
+
+  <!-- 210 kWp sinusoidal inverter wave -->
+  <path d="M40 405 C120 375, 180 430, 260 400 C340 370, 400 430, 480 400 C560 370, 640 420, 760 390" stroke="#ACF39D" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M105 90 L86 130 H112 L100 162 L134 116 H108 Z" fill="#ACF39D"/>
+</svg>

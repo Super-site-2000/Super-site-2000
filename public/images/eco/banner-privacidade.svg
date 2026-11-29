@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="privBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="70%" stop-color="#111C21"/>
+      <stop offset="100%" stop-color="#29524A" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#privBg)"/>
+
+  <!-- Monolithic layered local-storage / privacy shields -->
+  <g transform="translate(1030, 180)">
+    <rect x="60" y="60" width="320" height="420" rx="28" stroke="#E9E6FF" stroke-opacity="0.16" stroke-width="1.5"/>
+    <rect x="30" y="30" width="320" height="420" rx="28" stroke="#ACF39D" stroke-opacity="0.28" stroke-width="1.5" fill="#29524A" fill-opacity="0.12"/>
+    <path d="M160 120 L270 165 V270 C270 345, 222 395, 160 420 C98 395, 50 345, 50 270 V165 Z" fill="#06070E" fill-opacity="0.45" stroke="#ACF39D" stroke-opacity="0.65" stroke-width="2"/>
+    <path d="M124 265 L150 292 L204 232" stroke="#ACF39D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Minimal low-carbon circuit baseline -->
+  <path d="M0 720 H740 L820 640 H1020" stroke="#ACF39D" stroke-opacity="0.25" stroke-width="1.5"/>
+  <circle cx="1020" cy="640" r="6" fill="#ACF39D" fill-opacity="0.6"/>
+</svg>

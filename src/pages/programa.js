@@ -18,6 +18,7 @@ let activeDay = localFilter ? 'all' : 'dia1';
 let activeAxis = 'all';
 let onlySaved = false;
 let savedIds = loadSavedSessions();
+let hasRenderedInitial = false;
 
 // ── Lookups ──
 const axisLabelById = new Map(axes.map(a => [a.id, a.label]));
@@ -225,6 +226,7 @@ function renderSessions() {
     const axisLabel = axisLabelById.get(s.axis) || s.axis;
 
     const card = document.createElement('article');
+    card.setAttribute('data-motion-card', '');
     card.className = `rounded-lg border p-6 flex flex-col h-full justify-between transition ${
       isSaved
         ? 'bg-lavender/50 border-forest shadow-sm'
@@ -292,6 +294,11 @@ function renderSessions() {
 
     sessionsGridEl.appendChild(card);
   });
+
+  if (hasRenderedInitial) {
+    window.dispatchEvent(new CustomEvent('ccs:sessions-rendered'));
+  }
+  hasRenderedInitial = true;
 }
 
 // ── Event Listeners ──

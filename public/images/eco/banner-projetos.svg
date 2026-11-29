@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="projBnrBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="55%" stop-color="#17302C"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+    <linearGradient id="cellGrad" x1="650" y1="180" x2="1480" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#29524A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#06070E" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#projBnrBg)"/>
+
+  <!-- Diagonal sunlight rays -->
+  <path d="M1150 -40 L620 900 M1320 -40 L790 900 M1490 -40 L960 900" stroke="#ACF39D" stroke-opacity="0.14" stroke-width="2"/>
+
+  <!-- Axonometric geometric photovoltaic facets -->
+  <g stroke="#ACF39D" stroke-opacity="0.42" stroke-width="1.75">
+    <polygon points="740,560 960,440 1200,560 980,680" fill="url(#cellGrad)"/>
+    <polygon points="1010,410 1230,290 1470,410 1250,530" fill="url(#cellGrad)"/>
+    <polygon points="995,705 1215,585 1455,705 1235,825" fill="url(#cellGrad)"/>
+    <polygon points="520,700 720,590 940,700 740,810" fill="url(#cellGrad)"/>
+  </g>
+
+  <!-- Fine internal solar cell grid lines -->
+  <g stroke="#E9E6FF" stroke-opacity="0.22" stroke-width="1">
+    <line x1="850" y1="500" x2="1090" y2="620"/>
+    <line x1="850" y1="620" x2="1090" y2="500"/>
+    <line x1="1120" y1="350" x2="1360" y2="470"/>
+    <line x1="1120" y1="470" x2="1360" y2="350"/>
+  </g>
+
+  <!-- Glowing telemetry energy nodes -->
+  <circle cx="1230" cy="290" r="8" fill="#ACF39D"/>
+  <circle cx="960" cy="440" r="7" fill="#ACF39D"/>
+  <circle cx="1215" cy="585" r="7" fill="#E9E6FF"/>
+</svg>

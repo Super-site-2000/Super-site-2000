@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="cvBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3F38"/>
+      <stop offset="60%" stop-color="#29524A"/>
+      <stop offset="100%" stop-color="#06070E"/>
+    </linearGradient>
+    <linearGradient id="cvLeaf" x1="310" y1="75" x2="490" y2="255" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ACF39D"/>
+      <stop offset="100%" stop-color="#3E7C6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cvBg)"/>
+
+  <!-- Urban Compost Terraces -->
+  <path d="M0 340 C190 295, 360 365, 560 325 C680 300, 740 320, 800 310 V450 H0 Z" fill="#06070E" fill-opacity="0.38"/>
+  <circle cx="400" cy="215" r="145" stroke="#ACF39D" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 8"/>
+
+  <!-- Plant-Based Ceramic Bowl & Botanical Harvest -->
+  <path d="M270 232 H530 C522 302, 470 340, 400 340 C330 340, 278 302, 270 232 Z" fill="#E9E6FF" fill-opacity="0.16" stroke="#E9E6FF" stroke-width="2.25"/>
+  <path d="M400 232 C400 158, 448 108, 520 102 C510 175, 460 222, 400 232 Z" fill="url(#cvLeaf)" opacity="0.92"/>
+  <path d="M400 232 C400 158, 352 108, 280 102 C290 175, 340 222, 400 232 Z" fill="#ACF39D" fill-opacity="0.52" stroke="#ACF39D" stroke-width="1.5"/>
+  <path d="M400 232 V72" stroke="#E9E6FF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="400" cy="72" r="8" fill="#ACF39D"/>
+
+  <!-- Stainless Zero-Plastic Refill Bottle Left & Local Harvest Ring Right -->
+  <rect x="118" y="175" width="44" height="105" rx="14" stroke="#ACF39D" stroke-opacity="0.55" stroke-width="2" fill="#06070E" fill-opacity="0.25"/>
+  <rect x="129" y="156" width="22" height="19" rx="4" stroke="#E9E6FF" stroke-opacity="0.6" stroke-width="1.75"/>
+  <circle cx="650" cy="185" r="36" stroke="#E9E6FF" stroke-opacity="0.35" stroke-width="1.5" fill="#ACF39D" fill-opacity="0.1"/>
+  <path d="M636 186 L646 196 L666 174" stroke="#ACF39D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

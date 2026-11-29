@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="czBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="55%" stop-color="#142428"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+    <linearGradient id="czArea" x1="90" y1="110" x2="660" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ACF39D" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ACF39D" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#czBg)"/>
+
+  <!-- Target 2035 Net-Zero Horizon Grid -->
+  <g stroke="#E9E6FF" stroke-opacity="0.14" stroke-width="1">
+    <line x1="70" y1="120" x2="730" y2="120"/>
+    <line x1="70" y1="200" x2="730" y2="200"/>
+    <line x1="70" y1="280" x2="730" y2="280"/>
+    <line x1="70" y1="350" x2="730" y2="350" stroke="#ACF39D" stroke-opacity="0.55" stroke-width="1.75"/>
+  </g>
+
+  <!-- Decarbonization Curve Plunging to Net Zero 2035 -->
+  <path d="M80 115 C220 120, 320 215, 450 285 C540 330, 610 348, 690 350 L690 350 L80 350 Z" fill="url(#czArea)"/>
+  <path d="M80 115 C220 120, 320 215, 450 285 C540 330, 610 348, 690 350" stroke="#ACF39D" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Milestone Nodes & Net Zero Ring at 2035 -->
+  <circle cx="80" cy="115" r="8" fill="#E9E6FF"/>
+  <circle cx="385" cy="248" r="8" fill="#ACF39D"/>
+  <circle cx="690" cy="350" r="14" fill="#06070E" stroke="#ACF39D" stroke-width="3.5"/>
+  <circle cx="690" cy="350" r="32" stroke="#ACF39D" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Top 200 UI GreenMetric Podium Accent -->
+  <g stroke="#E9E6FF" stroke-opacity="0.4" stroke-width="1.5" fill="#29524A" fill-opacity="0.35">
+    <rect x="545" y="105" width="38" height="75" rx="4"/>
+    <rect x="595" y="75" width="38" height="105" rx="4" stroke="#ACF39D"/>
+    <rect x="645" y="125" width="38" height="55" rx="4"/>
+  </g>
+</svg>
