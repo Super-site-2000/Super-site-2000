@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="aqBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="55%" stop-color="#112A32"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+    <linearGradient id="aqDrop" x1="400" y1="90" x2="400" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9E6FF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ACF39D" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#aqBg)"/>
+
+  <!-- Concentric water telemetry sonar rings -->
+  <circle cx="400" cy="235" r="185" stroke="#E9E6FF" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="400" cy="235" r="140" stroke="#ACF39D" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="400" cy="235" r="95" stroke="#ACF39D" stroke-opacity="0.38" stroke-width="1.5"/>
+
+  <!-- Precision Hydrological Pipes & IoT Flow Nodes -->
+  <path d="M50 235 H240 M560 235 H750 M150 235 V125 H275 M650 235 V345 H525" stroke="#E9E6FF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="150" cy="235" r="10" fill="#ACF39D"/>
+  <circle cx="275" cy="125" r="8" fill="#E9E6FF"/>
+  <circle cx="650" cy="235" r="10" fill="#ACF39D"/>
+  <circle cx="525" cy="345" r="8" fill="#E9E6FF"/>
+
+  <!-- Central Glass Water Droplet Prism -->
+  <path d="M400 105 C400 105 478 205 478 256 A78 78 0 1 1 322 256 C322 205 400 105 400 105 Z" fill="url(#aqDrop)" stroke="#ACF39D" stroke-width="2.5"/>
+  <path d="M352 268 Q376 248 400 268 T448 268" stroke="#06070E" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M356 292 Q382 276 408 292 T442 292" stroke="#ACF39D" stroke-width="2" stroke-linecap="round"/>
+</svg>

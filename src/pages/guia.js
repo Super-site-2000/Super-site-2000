@@ -91,6 +91,7 @@ const CHECKLIST_ITEMS = [
 let distanceKm = 12;
 let selectedModeId = 'transit';
 let displayedCo2 = 0.67;
+let hasCo2Booted = false;
 
 const rangeEl = document.getElementById('co2-distance-range');
 const numEl = document.getElementById('co2-distance-num');
@@ -225,6 +226,11 @@ function updateCo2Estimator() {
     const fillEl = row.querySelector('.mode-bar-fill');
     if (fillEl) fillEl.style.width = `${barWidth}%`;
   });
+
+  if (hasCo2Booted) {
+    window.dispatchEvent(new CustomEvent('ccs:co2-updated', { detail: { selectedCo2, savings } }));
+  }
+  hasCo2Booted = true;
 }
 
 rangeEl.addEventListener('input', () => {
@@ -365,6 +371,11 @@ function renderChecklist() {
       saveChecklist();
       applyChecklistItemStyle(li, checkbox.checked);
       updateChecklistProgress();
+      window.dispatchEvent(
+        new CustomEvent('ccs:checklist-toggled', {
+          detail: { element: li, checked: checkbox.checked },
+        })
+      );
     });
 
     checklistListEl.appendChild(li);

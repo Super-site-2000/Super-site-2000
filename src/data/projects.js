@@ -10,6 +10,7 @@ export const projects = [
     axis: 'energy',
     school: 'ISEL',
     partner: 'ADENE — Agência para a Energia',
+    image: '/images/eco/proj-solarpoli.svg',
     summary:
       'Instalação de 480 painéis fotovoltaicos nos telhados do ISEL e da ESCS, com capacidade total de 210 kWp. Sistema de autoconsumo coletivo que cobre 38% das necessidades energéticas dos dois campus.',
     impact: [
@@ -27,6 +28,7 @@ export const projects = [
     axis: 'energy',
     school: 'ISEL',
     partner: 'EPAL — Empresa Portuguesa das Águas Livres',
+    image: '/images/eco/proj-aquacampus.svg',
     summary:
       'Rede de sensores IoT para monitorização do consumo hídrico em tempo real nos campus da UPL. Deteção automática de fugas e otimização da rega dos espaços verdes com recurso a dados meteorológicos.',
     impact: [
@@ -44,6 +46,7 @@ export const projects = [
     axis: 'circular',
     school: 'ISEL / ESSL (ESTeSL)',
     partner: 'Lipor — Serviço Intermunicipalizado de Gestão de Resíduos',
+    image: '/images/eco/proj-circularlab.svg',
     summary:
       'Programa de reutilização e reciclagem de materiais de laboratório: reagentes, vidro, plástico e equipamentos eletrónicos. Inclui plataforma digital de partilha entre escolas da UPL.',
     impact: [
@@ -61,6 +64,7 @@ export const projects = [
     axis: 'circular',
     school: 'ESELx',
     partner: 'QUERCUS — Associação Nacional de Conservação da Natureza',
+    image: '/images/eco/proj-biocorredores.svg',
     summary:
       'Criação de corredores ecológicos entre os campus de Benfica e Chelas com plantação de espécies autóctones, instalação de caixas-ninho e jardins de polinizadores. Integração com percursos pedagógicos.',
     impact: [
@@ -78,6 +82,7 @@ export const projects = [
     axis: 'mobility',
     school: 'UPL (transversal)',
     partner: 'Metro de Lisboa · Carris · CP',
+    image: '/images/eco/proj-moveupl.svg',
     summary:
       'Programa de incentivo ao transporte público e mobilidade ativa entre as escolas da UPL, com passes intermodais subsidiados, ligação direta por Metro e Carris e estacionamento coberto para bicicletas.',
     impact: [
@@ -95,6 +100,7 @@ export const projects = [
     axis: 'food',
     school: 'ESELx / ESCS',
     partner: 'Associação Vegetariana Portuguesa',
+    image: '/images/eco/proj-cantinaverde.svg',
     summary:
       'Transformação das cantinas da UPL com 60% de opções vegetais, fornecedores locais (raio < 100 km), eliminação de plástico descartável e sistema de compostagem de resíduos orgânicos on-campus.',
     impact: [
@@ -112,6 +118,7 @@ export const projects = [
     axis: 'energy',
     school: 'UPL (transversal)',
     partner: 'Rede Campus Sustentável / UI GreenMetric',
+    image: '/images/eco/proj-campuszero.svg',
     summary:
       'Plano estratégico integrado para atingir a neutralidade carbónica em todos os campus da UPL até 2035: auditoria energética completa, roadmap de descarbonização, sistema MRV e relatório anual de progresso.',
     impact: [
@@ -129,6 +136,7 @@ export const projects = [
     axis: 'education',
     school: 'ESELx',
     partner: 'UNESCO / Comissão Nacional',
+    image: '/images/eco/proj-eduods.svg',
     summary:
       'Projeto de investigação-ação para integrar os ODS em 24 unidades curriculares de 6 cursos da UPL. Formação de 85 docentes e criação de um repositório aberto de recursos pedagógicos.',
     impact: [

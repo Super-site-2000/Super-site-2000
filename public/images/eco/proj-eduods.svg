@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="edBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="58%" stop-color="#1A2C30"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+    <linearGradient id="edBook" x1="220" y1="120" x2="580" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ACF39D" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#E9E6FF" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#edBg)"/>
+
+  <!-- 17-node SDG Constellation Orbit -->
+  <circle cx="400" cy="225" r="172" stroke="#E9E6FF" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="400" cy="225" r="128" stroke="#ACF39D" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 8"/>
+
+  <!-- Open Sustainable Curricula Volume -->
+  <path d="M210 315 L210 155 C275 138, 342 145, 400 172 C458 145, 525 138, 590 155 L590 315 C525 298, 458 304, 400 330 C342 304, 275 298, 210 315 Z" fill="url(#edBook)" fill-opacity="0.25" stroke="#ACF39D" stroke-width="2.25"/>
+  <line x1="400" y1="172" x2="400" y2="330" stroke="#E9E6FF" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M242 195 C292 184, 338 188, 374 205 M242 232 C292 221, 338 225, 374 242 M242 269 C292 258, 338 262, 374 279" stroke="#E9E6FF" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M558 195 C508 184, 462 188, 426 205 M558 232 C508 221, 462 225, 426 242 M558 269 C508 258, 462 262, 426 279" stroke="#E9E6FF" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Constellation Nodes Above Curricula -->
+  <circle cx="400" cy="88" r="11" fill="#ACF39D"/>
+  <circle cx="315" cy="102" r="7" fill="#E9E6FF"/>
+  <circle cx="485" cy="102" r="7" fill="#E9E6FF"/>
+  <circle cx="245" cy="128" r="5" fill="#ACF39D" fill-opacity="0.8"/>
+  <circle cx="555" cy="128" r="5" fill="#ACF39D" fill-opacity="0.8"/>
+  <path d="M245 128 L315 102 L400 88 L485 102 L555 128" stroke="#ACF39D" stroke-opacity="0.45" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bioBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C1B19"/>
+      <stop offset="55%" stop-color="#29524A"/>
+      <stop offset="100%" stop-color="#06070E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bioBg)"/>
+
+  <!-- Rolling Green Corridor Hills (Benfica <-> Chelas) -->
+  <path d="M0 330 Q200 250 410 305 T800 275 V450 H0 Z" fill="#06070E" fill-opacity="0.45"/>
+  <path d="M0 375 Q240 315 490 365 T800 340 V450 H0 Z" fill="#142C27"/>
+
+  <!-- Autochthonous Pine & Cork Oak Tree Silhouettes -->
+  <g stroke="#ACF39D" stroke-width="2" fill="#ACF39D" fill-opacity="0.2">
+    <path d="M180 335 V230 M140 230 C140 190, 220 190, 220 230 Z"/>
+    <circle cx="330" cy="210" r="46"/>
+    <path d="M330 330 V235 M330 255 L350 230"/>
+    <circle cx="510" cy="188" r="56" fill-opacity="0.28"/>
+    <path d="M510 340 V215"/>
+    <path d="M640 325 V245 M608 245 C608 212, 672 212, 672 245 Z"/>
+  </g>
+
+  <!-- Bird & Pollinator Flight Paths -->
+  <path d="M90 155 C240 95, 360 140, 480 105 C590 72, 675 130, 750 110" stroke="#E9E6FF" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <path d="M235 122 L248 115 L258 124 M455 102 L468 95 L478 104 M630 108 L642 100 L652 109" stroke="#ACF39D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

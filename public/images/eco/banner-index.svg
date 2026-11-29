@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="idxBeam" x1="1380" y1="40" x2="520" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ACF39D" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#29524A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="idxTerrace" x1="920" y1="360" x2="1520" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ACF39D" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#29524A" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <polygon points="1600,0 980,0 380,900 1120,900" fill="url(#idxBeam)" opacity="0.45"/>
+
+  <!-- Monumental sustainable Pombaline wing & green pavilion -->
+  <g stroke="#E9E6FF" stroke-opacity="0.24" stroke-width="1.5">
+    <path d="M880 760 V330 L1180 265 L1490 340 V760"/>
+    <path d="M880 430 H1490 M880 540 H1490 M880 650 H1490"/>
+    <path d="M950 760 V680 A32 32 0 0 1 1014 680 V760"/>
+    <path d="M1044 760 V680 A32 32 0 0 1 1108 680 V760"/>
+    <path d="M1138 760 V680 A32 32 0 0 1 1202 680 V760"/>
+    <path d="M1232 760 V680 A32 32 0 0 1 1296 680 V760"/>
+    <path d="M1326 760 V680 A32 32 0 0 1 1390 680 V760"/>
+  </g>
+
+  <!-- Biophilic cantilevered timber canopy -->
+  <path d="M790 365 C980 245, 1290 220, 1560 315 L1510 385 C1270 305, 1010 320, 820 420 Z" fill="url(#idxTerrace)" stroke="#ACF39D" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M920 355 V295 M1060 325 V265 M1200 315 V255 M1340 330 V272" stroke="#ACF39D" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Urban tree crowns foreground/background -->
+  <path d="M100 840 C130 695, 255 615, 420 600 C370 725, 240 815, 100 840 Z" fill="#29524A" fill-opacity="0.45" stroke="#ACF39D" stroke-opacity="0.4" stroke-width="1.75"/>
+  <path d="M100 840 C210 745, 315 665, 420 600" stroke="#ACF39D" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M1310 760 C1330 620, 1430 520, 1575 495 C1545 635, 1445 730, 1310 760 Z" fill="#ACF39D" fill-opacity="0.22" stroke="#ACF39D" stroke-opacity="0.5" stroke-width="1.75"/>
+
+  <!-- Ground plaza contour -->
+  <path d="M0 760 H1600" stroke="#ACF39D" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M0 805 C420 770, 960 835, 1600 785" stroke="#E9E6FF" stroke-opacity="0.18" stroke-width="1.5"/>
+</svg>

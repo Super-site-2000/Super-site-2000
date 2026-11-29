@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="guiaBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="65%" stop-color="#132624"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#guiaBg)"/>
+
+  <!-- Intersecting Lisbon Metro (Blue & Red), CP & Cycling Lanes -->
+  <path d="M-80 640 C260 640, 420 420, 780 420 C1120 420, 1280 230, 1680 230" stroke="#ACF39D" stroke-opacity="0.52" stroke-width="6" stroke-linecap="round"/>
+  <path d="M-80 680 C290 680, 450 470, 810 470 C1150 470, 1310 280, 1680 280" stroke="#E9E6FF" stroke-opacity="0.28" stroke-width="3" stroke-dasharray="14 10"/>
+  <path d="M620 940 C690 620, 880 390, 1340 -40" stroke="#29524A" stroke-width="18" stroke-opacity="0.65"/>
+  <path d="M620 940 C690 620, 880 390, 1340 -40" stroke="#ACF39D" stroke-opacity="0.4" stroke-width="2"/>
+
+  <!-- Station interchange circles -->
+  <g>
+    <circle cx="485" cy="512" r="16" fill="#06070E" stroke="#ACF39D" stroke-width="4"/>
+    <circle cx="835" cy="422" r="22" fill="#ACF39D" fill-opacity="0.2" stroke="#ACF39D" stroke-width="3"/>
+    <circle cx="835" cy="422" r="9" fill="#E9E6FF"/>
+    <circle cx="1290" cy="276" r="16" fill="#06070E" stroke="#E9E6FF" stroke-width="4"/>
+  </g>
+
+  <!-- Stylized active mobility cycle wheel arc -->
+  <circle cx="1320" cy="680" r="115" stroke="#ACF39D" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="1320" cy="680" r="70" stroke="#E9E6FF" stroke-opacity="0.22" stroke-width="1.5"/>
+</svg>

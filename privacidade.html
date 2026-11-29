@@ -7,21 +7,28 @@
   <title>Privacidade &amp; Termos de Utilização — CCS 2027</title>
   <meta name="description"
     content="Política de privacidade sem cookies de rastreio, uso de armazenamento local e termos de utilização do Companheiro Digital CCS 2027." />
+  <script>
+    (function(){try{var d=document.documentElement;localStorage.removeItem('ccs2027_eco_mode');var m=localStorage.getItem('ccs2027_eco_mode_v2');var off=m==='off';d.classList.add(off?'eco-mode-off':'eco-mode-on');if(off&&sessionStorage.getItem('ccs_curtain_in')==='1'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('ccs_curtain_in');window.__ccsCurtainIn=true;d.classList.add('curtain-loading');}}catch(e){document.documentElement.classList.add('eco-mode-on');}})();
+  </script>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 
 <body class="bg-blush text-obsidian font-sans">
 
-  <main id="main-content">
+  <main id="main-content" data-page="privacidade">
 
     <!-- ════════════════════════════════════════════════════
          HEADER BAND — Dark Obsidian (#06070E)
          ════════════════════════════════════════════════════ -->
     <section class="bg-obsidian text-white relative overflow-hidden pt-16 pb-12 md:pt-20 md:pb-16">
+      <div class="eco-media eco-hero-media pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img data-eco-src="/images/eco/banner-privacidade.svg" alt="" decoding="async"
+          class="eco-media-img h-full w-full object-cover opacity-30 mix-blend-luminosity" />
+      </div>
       <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-4xl px-4 md:px-6 lg:px-8">
         <span data-hero-stagger class="eyebrow text-mint mb-3 block">Transparência &amp; Dados</span>
-        <h1 data-hero-stagger class="display-h2 text-white mb-4">Privacidade &amp; Termos de Utilização</h1>
+        <h1 data-hero-stagger class="display-h2 font-extrabold tracking-tight text-white mb-4">Privacidade <span class="text-mint">&amp; Transparência.</span></h1>
         <p data-hero-stagger class="text-white/65 text-base md:text-lg leading-relaxed mb-6">
           O Companheiro Digital da 9.ª Conferência Campus Sustentável 2027 foi concebido segundo princípios de
           privacidade por defeito e baixa pegada digital.
@@ -46,11 +53,11 @@
       <div class="mx-auto max-w-4xl px-4 md:px-6 lg:px-8 space-y-12">
 
         <!-- Secção 1: Política de Privacidade & Dados -->
-        <article id="privacidade" data-reveal
+        <article id="privacidade" data-reveal data-motion-card data-privacidade-chapter
           class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 md:p-8 space-y-6">
           <div>
             <span class="eyebrow text-forest block mb-2">Privacy by Design</span>
-            <h2 class="display-h2 text-obsidian">Política de Privacidade &amp; Dados</h2>
+            <h2 class="display-h2 font-bold tracking-tight text-obsidian">Política de Privacidade.</h2>
           </div>
 
           <div class="space-y-5 text-sm md:text-base text-obsidian/80 leading-relaxed">
@@ -67,7 +74,7 @@
             <div>
               <h3 class="text-base font-bold text-obsidian mb-1.5">Fontes alojadas localmente</h3>
               <p class="text-sm md:text-base text-obsidian/80">
-                A família tipográfica <strong>Inter</strong> é servida integralmente a partir de ficheiros locais do
+                As famílias tipográficas <strong>Inter</strong> e <strong>Instrument Serif</strong> são servidas integralmente a partir de ficheiros locais do
                 próprio site, evitando pedidos a servidores externos de fontes e garantindo carregamento rápido e
                 privado em qualquer página.
               </p>
@@ -79,9 +86,10 @@
               <p class="text-sm md:text-base text-obsidian/80 mb-4">
                 Apenas funcionalidades estritamente solicitadas pelo utilizador guardam preferências localmente no
                 próprio browser — nomeadamente as sessões guardadas em <strong>&ldquo;Meu Percurso&rdquo;</strong> (<a
-                  href="/programa.html" class="text-forest font-semibold hover:underline">Programa</a>) e o progresso da
+                  href="/programa.html" class="text-forest font-semibold hover:underline">Programa</a>), o progresso da
                 <strong>&ldquo;Checklist Sustentável&rdquo;</strong> (<a href="/guia.html"
-                  class="text-forest font-semibold hover:underline">Guia de Mobilidade</a>). Estes dados permanecem
+                  class="text-forest font-semibold hover:underline">Guia de Mobilidade</a>) e a preferência visual do
+                botão <strong>Eco Mode</strong> (<code>ccs2027_eco_mode_v2</code>). Estes dados permanecem
                 exclusivamente no seu dispositivo e nunca são transmitidos a servidores externos.
               </p>
 
@@ -125,11 +133,11 @@
         </article>
 
         <!-- Secção 2: Termos de Utilização -->
-        <article id="termos" data-reveal
+        <article id="termos" data-reveal data-motion-card data-privacidade-chapter
           class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 md:p-8 space-y-5">
           <div>
             <span class="eyebrow text-forest block mb-2">Condições Académicas</span>
-            <h2 class="display-h2 text-obsidian">Termos de Utilização</h2>
+            <h2 class="display-h2 font-bold tracking-tight text-obsidian">Termos de Utilização.</h2>
           </div>
 
           <div class="space-y-4 text-sm md:text-base text-obsidian/80 leading-relaxed">
@@ -151,8 +159,8 @@
               <ul class="list-disc pl-5 space-y-1 m-0">
                 <li>Cartografia base: &copy; OpenStreetMap contributors (licença Open Database License — ODbL).</li>
                 <li>Iconografia vetorial baseada no conjunto Lucide Icons (licença ISC).</li>
-                <li>Tipografia: Inter (SIL Open Font License 1.1), servida localmente via
-                  <code>@fontsource/inter</code>.</li>
+                <li>Tipografia: Inter &amp; Instrument Serif (SIL Open Font License 1.1), servidas localmente via
+                  <code>@fontsource</code>.</li>
               </ul>
             </div>
           </div>

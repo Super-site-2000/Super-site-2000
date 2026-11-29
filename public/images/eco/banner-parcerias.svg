@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="parcBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="60%" stop-color="#1E2B36"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#parcBg)"/>
+
+  <!-- Orbital network halo -->
+  <ellipse cx="1140" cy="450" rx="360" ry="210" transform="rotate(-14 1140 450)" stroke="#ACF39D" stroke-opacity="0.26" stroke-width="1.5"/>
+  <ellipse cx="1140" cy="450" rx="255" ry="340" transform="rotate(24 1140 450)" stroke="#E9E6FF" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Interconnecting mesh bridges representing 8 UPL Schools & Partners -->
+  <g stroke="#ACF39D" stroke-opacity="0.35" stroke-width="1.75">
+    <path d="M840 310 L1080 230 L1340 330 L1410 530 L1180 680 L910 610 Z"/>
+    <path d="M840 310 L1180 680 M1080 230 L910 610 M1340 330 L910 610 M840 310 L1410 530"/>
+  </g>
+
+  <!-- Network nodes -->
+  <g>
+    <circle cx="840" cy="310" r="10" fill="#ACF39D"/>
+    <circle cx="1080" cy="230" r="12" fill="#E9E6FF"/>
+    <circle cx="1340" cy="330" r="10" fill="#ACF39D"/>
+    <circle cx="1410" cy="530" r="11" fill="#ACF39D"/>
+    <circle cx="1180" cy="680" r="10" fill="#E9E6FF"/>
+    <circle cx="910" cy="610" r="10" fill="#ACF39D"/>
+    <circle cx="1135" cy="455" r="24" fill="#ACF39D" fill-opacity="0.2" stroke="#ACF39D" stroke-width="2"/>
+    <circle cx="1135" cy="455" r="9" fill="#ACF39D"/>
+  </g>
+</svg>

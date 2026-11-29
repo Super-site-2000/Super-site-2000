@@ -10,6 +10,8 @@ const PROJECT_STORAGE_KEYS = [
   'ccs2027_saved_sessions',
   'ccs2027_mobility_checklist',
   'ccs2027_alerts_subscription',
+  'ccs2027_eco_mode_v2',
+  'ccs2027_eco_mode',
 ];
 
 const clearBtn = document.getElementById('clear-local-data-btn');
@@ -31,7 +33,7 @@ if (clearBtn && feedbackEl) {
 
     feedbackEl.textContent =
       removedCount > 0
-        ? 'Dados locais eliminados com sucesso: o "Meu Percurso", a Checklist Sustentável e as preferências guardadas neste dispositivo foram limpos.'
+        ? 'Dados locais eliminados com sucesso: o "Meu Percurso", a Checklist Sustentável, os alertas e a preferência do Eco Mode (ccs2027_eco_mode_v2) foram limpos neste dispositivo.'
         : 'Não existiam dados guardados neste dispositivo. O armazenamento local encontra-se totalmente limpo.';
     feedbackEl.classList.remove('hidden');
   });

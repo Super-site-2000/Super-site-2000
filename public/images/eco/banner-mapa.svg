@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="mapBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="60%" stop-color="#112224"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+    <linearGradient id="tejo" x1="0" y1="620" x2="1600" y2="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#29524A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ACF39D" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#mapBg)"/>
+
+  <!-- Tilted Lisbon urban grid meridians -->
+  <g stroke="#E9E6FF" stroke-opacity="0.12" stroke-width="1">
+    <path d="M220 0 L-60 900 M480 0 L190 900 M740 0 L440 900 M1000 0 L690 900 M1260 0 L940 900 M1520 0 L1190 900"/>
+    <path d="M0 160 L1600 70 M0 340 L1600 240 M0 520 L1600 410"/>
+  </g>
+
+  <!-- Elevation bathymetry & Lisbon hills contours -->
+  <path d="M-40 520 C260 440, 480 560, 810 470 C1080 395, 1340 500, 1640 420" stroke="#ACF39D" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M-40 585 C280 510, 520 620, 840 535 C1120 460, 1370 560, 1640 495" stroke="#ACF39D" stroke-opacity="0.3" stroke-width="1.75"/>
+  <path d="M-40 720 Q420 645 860 725 T1640 690 L1640 900 L-40 900 Z" fill="url(#tejo)"/>
+
+  <!-- Triangulated 3 Campus Hubs (Benfica, Chelas, Parque das Nações) -->
+  <path d="M360 350 L980 280 L1320 430 Z" stroke="#ACF39D" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 8"/>
+  <path d="M360 350 C620 470, 960 510, 1320 430" stroke="#E9E6FF" stroke-opacity="0.35" stroke-width="1.75"/>
+
+  <g>
+    <circle cx="360" cy="350" r="54" stroke="#ACF39D" stroke-opacity="0.28" stroke-width="1.5"/>
+    <circle cx="360" cy="350" r="14" fill="#ACF39D"/>
+    <circle cx="980" cy="280" r="68" stroke="#E9E6FF" stroke-opacity="0.28" stroke-width="1.5"/>
+    <circle cx="980" cy="280" r="14" fill="#ACF39D"/>
+    <circle cx="1320" cy="430" r="58" stroke="#ACF39D" stroke-opacity="0.32" stroke-width="1.5"/>
+    <circle cx="1320" cy="430" r="14" fill="#E9E6FF"/>
+  </g>
+
+  <!-- Compass azimuth ring top-right -->
+  <circle cx="1390" cy="175" r="82" stroke="#E9E6FF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M1390 80 V270 M1295 175 H1485" stroke="#ACF39D" stroke-opacity="0.25" stroke-width="1"/>
+</svg>

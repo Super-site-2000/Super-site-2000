@@ -2,15 +2,17 @@
  * Layout partilhado — Navbar + Modal de Alertas + Footer
  * Injeta skip-link, barra de navegação sticky, modal de subscrição de alertas e rodapé institucional em todas as páginas.
  */
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/inter/800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
 import { icon } from './icons.js';
 import { initAnimations } from './animations.js';
 
 const STORAGE_KEY = 'ccs2027_alerts_subscription';
+const ECO_STORAGE_KEY = 'ccs2027_eco_mode_v2';
+const LEGACY_ECO_STORAGE_KEY = 'ccs2027_eco_mode';
 
 const NAV_ITEMS = [
   { href: '/index.html', label: 'Início', page: 'index' },
@@ -88,6 +90,44 @@ function clearSubscription() {
 }
 
 /**
+ * Lê preferência do Eco Mode ('on' | 'off' | null)
+ */
+function readEcoPreference() {
+  try {
+    localStorage.removeItem(LEGACY_ECO_STORAGE_KEY);
+    return localStorage.getItem(ECO_STORAGE_KEY) === 'off' ? 'off' : 'on';
+  } catch {
+    return 'on';
+  }
+}
+
+/**
+ * Persiste preferência do Eco Mode em localStorage
+ */
+function saveEcoPreference(mode) {
+  try {
+    localStorage.removeItem(LEGACY_ECO_STORAGE_KEY);
+    localStorage.setItem(ECO_STORAGE_KEY, mode === 'off' ? 'off' : 'on');
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+/**
+ * Determina o estado inicial do Eco Mode: 'on' por defeito quando não guardado
+ */
+function getInitialEcoMode() {
+  return readEcoPreference() === 'off' ? 'off' : 'on';
+}
+
+/**
+ * Indica se o Eco Mode leve está ativo neste momento
+ */
+export function isEcoMode() {
+  return document.documentElement.classList.contains('eco-mode-on');
+}
+
+/**
  * Renderiza o skip-link de acessibilidade
  */
 function renderSkipLink() {
@@ -104,6 +144,7 @@ function renderSkipLink() {
 function createAlertsModal(onStateChange) {
   const overlay = document.createElement('div');
   overlay.id = 'alerts-modal';
+  overlay.setAttribute('data-lenis-prevent', '');
   overlay.className =
     'fixed inset-0 z-[120] hidden items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4 pointer-events-none';
   overlay.setAttribute('role', 'dialog');
@@ -113,7 +154,7 @@ function createAlertsModal(onStateChange) {
 
   const panel = document.createElement('div');
   panel.className =
-    'light-section relative w-full max-w-md rounded-lg border border-[rgba(6,7,14,0.16)] bg-white text-obsidian shadow-2xl overflow-hidden';
+    'ccs-alerts-panel light-section relative w-full max-w-md rounded-lg border border-[rgba(6,7,14,0.16)] bg-white text-obsidian shadow-2xl overflow-hidden';
   overlay.appendChild(panel);
 
   let previouslyFocused = null;
@@ -425,37 +466,127 @@ function escapeHtml(str) {
 }
 
 /**
+ * Cria o toast não bloqueante no canto inferior (auto-dismiss após 2,5s)
+ */
+function createEcoToast() {
+  const toast = document.createElement('div');
+  toast.id = 'eco-mode-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.setAttribute('aria-atomic', 'true');
+  toast.className =
+    'ccs-eco-toast pointer-events-none hidden fixed bottom-4 right-4 left-4 sm:left-auto z-[150] max-w-md rounded-full border border-mint/45 bg-obsidian/95 px-4 py-2.5 text-xs font-semibold text-white shadow-2xl backdrop-blur-md items-center gap-2.5';
+  toast.innerHTML = `
+    <span class="eco-toast-icon inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-forest text-mint">
+      ${icon('leaf', 'w-3.5 h-3.5')}
+    </span>
+    <span id="eco-mode-toast-text" class="leading-snug"></span>
+  `;
+
+  let dismissTimer = null;
+  let hideTimer = null;
+
+  function show(message, ecoOn) {
+    const textEl = toast.querySelector('#eco-mode-toast-text');
+    const iconBadge = toast.querySelector('.eco-toast-icon');
+    if (textEl) textEl.textContent = message;
+    if (iconBadge) {
+      iconBadge.className = `eco-toast-icon inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+        ecoOn ? 'bg-mint text-obsidian' : 'bg-forest text-mint'
+      }`;
+    }
+
+    if (dismissTimer) clearTimeout(dismissTimer);
+    if (hideTimer) clearTimeout(hideTimer);
+
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        toast.classList.add('is-visible');
+      });
+    });
+
+    dismissTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+      hideTimer = setTimeout(() => {
+        if (!toast.classList.contains('is-visible')) {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }
+      }, 250);
+    }, 2500);
+  }
+
+  return { element: toast, show };
+}
+
+/**
+ * Atualiza aparência acessível e minimalista (apenas texto) dos botões Eco Mode
+ */
+function syncEcoButtons(buttons, ecoOn) {
+  buttons.forEach(btn => {
+    const isMobile = btn.dataset.variant === 'mobile';
+    btn.setAttribute('aria-checked', ecoOn ? 'true' : 'false');
+    btn.setAttribute(
+      'aria-label',
+      ecoOn
+        ? 'Eco Mode ativo — desativar para ver Motion Graphics e imagens eco'
+        : 'Eco Mode desativado — ativar modo leve e baixa energia'
+    );
+    btn.className = `${
+      isMobile
+        ? 'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition min-h-[44px] whitespace-nowrap cursor-pointer'
+        : 'inline-flex items-center justify-center rounded-full px-3.5 py-2 text-xs font-semibold transition min-h-[44px] whitespace-nowrap cursor-pointer'
+    } ${
+      ecoOn
+        ? 'bg-mint/15 text-mint border border-mint/60 hover:bg-mint/25'
+        : 'bg-white/10 text-white border border-white/30 shadow-[0_0_16px_rgba(172,243,157,0.18)] hover:border-mint/60 hover:bg-white/15'
+    }`;
+    btn.textContent = `Eco Mode: ${ecoOn ? 'ON' : 'OFF'}`;
+  });
+}
+
+/**
  * Renderiza a Navbar sticky
  */
-function renderNavbar(activePage, onOpenAlerts) {
+function renderNavbar(activePage, onOpenAlerts, onToggleEco) {
   const header = document.createElement('header');
   header.className = 'sticky top-0 z-50 bg-obsidian border-b border-white/10';
   header.setAttribute('role', 'banner');
 
   const nav = document.createElement('nav');
-  nav.className = 'mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6 lg:px-8';
+  nav.className = 'mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 md:px-6 lg:px-8';
   nav.setAttribute('aria-label', 'Navegação principal');
 
   // ── Logo ──
   const logoLink = document.createElement('a');
   logoLink.href = '/index.html';
-  logoLink.className = 'inline-flex items-center justify-center gap-2 text-white font-bold text-lg no-underline min-h-[44px]';
+  logoLink.className =
+    'inline-flex items-center justify-center gap-2 text-white font-bold text-lg no-underline min-h-[44px] shrink-0 whitespace-nowrap';
   logoLink.setAttribute('aria-label', 'CCS 2027 — Página Inicial');
   logoLink.innerHTML = `
     ${icon('leaf', 'w-6 h-6 text-mint shrink-0')}
     <span class="hidden sm:inline">CCS <span class="text-mint">2027</span></span>
   `;
 
-  // ── Desktop nav links ──
+  // ── Desktop nav links pill + Barra de Progresso + Percentagem (Eco Mode OFF) ──
+  const desktopNavWrap = document.createElement('div');
+  desktopNavWrap.className = 'hidden md:flex flex-col items-center relative';
+
+  const navPill = document.createElement('div');
+  navPill.className = 'relative flex items-center rounded-full px-1.5 py-0.5';
+
   const desktopLinks = document.createElement('ul');
-  desktopLinks.className = 'hidden md:flex items-center gap-1 list-none m-0 p-0';
+  desktopLinks.className = 'flex items-center gap-0.5 lg:gap-1 list-none m-0 p-0';
 
   NAV_ITEMS.forEach(item => {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = item.href;
     a.textContent = item.label;
-    a.className = `ccs-nav-link px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium transition-colors no-underline min-h-[44px] inline-flex items-center justify-center ${
+    a.className = `ccs-nav-link px-2 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium transition-colors no-underline min-h-[44px] inline-flex items-center justify-center whitespace-nowrap ${
       activePage === item.page
         ? 'text-mint bg-white/10'
         : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -470,16 +601,26 @@ function renderNavbar(activePage, onOpenAlerts) {
     desktopLinks.appendChild(li);
   });
 
-  // ── Desktop CTA: Receber Alertas ──
+  // ── Desktop Actions: Eco Mode Switch + Receber Alertas CTA ──
   const ctaWrapper = document.createElement('div');
-  ctaWrapper.className = 'hidden md:block';
+  ctaWrapper.className = 'hidden md:flex items-center gap-2 shrink-0';
+
+  const ecoDesktopBtn = document.createElement('button');
+  ecoDesktopBtn.type = 'button';
+  ecoDesktopBtn.id = 'eco-mode-toggle-desktop';
+  ecoDesktopBtn.dataset.variant = 'desktop';
+  ecoDesktopBtn.setAttribute('role', 'switch');
+  ecoDesktopBtn.addEventListener('click', onToggleEco);
+
   const ctaBtn = document.createElement('button');
   ctaBtn.type = 'button';
   ctaBtn.className =
-    'inline-flex items-center justify-center gap-2 rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer';
+    'inline-flex items-center justify-center gap-2 rounded-full bg-mint px-3.5 lg:px-5 py-2.5 text-xs lg:text-sm font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] whitespace-nowrap cursor-pointer';
   ctaBtn.setAttribute('aria-haspopup', 'dialog');
   ctaBtn.innerHTML = `${icon('bell', 'w-4 h-4 shrink-0')} <span>Receber Alertas</span>`;
   ctaBtn.addEventListener('click', onOpenAlerts);
+
+  ctaWrapper.appendChild(ecoDesktopBtn);
   ctaWrapper.appendChild(ctaBtn);
 
   // ── Mobile hamburger ──
@@ -495,8 +636,9 @@ function renderNavbar(activePage, onOpenAlerts) {
   // ── Mobile drawer ──
   const drawer = document.createElement('div');
   drawer.id = 'mobile-menu';
+  drawer.setAttribute('data-lenis-prevent', '');
   drawer.className =
-    'fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center gap-6 transition-all duration-300 opacity-0 pointer-events-none';
+    'ccs-mobile-drawer fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center gap-5 opacity-0 pointer-events-none';
   drawer.setAttribute('aria-hidden', 'true');
 
   const closeBtn = document.createElement('button');
@@ -532,7 +674,7 @@ function renderNavbar(activePage, onOpenAlerts) {
   const mobileCta = document.createElement('button');
   mobileCta.type = 'button';
   mobileCta.className =
-    'mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-mint px-8 py-3 text-lg font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer';
+    'mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-mint px-8 py-3 text-lg font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer';
   mobileCta.setAttribute('aria-haspopup', 'dialog');
   mobileCta.innerHTML = `${icon('bell', 'w-5 h-5 shrink-0')} <span>Receber Alertas</span>`;
   mobileCta.addEventListener('click', () => {
@@ -540,9 +682,17 @@ function renderNavbar(activePage, onOpenAlerts) {
     onOpenAlerts();
   });
 
+  const ecoMobileBtn = document.createElement('button');
+  ecoMobileBtn.type = 'button';
+  ecoMobileBtn.id = 'eco-mode-toggle-mobile';
+  ecoMobileBtn.dataset.variant = 'mobile';
+  ecoMobileBtn.setAttribute('role', 'switch');
+  ecoMobileBtn.addEventListener('click', onToggleEco);
+
   drawer.appendChild(closeBtn);
   drawer.appendChild(mobileLinks);
   drawer.appendChild(mobileCta);
+  drawer.appendChild(ecoMobileBtn);
 
   // ── Toggle logic ──
   function openDrawer() {
@@ -569,15 +719,35 @@ function renderNavbar(activePage, onOpenAlerts) {
     if (e.key === 'Escape') closeDrawer(true);
   });
 
+  const navProgress = document.createElement('div');
+  navProgress.id = 'nav-scroll-progress';
+  navProgress.setAttribute('aria-hidden', 'true');
+  navProgress.className =
+    'eco-mode-off-only pointer-events-none absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-white/90 shadow-[0_0_8px_rgba(172,243,157,0.85)] origin-left';
+  navProgress.style.transform = 'scaleX(0)';
+
+  navPill.appendChild(desktopLinks);
+  navPill.appendChild(navProgress);
+
+  const navPercent = document.createElement('span');
+  navPercent.id = 'nav-scroll-percent';
+  navPercent.setAttribute('aria-hidden', 'true');
+  navPercent.className =
+    'eco-mode-off-only pointer-events-none mt-1 text-[10px] font-mono tracking-wider text-white/70 tabular-nums leading-none';
+  navPercent.textContent = '0%';
+
+  desktopNavWrap.appendChild(navPill);
+  desktopNavWrap.appendChild(navPercent);
+
   // ── Assemble nav ──
   nav.appendChild(logoLink);
-  nav.appendChild(desktopLinks);
+  nav.appendChild(desktopNavWrap);
   nav.appendChild(ctaWrapper);
   nav.appendChild(hamburger);
 
   header.appendChild(nav);
 
-  return { header, drawer, ctaBtn, mobileCta };
+  return { header, drawer, ctaBtn, mobileCta, ecoDesktopBtn, ecoMobileBtn };
 }
 
 /**
@@ -672,33 +842,366 @@ function renderFooter() {
           <a href="/privacidade.html#termos" class="text-white/60 hover:text-mint transition no-underline py-1">Termos de Utilização</a>
         </div>
       </div>
+
+      <div class="eco-mode-off-only mt-12 pt-6 overflow-hidden border-t border-white/10 select-none pointer-events-none text-center" aria-hidden="true">
+        <p data-footer-monumental class="font-extrabold tracking-tighter leading-[0.88] text-white/95 whitespace-nowrap"
+          style="font-size: clamp(4.5rem, 15vw, 13.5rem);">
+          CCS 2027
+        </p>
+      </div>
     </div>
   `;
 
   return footer;
 }
 
+const CURTAIN_LOADER_MARKUP = `
+  <svg class="ccs-loader-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5"/>
+    <path d="M47 17C30 17 19 26.5 19 42c15.5 0 28-9.5 28-25Z" fill="currentColor"/>
+    <path d="M18 46c8-8.5 15-15 24-21" stroke="#060A0D" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="48" cy="46" r="4" fill="#6EE7B7"/>
+  </svg>
+  <span class="ccs-loader-label">CCS 2027</span>
+`;
+
 /**
- * Inicializa o layout: skip-link, navbar, modal de alertas e footer
+ * Sistema síncrono de transição em pirâmide simétrica (9 colunas) + Loading Screen CCS 2027.
+ * Corre exclusivamente quando `html.eco-mode-off` está ativo e sem `prefers-reduced-motion`.
+ */
+function setupAeroPageTransition(initialEcoMode) {
+  const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isTransitionEnabled = () =>
+    !reducedMotionMq.matches && document.documentElement.classList.contains('eco-mode-off');
+
+  let curtainEl = null;
+  let loaderEl = null;
+  let colEls = [];
+  let navigating = false;
+  let timers = [];
+
+  const schedule = (fn, ms) => {
+    const id = setTimeout(fn, ms);
+    timers.push(id);
+    return id;
+  };
+
+  const clearTimers = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+  };
+
+  const ensureCurtainElements = () => {
+    if (curtainEl && loaderEl && curtainEl.isConnected && loaderEl.isConnected) {
+      return { curtain: curtainEl, loader: loaderEl, cols: colEls };
+    }
+
+    curtainEl = document.getElementById('ccs-page-curtain');
+    if (!curtainEl) {
+      curtainEl = document.createElement('div');
+      curtainEl.id = 'ccs-page-curtain';
+      curtainEl.setAttribute('aria-hidden', 'true');
+
+      for (let i = 0; i < 9; i += 1) {
+        const col = document.createElement('div');
+        col.className = 'ccs-curtain-col';
+        col.innerHTML = '<div class="ccs-curtain-cap"></div><div class="ccs-curtain-body"></div>';
+        curtainEl.appendChild(col);
+      }
+      document.body.appendChild(curtainEl);
+    }
+
+    loaderEl = document.getElementById('ccs-page-loader');
+    if (!loaderEl) {
+      loaderEl = document.createElement('div');
+      loaderEl.id = 'ccs-page-loader';
+      loaderEl.setAttribute('aria-hidden', 'true');
+      loaderEl.innerHTML = CURTAIN_LOADER_MARKUP;
+      document.body.appendChild(loaderEl);
+    }
+
+    colEls = Array.from(curtainEl.querySelectorAll('.ccs-curtain-col'));
+    return { curtain: curtainEl, loader: loaderEl, cols: colEls };
+  };
+
+  const resetInstantClosed = () => {
+    const { curtain, loader, cols } = ensureCurtainElements();
+    curtain.style.visibility = 'visible';
+    curtain.style.pointerEvents = 'all';
+    cols.forEach(col => {
+      col.style.transition = 'none';
+      col.style.transitionDelay = '0ms';
+      col.style.transform = 'translate3d(0, -14vh, 0)';
+    });
+    loader.style.transition = 'none';
+    loader.style.opacity = '1';
+    return { curtain, loader, cols };
+  };
+
+  const resetHidden = () => {
+    navigating = false;
+    clearTimers();
+    document.documentElement.classList.remove('curtain-loading');
+    if (curtainEl) {
+      curtainEl.style.visibility = 'hidden';
+      curtainEl.style.pointerEvents = 'none';
+      colEls.forEach(col => {
+        col.style.transition = 'none';
+        col.style.transitionDelay = '0ms';
+        col.style.transform = 'translate3d(0, 120%, 0)';
+      });
+    }
+    if (loaderEl) {
+      loaderEl.style.transition = 'none';
+      loaderEl.style.opacity = '0';
+    }
+  };
+
+  // Verificar chegada de navegação anterior (Eco Mode OFF)
+  let hadSessionCurtain = false;
+  try {
+    hadSessionCurtain = sessionStorage.getItem('ccs_curtain_in') === '1';
+    if (hadSessionCurtain) {
+      sessionStorage.removeItem('ccs_curtain_in');
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  const shouldRevealArrival =
+    !reducedMotionMq.matches &&
+    initialEcoMode === 'off' &&
+    (hadSessionCurtain ||
+      window.__ccsCurtainIn === true ||
+      document.documentElement.classList.contains('curtain-loading'));
+
+  window.__ccsCurtainIn = false;
+
+  if (shouldRevealArrival) {
+    const { curtain, loader, cols } = resetInstantClosed();
+    curtain.getBoundingClientRect();
+    document.documentElement.classList.remove('curtain-loading');
+
+    schedule(() => {
+      loader.style.transition = 'opacity 180ms ease';
+      loader.style.opacity = '0';
+
+      cols.forEach((col, i) => {
+        const delay = (4 - Math.abs(i - 4)) * 42;
+        col.style.transition = 'transform 460ms cubic-bezier(0.76, 0, 0.24, 1)';
+        col.style.transitionDelay = `${delay}ms`;
+        col.style.transform = 'translate3d(0, 120%, 0)';
+      });
+
+      schedule(() => {
+        curtain.style.visibility = 'hidden';
+        curtain.style.pointerEvents = 'none';
+        cols.forEach(col => {
+          col.style.transition = 'none';
+          col.style.transitionDelay = '0ms';
+        });
+      }, 660);
+    }, 320);
+  } else {
+    document.documentElement.classList.remove('curtain-loading');
+  }
+
+  const onDocumentClick = e => {
+    if (navigating) return;
+    if (!isTransitionEnabled()) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+    const anchor = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (!anchor) return;
+    if (anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
+
+    const rawHref = (anchor.getAttribute('href') || '').trim();
+    if (
+      !rawHref ||
+      rawHref.startsWith('#') ||
+      rawHref.startsWith('mailto:') ||
+      rawHref.startsWith('tel:') ||
+      rawHref.startsWith('javascript:')
+    ) {
+      return;
+    }
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(anchor.href, window.location.href);
+    } catch {
+      return;
+    }
+
+    if (targetUrl.origin !== window.location.origin) return;
+    if (/\.(pdf|png|jpe?g|webp|svg|gif|ico|zip|json|css|js|xml|txt)$/i.test(targetUrl.pathname)) return;
+    if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) return;
+
+    e.preventDefault();
+    navigating = true;
+    clearTimers();
+
+    const { curtain, loader, cols } = ensureCurtainElements();
+    curtain.style.visibility = 'visible';
+    curtain.style.pointerEvents = 'all';
+    loader.style.transition = 'none';
+    loader.style.opacity = '0';
+    cols.forEach(col => {
+      col.style.transition = 'none';
+      col.style.transitionDelay = '0ms';
+      col.style.transform = 'translate3d(0, 120%, 0)';
+    });
+
+    // Garantir commit visual do estado base antes de subir a pirâmide
+    curtain.getBoundingClientRect();
+
+    requestAnimationFrame(() => {
+      cols.forEach((col, i) => {
+        const delay = Math.abs(i - 4) * 42;
+        col.style.transition = 'transform 420ms cubic-bezier(0.76, 0, 0.24, 1)';
+        col.style.transitionDelay = `${delay}ms`;
+        col.style.transform = 'translate3d(0, -14vh, 0)';
+      });
+    });
+
+    schedule(() => {
+      loader.style.transition = 'opacity 200ms ease';
+      loader.style.opacity = '1';
+    }, 440);
+
+    try {
+      sessionStorage.setItem('ccs_curtain_in', '1');
+    } catch {
+      // Ignore storage errors
+    }
+
+    const go = () => window.location.assign(targetUrl.href);
+    schedule(go, 620);
+    schedule(() => {
+      if (navigating) go();
+    }, 1100);
+  };
+
+  document.addEventListener('click', onDocumentClick, true);
+
+  return {
+    resetHidden,
+    ensureForEcoOff: () => {
+      if (isTransitionEnabled()) ensureCurtainElements();
+    },
+  };
+}
+
+/**
+ * Remove classes/estilos do motor leve antes de iniciar Motion Graphics GSAP
+ */
+function clearLightweightAnimationArtifacts() {
+  document.querySelectorAll('[data-hero-stagger]').forEach(el => {
+    el.classList.remove('ccs-hero-enter');
+    el.style.animationDelay = '';
+    el.style.opacity = '';
+  });
+  document.querySelectorAll('[data-reveal]').forEach(el => {
+    el.classList.remove('ccs-reveal', 'is-revealed');
+    el.style.transitionDelay = '';
+    el.style.opacity = '';
+  });
+}
+
+/**
+ * Inicializa o layout: skip-link, navbar, modal de alertas, footer e motor de animações (Eco ON vs Full Motion)
  * Chamar no início de cada página
  */
 export function initLayout() {
   const activePage = getActivePage();
   const body = document.body;
 
+  let ecoMode = getInitialEcoMode();
+  let toggleSequence = 0;
+  let motionEngineModule = null;
+
+  // Manter classes .eco-mode-on / .eco-mode-off sincronizadas com o estado inicial
+  document.documentElement.classList.toggle('eco-mode-on', ecoMode === 'on');
+  document.documentElement.classList.toggle('eco-mode-off', ecoMode === 'off');
+
   let ctaRefs = [];
+  let ecoToggleRefs = [];
+  const toast = createEcoToast();
+  const pageTransition = setupAeroPageTransition(ecoMode);
+
   function updateSubscriptionBadges(subscribed) {
     ctaRefs.forEach(btn => {
       btn.setAttribute('data-subscribed', subscribed ? 'true' : 'false');
     });
   }
 
-  const modal = createAlertsModal(updateSubscriptionBadges);
-  const { header, drawer, ctaBtn, mobileCta } = renderNavbar(activePage, modal.open);
-  ctaRefs = [ctaBtn, mobileCta];
-  updateSubscriptionBadges(Boolean(loadSubscription()));
+  async function applyEcoState(nextMode, { persist = false, notify = false } = {}) {
+    ecoMode = nextMode;
+    const isEcoOn = nextMode === 'on';
+    const seq = ++toggleSequence;
 
-  // Ordem no DOM: skip-link -> header -> main -> footer -> drawer -> modal
+    if (persist) {
+      saveEcoPreference(nextMode);
+    }
+
+    syncEcoButtons(ecoToggleRefs, isEcoOn);
+    document.documentElement.classList.toggle('eco-mode-on', isEcoOn);
+    document.documentElement.classList.toggle('eco-mode-off', !isEcoOn);
+
+    if (notify) {
+      toast.show(
+        isEcoOn
+          ? 'Eco Mode ON — Modo leve e baixa energia ativo'
+          : 'Eco Mode OFF — Motion Graphics e imagens eco ativos',
+        isEcoOn
+      );
+    }
+
+    if (isEcoOn) {
+      pageTransition.resetHidden();
+      if (motionEngineModule) {
+        motionEngineModule.destroyMotion();
+      }
+      initAnimations();
+      return;
+    }
+
+    // Eco Mode OFF — garantir cortina pronta e carregar dinamicamente o motor GSAP + ScrollTrigger + Lenis
+    pageTransition.ensureForEcoOff();
+    clearLightweightAnimationArtifacts();
+    try {
+      motionEngineModule = motionEngineModule || (await import('./motionEngine.js'));
+      if (seq !== toggleSequence || isEcoMode()) return;
+      await motionEngineModule.initMotion();
+    } catch (err) {
+      // Fallback seguro para o motor leve se falhar o chunk dinâmico
+      if (seq === toggleSequence) {
+        document.documentElement.classList.add('eco-mode-on');
+        document.documentElement.classList.remove('eco-mode-off');
+        syncEcoButtons(ecoToggleRefs, true);
+        initAnimations();
+      }
+      console.error('Motion Engine fallback:', err);
+    }
+  }
+
+  function handleEcoToggle() {
+    const nextMode = ecoMode === 'on' ? 'off' : 'on';
+    applyEcoState(nextMode, { persist: true, notify: true });
+  }
+
+  const modal = createAlertsModal(updateSubscriptionBadges);
+  const { header, drawer, ctaBtn, mobileCta, ecoDesktopBtn, ecoMobileBtn } = renderNavbar(
+    activePage,
+    modal.open,
+    handleEcoToggle
+  );
+  ctaRefs = [ctaBtn, mobileCta];
+  ecoToggleRefs = [ecoDesktopBtn, ecoMobileBtn];
+  updateSubscriptionBadges(Boolean(loadSubscription()));
+  syncEcoButtons(ecoToggleRefs, ecoMode === 'on');
+
+  // Ordem no DOM: skip-link -> header -> main -> footer -> drawer -> modal -> toast
   body.prepend(header);
   body.prepend(renderSkipLink());
 
@@ -711,12 +1214,35 @@ export function initLayout() {
 
   body.appendChild(drawer);
   body.appendChild(modal.overlay);
+  body.appendChild(toast.element);
 
-  // Garantir que scroll do body nunca fica bloqueado ao voltar via histórico (bfcache)
-  window.addEventListener('pageshow', () => {
-    document.body.style.overflow = '';
+  // Destruir Lenis e timers de animações ao sair da página (sem unload/beforeunload)
+  window.addEventListener('pagehide', () => {
+    if (motionEngineModule) {
+      motionEngineModule.destroyMotion();
+    }
   });
 
-  // Inicializar animações editoriais (hero stagger, scroll-reveal, count-up)
-  initAnimations();
+  // Garantir restauração limpa ao voltar via histórico (bfcache)
+  window.addEventListener('pageshow', event => {
+    document.body.style.overflow = '';
+    if (event.persisted) {
+      pageTransition.resetHidden();
+      const currentMode = getInitialEcoMode();
+      if (currentMode === 'off') {
+        requestAnimationFrame(() => applyEcoState('off', { persist: false, notify: false }));
+      } else {
+        applyEcoState('on', { persist: false, notify: false });
+      }
+    }
+  });
+
+  // Inicializar o motor leve imediatamente ou iniciar Full Motion após primeiro paint via rAF
+  if (ecoMode === 'off') {
+    requestAnimationFrame(() => {
+      applyEcoState('off', { persist: false, notify: false });
+    });
+  } else {
+    applyEcoState('on', { persist: false, notify: false });
+  }
 }

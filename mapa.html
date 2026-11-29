@@ -5,20 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mapa Interativo — CCS 2027</title>
   <meta name="description" content="Mapa interativo das escolas e campus da Universidade Politécnica de Lisboa, transportes públicos e pontos sustentáveis." />
+  <script>
+    (function(){try{var d=document.documentElement;localStorage.removeItem('ccs2027_eco_mode');var m=localStorage.getItem('ccs2027_eco_mode_v2');var off=m==='off';d.classList.add(off?'eco-mode-off':'eco-mode-on');if(off&&sessionStorage.getItem('ccs_curtain_in')==='1'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('ccs_curtain_in');window.__ccsCurtainIn=true;d.classList.add('curtain-loading');}}catch(e){document.documentElement.classList.add('eco-mode-on');}})();
+  </script>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body class="bg-blush text-obsidian font-sans">
 
-  <main id="main-content">
+  <main id="main-content" data-page="mapa">
 
     <!-- ════════════════════════════════════════════════════
          HEADER BAND — Dark Obsidian (#06070E)
          ════════════════════════════════════════════════════ -->
-    <section class="bg-obsidian text-white relative overflow-hidden pt-16 pb-12 md:pt-20 md:pb-16">
+    <section class="ccs-mapa-hero bg-obsidian text-white relative overflow-hidden pt-16 pb-12 md:pt-20 md:pb-16">
+      <div class="eco-media eco-hero-media pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img data-eco-src="/images/eco/banner-mapa.svg" alt="" decoding="async"
+          class="eco-media-img h-full w-full object-cover opacity-30 mix-blend-luminosity" />
+      </div>
       <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-      <div class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+      <div data-mapa-hero-inner class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8 w-full">
         <span data-hero-stagger class="eyebrow text-mint mb-3 block">Mapa Interativo</span>
-        <h1 data-hero-stagger class="display-h2 text-white mb-3">Mapa das Escolas e Campus da UPL</h1>
+        <h1 data-hero-stagger class="display-h2 font-extrabold tracking-tight text-white mb-3">Mapa das Escolas e <span class="text-mint">Campus da UPL.</span></h1>
         <p data-hero-stagger class="text-white/65 text-base md:text-lg max-w-2xl leading-relaxed">
           Explore todas as escolas da Universidade Politécnica de Lisboa, ligações de Metro, Comboio (CP) e Carris,
           e pontos de água e alimentação sustentável.
@@ -30,7 +37,7 @@
          INTERACTIVE MAP WORKSPACE — Blush (#F3E8EE)
          ════════════════════════════════════════════════════ -->
     <section class="light-section bg-blush py-8 md:py-12">
-      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+      <div data-mapa-workspace class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
 
         <!-- Category Filters + Controls Bar -->
         <div class="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -54,9 +61,9 @@
         <div class="flex flex-col lg:flex-row gap-5 items-stretch">
 
           <!-- Leaflet Map Container -->
-          <div id="map-wrapper"
+          <div id="map-wrapper" data-lenis-prevent
             class="isolate z-0 order-1 lg:order-2 w-full lg:w-[62%] h-[55vh] min-h-[340px] lg:h-[70vh] relative rounded-lg overflow-hidden border border-[rgba(6,7,14,0.16)] bg-white shadow-sm">
-            <div id="upl-map" class="w-full h-full" aria-label="Mapa interativo de Lisboa com as escolas da UPL e transportes públicos"></div>
+            <div id="upl-map" data-lenis-prevent class="w-full h-full" aria-label="Mapa interativo de Lisboa com as escolas da UPL e transportes públicos"></div>
 
             <!-- Scroll-hijack prevention subtle status pill -->
             <div id="map-zoom-hint"
@@ -67,7 +74,7 @@
           </div>
 
           <!-- Scrollable Location List -->
-          <div id="location-list"
+          <div id="location-list" data-lenis-prevent
             class="order-2 lg:order-1 w-full lg:w-[38%] lg:h-[70vh] lg:overflow-y-auto space-y-3 lg:pr-1"
             role="region"
             aria-label="Lista de locais no mapa">

@@ -31,6 +31,21 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Lenis smooth scroll compatibility (avoids fighting native CSS scroll-behavior) */
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -319,11 +334,11 @@ img {
   animation: ccsBadgePop 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Project modal entrance/exit */
+/* Project modal & macOS spring modals / drawer / pills */
 .ccs-modal-backdrop {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 200ms ease;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ccs-modal-backdrop.is-open {
@@ -333,14 +348,267 @@ img {
 
 .ccs-modal-panel {
   opacity: 0;
-  transform: scale(0.96) translateY(8px);
-  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(0.94) translateY(14px);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ccs-modal-backdrop.is-open .ccs-modal-panel {
   opacity: 1;
   transform: scale(1) translateY(0);
+}
+
+@keyframes ccsSpringModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+#alerts-modal.flex .ccs-alerts-panel {
+  animation: ccsSpringModalIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ccs-mobile-drawer {
+  transform: scale(0.97) translateY(8px);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-mobile-drawer.opacity-100 {
+  transform: scale(1) translateY(0);
+}
+
+@keyframes ccsSpringPillSelect {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#map-filters button[aria-pressed="true"],
+#day-filters button[aria-pressed="true"],
+#axis-filters button[aria-pressed="true"],
+#project-axis-filters button[aria-pressed="true"],
+#co2-mode-buttons button[aria-pressed="true"],
+#my-route-toggle[aria-pressed="true"] {
+  animation: ccsSpringPillSelect 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Cortina em Pirâmide Simétrica + Loading Screen (Eco Mode OFF) ── */
+@keyframes ccs-curtain-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+html.eco-mode-off.curtain-loading::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  background-color: #060A0D;
+  pointer-events: none;
+}
+
+html.eco-mode-off.curtain-loading::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  margin-top: -47px;
+  z-index: 100001;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='32' r='29' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M47 17C30 17 19 26.5 19 42c15.5 0 28-9.5 28-25Z' fill='%23FFFFFF'/%3E%3Cpath d='M18 46c8-8.5 15-15 24-21' stroke='%23060A0D' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='46' r='4' fill='%236EE7B7'/%3E%3C/svg%3E");
+  animation: ccs-curtain-pulse 1.1s ease-in-out infinite;
+}
+
+#ccs-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.ccs-curtain-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 120vh;
+  transform: translate3d(0, 120%, 0);
+  will-change: transform;
+}
+
+.ccs-curtain-cap {
+  width: 100%;
+  height: clamp(64px, 9vw, 120px);
+  background: #6EE7B7;
+  flex-shrink: 0;
+}
+
+.ccs-curtain-body {
+  width: 100%;
+  flex: 1;
+  background: #060A0D;
+}
+
+#ccs-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #060A0D;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.ccs-loader-icon {
+  width: 4rem;
+  height: 4rem;
+  color: #FFFFFF;
+  animation: ccs-curtain-pulse 1.1s ease-in-out infinite;
+}
+
+.ccs-loader-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ccs-page-curtain,
+  #ccs-page-loader,
+  html.eco-mode-off.curtain-loading::before,
+  html.eco-mode-off.curtain-loading::after {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Eco Mode & Motion Graphics Layer ── */
+.eco-media-img:not([src]) {
+  opacity: 0;
+}
+
+.eco-pixel-canvas {
+  pointer-events: none !important;
+}
+
+.eco-mode-on .eco-media,
+.eco-mode-on .eco-mode-off-only,
+.eco-mode-on #ccs-page-curtain,
+.eco-mode-on #ccs-page-loader,
+.eco-mode-on #ccs-floating-cursor,
+.eco-mode-on .eco-pixel-canvas {
+  display: none !important;
+}
+
+html.eco-mode-off .ccs-index-hero {
+  background-color: #04070A;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+html.eco-mode-off .ccs-mapa-hero {
+  min-height: 60svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Marquee contínua infinita para Parcerias (sem pausa no hover) */
+@keyframes ccsMarqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ccs-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ccsMarqueeScroll 34s linear infinite;
+}
+
+.ccs-word-mask {
+  padding-top: 0.06em;
+  padding-bottom: 0.14em;
+  padding-left: 0.08em;
+  padding-right: 0.08em;
+  margin-top: -0.06em;
+  margin-bottom: -0.14em;
+  margin-left: -0.08em;
+  margin-right: -0.08em;
+}
+
+/* Impedir conflito entre CSS transitions e GSAP transform/clipPath quando Full Motion está ativo */
+html.motion-active [data-motion-card],
+html.motion-active [data-tilt-card] {
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+
+.ccs-tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    260px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(172, 243, 157, 0.18),
+    transparent 68%
+  );
+  z-index: 2;
+}
+
+/* Toast não bloqueante do Eco Mode */
+.ccs-eco-toast {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-eco-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ── Acessibilidade: desativar movimento quando solicitado ── */
@@ -351,7 +619,15 @@ img {
 
   .ccs-hero-enter,
   .ccs-badge-pop,
-  .ccs-map-pin--active {
+  .ccs-map-pin--active,
+  .ccs-marquee-track,
+  #alerts-modal.flex .ccs-alerts-panel,
+  #map-filters button[aria-pressed="true"],
+  #day-filters button[aria-pressed="true"],
+  #axis-filters button[aria-pressed="true"],
+  #project-axis-filters button[aria-pressed="true"],
+  #co2-mode-buttons button[aria-pressed="true"],
+  #my-route-toggle[aria-pressed="true"] {
     animation: none !important;
   }
 
@@ -363,7 +639,10 @@ img {
 
   .ccs-modal-backdrop,
   .ccs-modal-panel,
+  .ccs-mobile-drawer,
   .ccs-nav-link::after,
+  .ccs-eco-toast,
+  .ccs-tilt-glare,
   button.rounded-full,
   a.rounded-full {
     transition: none !important;

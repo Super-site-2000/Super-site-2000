@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="mvBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="65%" stop-color="#172A28"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#mvBg)"/>
+
+  <!-- Dedicated electric metro/shuttle guideways -->
+  <path d="M40 310 C220 310, 310 185, 480 185 C630 185, 695 110, 770 110" stroke="#ACF39D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 335 C235 335, 330 212, 495 212 C645 212, 705 142, 770 142" stroke="#E9E6FF" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="8 8"/>
+
+  <!-- Electric carriage -->
+  <rect x="270" y="96" width="198" height="72" rx="18" fill="#E9E6FF" fill-opacity="0.14" stroke="#ACF39D" stroke-width="2.25"/>
+  <rect x="292" y="114" width="42" height="24" rx="5" fill="#ACF39D" fill-opacity="0.85"/>
+  <rect x="346" y="114" width="46" height="24" rx="5" fill="#ACF39D" fill-opacity="0.85"/>
+  <rect x="404" y="114" width="42" height="24" rx="5" fill="#ACF39D" fill-opacity="0.85"/>
+  <path d="M350 96 L365 72 H395 L380 96" stroke="#ACF39D" stroke-width="2"/>
+  <line x1="210" y1="72" x2="540" y2="72" stroke="#E9E6FF" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Campus hub dots -->
+  <circle cx="145" cy="295" r="11" fill="#06070E" stroke="#ACF39D" stroke-width="3"/>
+  <circle cx="645" cy="134" r="11" fill="#06070E" stroke="#E9E6FF" stroke-width="3"/>
+
+  <!-- Active Cycling Silhouette -->
+  <circle cx="560" cy="332" r="34" stroke="#ACF39D" stroke-width="2.5"/>
+  <circle cx="662" cy="332" r="34" stroke="#ACF39D" stroke-width="2.5"/>
+  <path d="M560 332 L602 290 L644 290 L662 332 M602 290 L610 332 H560 M644 290 L610 332" stroke="#E9E6FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="610" cy="332" r="6" fill="#ACF39D"/>
+</svg>

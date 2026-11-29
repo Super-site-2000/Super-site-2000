@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="clBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06070E"/>
+      <stop offset="50%" stop-color="#1E3036"/>
+      <stop offset="100%" stop-color="#29524A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#clBg)"/>
+
+  <!-- Closed-loop circular recycling tracks around central lab glassware -->
+  <circle cx="400" cy="225" r="158" stroke="#ACF39D" stroke-opacity="0.42" stroke-width="3" stroke-dasharray="220 45 220 45" stroke-linecap="round"/>
+  <circle cx="400" cy="225" r="126" stroke="#E9E6FF" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="10 10"/>
+  <polygon points="535,140 554,162 528,166" fill="#ACF39D"/>
+  <polygon points="265,310 246,288 272,284" fill="#E9E6FF"/>
+
+  <!-- Laboratory Erlenmeyer Flask & Sprouting Circular Leaf -->
+  <path d="M372 128 H428 M382 128 V175 L330 288 C323 303 334 318 350 318 H450 C466 318 477 303 470 288 L418 175 V128" fill="#ACF39D" fill-opacity="0.12" stroke="#E9E6FF" stroke-width="2.25" stroke-linejoin="round"/>
+  <path d="M352 252 H448 L466 290 C469 298 463 307 454 307 H346 C337 307 331 298 334 290 Z" fill="#ACF39D" fill-opacity="0.35"/>
+
+  <!-- Botanical sprout growing out of recycled material -->
+  <path d="M400 242 V168" stroke="#ACF39D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M400 198 C400 165, 435 148, 460 148 C454 180, 428 198, 400 198 Z" fill="#ACF39D"/>
+  <path d="M400 212 C400 182, 368 168, 344 168 C349 196, 372 212, 400 212 Z" fill="#E9E6FF" fill-opacity="0.85"/>
+
+  <!-- Companion Campus Sharing Nodes -->
+  <circle cx="155" cy="145" r="22" fill="#06070E" stroke="#ACF39D" stroke-width="2"/>
+  <circle cx="645" cy="305" r="22" fill="#06070E" stroke="#E9E6FF" stroke-width="2"/>
+  <path d="M177 154 L268 192 M623 296 L532 258" stroke="#ACF39D" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="5 5"/>
+</svg>
