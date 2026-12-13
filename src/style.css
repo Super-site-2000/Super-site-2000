@@ -155,8 +155,8 @@ a.rounded-full:active {
   font-family: var(--font-sans) !important;
 }
 
-#upl-map .leaflet-tile-pane {
-  filter: saturate(0.28) contrast(0.95) brightness(1.03);
+#upl-map {
+  background-color: #f7f6f3;
 }
 
 img {
@@ -180,38 +180,39 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border: 2px solid #ffffff;
-  box-shadow: 0 4px 12px rgba(6, 7, 14, 0.3);
+  box-shadow: 0 3px 10px rgba(6, 7, 14, 0.24);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
+.ccs-map-pin--event,
 .ccs-map-pin--campus {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 0.5rem;
   background-color: var(--color-forest);
-  color: var(--color-mint);
+  color: #ffffff;
 }
 
 .ccs-map-pin--mobility {
   border-radius: 9999px;
   background-color: var(--color-obsidian);
-  color: var(--color-mint);
+  color: #ffffff;
 }
 
+.ccs-map-pin--eco,
 .ccs-map-pin--food {
   border-radius: 9999px;
-  background-color: var(--color-lavender);
+  background-color: #ffffff;
   border-color: var(--color-forest);
   color: var(--color-forest);
 }
 
 .ccs-map-pin--active {
-  transform: scale(1.15);
-  box-shadow: 0 0 0 4px var(--color-mint), 0 8px 20px rgba(6, 7, 14, 0.4);
-  animation: ccsPinPulse 2.2s ease-in-out infinite;
+  transform: scale(1.14);
+  box-shadow: 0 0 0 3px var(--color-obsidian), 0 8px 18px rgba(6, 7, 14, 0.3);
 }
 
 .ccs-leaflet-popup .leaflet-popup-content-wrapper {
@@ -518,16 +519,11 @@ html.eco-mode-off.curtain-loading::after {
   }
 }
 
-/* ── Eco Mode & Motion Graphics Layer ── */
-.eco-media-img:not([src]) {
-  opacity: 0;
-}
-
+/* ── Eco Mode & Motion Graphics Layer (fotos permanecem sempre visíveis) ── */
 .eco-pixel-canvas {
   pointer-events: none !important;
 }
 
-.eco-mode-on .eco-media,
 .eco-mode-on .eco-mode-off-only,
 .eco-mode-on #ccs-page-curtain,
 .eco-mode-on #ccs-page-loader,

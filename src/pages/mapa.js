@@ -1,7 +1,7 @@
 /**
- * Mapa Interativo das Escolas e Campus da UPL — CCS 2027
- * Leaflet.js com OpenStreetMap, marcadores personalizados, filtros sincronizados
- * e proteção contra scroll-hijack.
+ * Mapa Interativo do Recinto da Conferência — CCS 2027
+ * Leaflet.js com L.CRS.Simple sobre planta ilustrada do evento,
+ * mostrando espaços onde acontecem as sessões e pontos de interesse eco.
  */
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -30,20 +30,35 @@ const zoomHintText = document.getElementById('map-zoom-hint-text');
 // ── Session lookup map ──
 const sessionById = new Map(sessions.map(s => [s.id, s]));
 
-// ── Initialize Leaflet Map (scrollWheelZoom disabled by default) ──
-const LISBON_CENTER = [38.760, -9.146];
+// ── Initialize Leaflet Venue Map (CRS.Simple + Illustrated SVG Floorplan) ──
+const MAP_BOUNDS = [
+  [0, 0],
+  [700, 1000],
+];
+const MAX_BOUNDS = [
+  [-90, -110],
+  [790, 1110],
+];
+
 const map = L.map(mapEl, {
-  center: LISBON_CENTER,
-  zoom: 13,
+  crs: L.CRS.Simple,
+  minZoom: -1,
+  maxZoom: 2,
+  zoomSnap: 0.25,
+  zoomDelta: 0.5,
   scrollWheelZoom: false,
   zoomControl: true,
+  maxBounds: MAX_BOUNDS,
+  maxBoundsViscosity: 0.85,
+  attributionControl: false,
 });
 
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  maxZoom: 19,
+L.imageOverlay('/images/conference-venue-map.svg', MAP_BOUNDS, {
+  interactive: false,
+  alt: 'Planta ilustrada do recinto da Conferência Campus Sustentável 2027',
 }).addTo(map);
+
+map.fitBounds(MAP_BOUNDS, { padding: [16, 16] });
 
 const markerLayer = L.layerGroup().addTo(map);
 
@@ -72,13 +87,14 @@ mapEl.addEventListener('pointerdown', enableMapScrollZoom);
 map.on('click', enableMapScrollZoom);
 mapWrapper.addEventListener('mouseleave', disableMapScrollZoom);
 
-// Ensure Leaflet recalculates dimensions cleanly after layout paint
-requestAnimationFrame(() => map.invalidateSize());
+requestAnimationFrame(() => {
+  map.invalidateSize();
+  if (!activeLocationId) {
+    map.fitBounds(MAP_BOUNDS, { padding: [16, 16] });
+  }
+});
 window.addEventListener('resize', () => map.invalidateSize());
 
-/**
- * Escapa HTML básico
- */
 function escapeHtml(str) {
   return String(str)
     .replaceAll('&', '&amp;')
@@ -88,12 +104,9 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
-/**
- * Cria o ícone personalizado (L.divIcon) para cada marcador
- */
 function createCustomDivIcon(loc, isActive = false) {
-  const iconName = loc.iconType || (loc.category === 'campus' ? 'building' : loc.category === 'mobility' ? 'train' : 'droplet');
-  const size = loc.category === 'campus' ? 40 : 36;
+  const iconName = loc.iconType || (loc.category === 'event' ? 'mic' : 'leaf');
+  const size = loc.category === 'event' ? 34 : 30;
   const activeClass = isActive ? 'ccs-map-pin--active' : '';
   const svgHtml = icon(iconName, 'w-4 h-4');
 
@@ -102,90 +115,61 @@ function createCustomDivIcon(loc, isActive = false) {
     html: `<div class="ccs-map-pin ccs-map-pin--${loc.category} ${activeClass}" aria-hidden="true">${svgHtml}</div>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
-    popupAnchor: [0, -(size / 2 + 4)],
+    popupAnchor: [0, -(size / 2 + 6)],
   });
 }
 
-/**
- * Gera o HTML do popup Leaflet em PT-PT
- */
 function buildPopupHtml(loc) {
   const locSessions = (loc.sessions || []).map(id => sessionById.get(id)).filter(Boolean);
 
-  const badgeStyle =
-    loc.category === 'campus'
-      ? 'bg-forest text-white'
-      : loc.category === 'mobility'
-        ? 'bg-obsidian text-white'
-        : 'bg-lavender text-forest border border-forest/30';
-
-  const gpsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    `${loc.lat},${loc.lng}`
-  )}&travelmode=transit`;
-
-  const gpsButtonHtml = `
-    <a href="${gpsUrl}"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="ccs-popup-gps inline-flex items-center justify-center gap-1.5 w-full rounded-full border border-forest/30 bg-white px-4 py-2 text-xs font-semibold text-forest hover:bg-lavender transition min-h-[44px]">
-      ${icon('navigation', 'w-3.5 h-3.5 shrink-0')}
-      <span>Como chegar (GPS)</span>
-    </a>
-  `;
+  const kickerColor = loc.category === 'event' ? 'text-forest' : 'text-obsidian/70';
 
   const actionsHtml =
     locSessions.length > 0
       ? `
       <div class="mt-3 pt-3 border-t border-[rgba(6,7,14,0.1)]">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-forest mb-1.5">
-          Sessões neste local (${locSessions.length})
+          Sessões neste espaço (${locSessions.length})
         </p>
         <ul class="space-y-1.5 list-none m-0 p-0 mb-3">
           ${locSessions
             .map(
               s => `
             <li class="text-xs text-obsidian/85 leading-snug">
-              <strong class="text-obsidian">${escapeHtml(s.time)}</strong> · ${escapeHtml(s.title)}
+              <strong class="text-obsidian tabular-nums">${escapeHtml(s.time)}</strong> · ${escapeHtml(s.title)}
             </li>`
             )
             .join('')}
         </ul>
-        <div class="space-y-2">
-          <a href="/programa.html?local=${encodeURIComponent(loc.id)}"
-            class="ccs-popup-cta inline-flex items-center justify-center gap-1.5 w-full rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white min-h-[44px] transition">
-            <span>Ver sessões no Programa</span>
-            ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
-          </a>
-          ${gpsButtonHtml}
-        </div>
-      </div>`
-      : loc.category === 'campus'
-        ? `
-      <div class="mt-3 pt-3 border-t border-[rgba(6,7,14,0.1)] space-y-2">
-        <a href="/programa.html"
+        <a href="/programa.html?local=${encodeURIComponent(loc.id)}"
           class="ccs-popup-cta inline-flex items-center justify-center gap-1.5 w-full rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white min-h-[44px] transition">
-          <span>Consultar Programa</span>
+          <span>Ver sessões no Programa</span>
           ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
         </a>
-        ${gpsButtonHtml}
       </div>`
-        : `
+      : loc.category === 'event'
+        ? `
       <div class="mt-3 pt-3 border-t border-[rgba(6,7,14,0.1)]">
-        ${gpsButtonHtml}
-      </div>`;
+        <a href="/programa.html"
+          class="ccs-popup-cta inline-flex items-center justify-center gap-1.5 w-full rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white min-h-[44px] transition">
+          <span>Consultar Programa Completo</span>
+          ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
+        </a>
+      </div>`
+        : '';
 
   const floorHtml = loc.floor
     ? `<p class="text-xs font-medium text-obsidian/85 flex items-start gap-1.5 mb-2">
         ${icon('layers', 'w-3.5 h-3.5 text-forest shrink-0 mt-0.5')}
-        <span><strong class="text-obsidian">Piso / Localização:</strong> ${escapeHtml(loc.floor)}</span>
+        <span>${escapeHtml(loc.floor)}</span>
       </p>`
     : '';
 
   return `
     <div class="p-4 font-sans text-obsidian">
-      <span class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider mb-2 ${badgeStyle}">
+      <p class="text-[11px] font-semibold uppercase tracking-wider mb-1 ${kickerColor}">
         ${escapeHtml(loc.badge || '')}
-      </span>
+      </p>
       <h3 class="text-sm font-bold text-obsidian leading-snug mb-1">${escapeHtml(loc.name)}</h3>
       <p class="text-xs font-medium text-forest mb-1.5">${escapeHtml(loc.address)}</p>
       ${floorHtml}
@@ -199,17 +183,11 @@ function buildPopupHtml(loc) {
   `;
 }
 
-/**
- * Devolve os locais filtrados pela categoria atual
- */
 function getFilteredLocations() {
   if (activeCategory === 'all') return locations;
   return locations.filter(loc => loc.category === activeCategory);
 }
 
-/**
- * Renderiza os botões de filtro por categoria
- */
 function renderFilters() {
   filtersEl.innerHTML = '';
   categories.forEach(cat => {
@@ -217,7 +195,7 @@ function renderFilters() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    btn.className = `inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition min-h-[44px] cursor-pointer ${
+    btn.className = `inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition min-h-[44px] whitespace-nowrap shrink-0 cursor-pointer ${
       isActive
         ? 'bg-forest text-white border border-forest'
         : 'bg-white text-obsidian border border-[rgba(6,7,14,0.16)] hover:border-forest'
@@ -233,9 +211,6 @@ function renderFilters() {
   });
 }
 
-/**
- * Atualiza destaques nos marcadores e cartões sem recriar os ícones DOM
- */
 function updateActiveStyles() {
   locations.forEach(loc => {
     const marker = markersById.get(loc.id);
@@ -267,9 +242,6 @@ function updateActiveStyles() {
   });
 }
 
-/**
- * Seleciona um local: sincroniza cartão e marcador sem conflito de scroll
- */
 function selectLocation(locId, { flyToMarker = true, openPopup = true, scrollCard = false } = {}) {
   const loc = locations.find(item => item.id === locId);
   if (!loc) return;
@@ -281,14 +253,14 @@ function selectLocation(locId, { flyToMarker = true, openPopup = true, scrollCar
   if (marker) {
     if (flyToMarker) {
       map.stop();
-      map.flyTo([loc.lat, loc.lng], 16, { duration: 0.65 });
+      const targetZoom = Math.max(map.getZoom(), 0.75);
+      map.flyTo([loc.lat, loc.lng], targetZoom, { duration: 0.55 });
     }
     if (openPopup) {
       marker.openPopup();
     }
   }
 
-  // Em desktop (lista rolável independente), deslocar apenas o contentor da lista
   if (scrollCard && window.innerWidth >= 1024 && listEl.scrollHeight > listEl.clientHeight) {
     const targetCard = listEl.querySelector(`[data-location-id="${locId}"]`);
     if (targetCard) {
@@ -298,12 +270,9 @@ function selectLocation(locId, { flyToMarker = true, openPopup = true, scrollCar
   }
 }
 
-/**
- * Renderiza a lista de locais e os marcadores no mapa
- */
 function renderLocationsAndMarkers(fitToBounds = false) {
   const filtered = getFilteredLocations();
-  countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'local' : 'locais'}`;
+  countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'ponto no recinto' : 'pontos no recinto'}`;
 
   map.closePopup();
   markerLayer.clearLayers();
@@ -313,7 +282,6 @@ function renderLocationsAndMarkers(fitToBounds = false) {
   const bounds = [];
 
   filtered.forEach(loc => {
-    // 1. Criar marcador Leaflet
     const marker = L.marker([loc.lat, loc.lng], {
       icon: createCustomDivIcon(loc, loc.id === activeLocationId),
       title: loc.name,
@@ -321,8 +289,9 @@ function renderLocationsAndMarkers(fitToBounds = false) {
     });
 
     marker.bindPopup(buildPopupHtml(loc), {
-      maxWidth: 290,
-      autoPan: false,
+      maxWidth: 300,
+      autoPan: true,
+      autoPanPadding: [24, 24],
       className: 'ccs-leaflet-popup',
     });
 
@@ -334,28 +303,18 @@ function renderLocationsAndMarkers(fitToBounds = false) {
     markersById.set(loc.id, marker);
     bounds.push([loc.lat, loc.lng]);
 
-    // 2. Criar cartão na lista lateral
-    const iconName = loc.iconType || 'map-pin';
-    const badgeColor =
-      loc.category === 'campus'
-        ? 'bg-forest text-white'
-        : loc.category === 'mobility'
-          ? 'bg-obsidian text-white'
-          : 'bg-lavender text-forest border border-forest/30';
-
+    const iconName = loc.iconType || (loc.category === 'event' ? 'mic' : 'leaf');
     const iconBoxColor =
-      loc.category === 'campus'
-        ? 'bg-forest text-mint'
-        : loc.category === 'mobility'
-          ? 'bg-obsidian text-mint'
-          : 'bg-lavender text-forest border border-forest/30';
+      loc.category === 'event'
+        ? 'bg-forest text-white'
+        : 'bg-white text-forest border border-forest/30';
 
     const card = document.createElement('article');
     card.setAttribute('data-location-id', loc.id);
     card.className =
       'rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-4 transition hover:border-forest';
 
-    const locSessionsCount = (loc.sessions || []).length;
+    const locSessions = (loc.sessions || []).map(id => sessionById.get(id)).filter(Boolean);
 
     card.innerHTML = `
       <button type="button"
@@ -366,22 +325,12 @@ function renderLocationsAndMarkers(fitToBounds = false) {
             ${icon(iconName, 'w-4 h-4')}
           </div>
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${badgeColor}">
-                ${escapeHtml(loc.badge || '')}
-              </span>
-            </div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-forest mb-1">
+              ${escapeHtml(loc.badge || '')}
+            </p>
             <h3 class="text-sm font-bold text-obsidian leading-snug mb-1">${escapeHtml(loc.name)}</h3>
-            <p class="text-xs font-medium text-forest mb-1.5">${escapeHtml(loc.address)}</p>
-            ${
-              loc.floor
-                ? `<p class="text-xs font-medium text-obsidian/85 flex items-start gap-1.5 mb-1.5">
-                    ${icon('layers', 'w-3.5 h-3.5 text-forest shrink-0 mt-0.5')}
-                    <span>${escapeHtml(loc.floor)}</span>
-                  </p>`
-                : ''
-            }
-            <p class="text-xs text-obsidian/70 leading-relaxed">${escapeHtml(loc.description)}</p>
+            <p class="text-xs font-medium text-obsidian/60 mb-1.5">${escapeHtml(loc.address)}${loc.floor ? ` · ${escapeHtml(loc.floor)}` : ''}</p>
+            <p class="text-xs text-obsidian/75 leading-relaxed">${escapeHtml(loc.description)}</p>
           </div>
         </div>
       </button>
@@ -392,10 +341,10 @@ function renderLocationsAndMarkers(fitToBounds = false) {
           <span>${escapeHtml(loc.accessibility)}</span>
         </span>
         ${
-          locSessionsCount > 0
+          locSessions.length > 0
             ? `<a href="/programa.html?local=${encodeURIComponent(loc.id)}"
-                class="inline-flex items-center justify-center gap-1 rounded-full bg-forest/10 px-3 py-1.5 text-xs font-semibold text-forest hover:bg-forest hover:text-white transition no-underline min-h-[44px]">
-                <span>${locSessionsCount} ${locSessionsCount === 1 ? 'sessão' : 'sessões'}</span>
+                class="inline-flex items-center justify-center gap-1 rounded-full bg-forest/10 px-3 py-1.5 text-xs font-semibold text-forest hover:bg-forest hover:text-white transition no-underline min-h-[44px] whitespace-nowrap shrink-0">
+                <span>${locSessions.length} ${locSessions.length === 1 ? 'evento' : 'eventos'}</span>
                 ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
               </a>`
             : ''
@@ -411,30 +360,26 @@ function renderLocationsAndMarkers(fitToBounds = false) {
     listEl.appendChild(card);
   });
 
-  if (fitToBounds && bounds.length > 0) {
-    map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15 });
+  if (fitToBounds) {
+    if (activeCategory === 'all') {
+      map.fitBounds(MAP_BOUNDS, { padding: [16, 16] });
+    } else if (bounds.length > 0) {
+      map.fitBounds(bounds, { padding: [64, 64], maxZoom: 0.75 });
+    }
   }
 }
 
-// ── Reset View Button ──
 resetBtn.addEventListener('click', () => {
   activeLocationId = null;
   updateActiveStyles();
   map.closePopup();
-  const filtered = getFilteredLocations();
-  if (filtered.length > 0) {
-    const bounds = filtered.map(loc => [loc.lat, loc.lng]);
-    map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15 });
-  } else {
-    map.setView(LISBON_CENTER, 13);
-  }
+  map.fitBounds(MAP_BOUNDS, { padding: [16, 16] });
 });
 
 // ── Boot ──
 renderFilters();
 renderLocationsAndMarkers(true);
 
-// Verificar parâmetro opcional ?local=id na URL
 const params = new URLSearchParams(window.location.search);
 const initialLocal = params.get('local');
 if (initialLocal && locations.some(l => l.id === initialLocal)) {

@@ -33,7 +33,7 @@ if (clearBtn && feedbackEl) {
 
     feedbackEl.textContent =
       removedCount > 0
-        ? 'Dados locais eliminados com sucesso: o "Meu Percurso", a Checklist Sustentável, os alertas e a preferência do Eco Mode (ccs2027_eco_mode_v2) foram limpos neste dispositivo.'
+        ? 'Dados locais eliminados com sucesso: o "Meu Percurso", a Checklist Sustentável e a preferência do Eco Mode (ccs2027_eco_mode_v2) foram limpos neste dispositivo.'
         : 'Não existiam dados guardados neste dispositivo. O armazenamento local encontra-se totalmente limpo.';
     feedbackEl.classList.remove('hidden');
   });

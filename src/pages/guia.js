@@ -51,37 +51,37 @@ const CHECKLIST_ITEMS = [
   {
     id: 'c1',
     title: 'Deslocação em transporte público ou mobilidade ativa',
-    detail: 'Opte por Metro de Lisboa, Comboios (CP), autocarros Carris, bicicleta ou percurso pedonal.',
+    detail: 'Opte por Metro, Comboio (CP), shuttle elétrico, bicicleta ou percurso pedonal até ao recinto.',
   },
   {
     id: 'c2',
     title: 'Trazer garrafa reutilizável',
-    detail: 'Encha a sua garrafa nos pontos de água filtrada gratuita da ESCS, ISEL e ESSL (ESTeSL).',
+    detail: 'Encha a sua garrafa gratuitamente na Estação de Água Filtrada junto ao Átrio e Jardim Sul.',
   },
   {
     id: 'c3',
     title: 'Usar o companheiro digital sem impressões em papel',
-    detail: 'Consulte horários, mapas e pósteres diretamente no telemóvel em vez de imprimir o programa.',
+    detail: 'Consulte horários, espaços de sessões e o mapa do recinto diretamente no telemóvel.',
   },
   {
     id: 'c4',
     title: 'Trazer caneca ou copo reutilizável',
-    detail: 'Evite copos descartáveis nas pausas de café entre sessões.',
+    detail: 'Evite copos descartáveis nas pausas de café no Átrio Central entre sessões.',
   },
   {
     id: 'c5',
-    title: 'Escolher refeições de base vegetal nas cantinas sustentáveis',
-    detail: 'Experimente os menus vegetarianos e de produtores locais na Cantina Eco (Benfica) e Refeitório do ISEL.',
+    title: 'Escolher refeições de base vegetal na Cantina & Jardim',
+    detail: 'Experimente os menus sazonais de produtores locais no Pavilhão Sul junto à horta urbana.',
   },
   {
     id: 'c6',
-    title: 'Separar corretamente resíduos nos ecopontos dos campus',
-    detail: 'Utilize os pontos de recolha seletiva e compostagem disponíveis nas escolas da UPL.',
+    title: 'Separar corretamente resíduos na Ilha Resíduo Zero',
+    detail: 'Utilize os pontos de triagem e compostagem local situados no Jardim Sul.',
   },
   {
     id: 'c7',
     title: 'Planeamento prévio do "Meu Percurso"',
-    detail: 'Guarde as suas sessões prioritárias no Programa para otimizar deslocações entre escolas.',
+    detail: 'Guarde as suas sessões prioritárias no Programa e localize as salas no Mapa da Conferência.',
   },
 ];
 

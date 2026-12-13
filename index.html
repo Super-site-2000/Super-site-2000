@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CCS 2027 — Conferência Campus Sustentável</title>
-  <meta name="description" content="Companheiro Digital da 9.ª Conferência Campus Sustentável 2027. Universidade Politécnica de Lisboa." />
-<script>
+  <title>CCS 2027 — 9.ª Conferência Campus Sustentável</title>
+  <meta name="description" content="Companheiro Digital da 9.ª Conferência Campus Sustentável 2027 em Lisboa. Mapa do recinto, programa, oradores e pontos eco." />
+  <script>
     (function(){try{var d=document.documentElement;localStorage.removeItem('ccs2027_eco_mode');var m=localStorage.getItem('ccs2027_eco_mode_v2');var off=m==='off';d.classList.add(off?'eco-mode-off':'eco-mode-on');if(off&&sessionStorage.getItem('ccs_curtain_in')==='1'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('ccs_curtain_in');window.__ccsCurtainIn=true;d.classList.add('curtain-loading');}}catch(e){document.documentElement.classList.add('eco-mode-on');}})();
   </script>
   <link rel="stylesheet" href="/src/style.css" />
@@ -15,357 +15,378 @@
   <main id="main-content" data-page="index">
 
     <!-- ════════════════════════════════════════════════════
-         HERO — Full-bleed Dark Obsidian (#04070A)
+         HERO — Warm Human Conference Photography + Contrast Scrim
          ════════════════════════════════════════════════════ -->
-    <section class="ccs-index-hero bg-[#04070A] text-white relative overflow-hidden w-full">
-      <!-- Eco visual backdrop transparente (carregado apenas em Eco Mode OFF) -->
-      <div class="eco-media eco-hero-media pointer-events-none absolute inset-0 w-full h-full overflow-hidden" aria-hidden="true">
-        <img data-eco-src="/images/eco/banner-index.svg" alt="" decoding="async"
-          class="eco-media-img h-full w-full object-cover opacity-25 mix-blend-luminosity" />
+    <section class="bg-[#04070A] text-white relative overflow-hidden w-full">
+      <div class="pointer-events-none absolute inset-0 w-full h-full overflow-hidden" aria-hidden="true">
+        <img
+          src="/src/assets/images/ecocampus_auditorio_hero.jpg"
+          alt="Auditório repleto de participantes atentos durante o encontro Eco-Campus"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          class="h-full w-full object-cover object-center opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#04070A]/92 via-[#04070A]/75 to-[#04070A]/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#04070A] via-transparent to-[#04070A]/35"></div>
       </div>
-      <!-- Glow radial suave centrado atrás do palco 3D (fade total até 0% antes das bordas) -->
-      <div data-hero-halo class="eco-mode-off-only pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true"
-        style="background: radial-gradient(ellipse 65% 55% at 50% 42%, rgba(16, 185, 129, 0.14) 0%, rgba(6, 78, 59, 0.08) 38%, rgba(4, 7, 10, 0) 72%);"></div>
-      <!-- Architectural dot-grid pattern overlay -->
-      <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Conteúdo inicial do Hero (recua em profundidade no scroll em desktop) -->
-      <div data-hero-initial class="relative z-20 flex flex-col justify-between w-full min-h-[inherit]">
-        <div class="mx-auto max-w-7xl w-full px-4 pt-20 pb-10 md:pt-28 md:pb-14 lg:pt-28 lg:pb-12 md:px-6 lg:px-8 my-auto">
-          <!-- Eyebrow badge -->
-          <div class="mb-6" data-hero-stagger>
-            <span class="eyebrow inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-white/80">
-              <svg class="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-              UPL · Lisboa · 14–15 Outubro 2027
-            </span>
-          </div>
+      <div class="relative z-20 flex flex-col justify-between w-full min-h-[78svh]">
+        <div class="mx-auto max-w-7xl w-full px-4 pt-20 pb-12 md:pt-28 md:pb-16 md:px-6 lg:px-8 my-auto">
+          <!-- Clean unboxed metadata -->
 
           <!-- Display heading -->
-          <div data-hero-stagger>
-            <p class="eyebrow text-mint/80 mb-3">9.ª Conferência</p>
-            <h1 class="display-hero font-extrabold tracking-tight max-w-4xl text-white mb-6" data-hero-kinetic>
-              Campus<br class="hidden sm:block" />
-              <span class="text-mint">Sustentável 2027.</span>
-            </h1>
-          </div>
+          <h1 data-hero-stagger class="display-hero font-extrabold tracking-tight max-w-3xl text-white mb-6 text-balance">
+            Campus Sustentável 2027
+          </h1>
 
-          <!-- Value proposition -->
-          <p data-hero-stagger class="max-w-2xl text-lg md:text-xl text-white/60 leading-relaxed mb-10">
-            O seu companheiro digital para navegar pelas escolas da UPL, planear o seu percurso
-            e descobrir os projetos que estão a transformar os campus em referências de sustentabilidade.
+          <!-- Human-centered value proposition -->
+          <p data-hero-stagger class="max-w-xl text-lg md:text-xl text-white/85 leading-relaxed mb-9">
+            Dois dias de encontros presenciais, oficinas práticas e conversas abertas. Oriente-se no mapa do recinto,
+            descubra onde decorre cada sessão e viva a conferência com menor pegada ecológica.
           </p>
 
-          <!-- CTAs -->
+          <!-- Primary & Secondary CTAs -->
           <div data-hero-stagger class="flex flex-wrap gap-4">
             <a href="/mapa.html"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-7 py-3.5 text-base font-semibold text-obsidian hover:brightness-110 transition no-underline min-h-[44px]">
-              <svg class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-              Explorar Mapa dos Campus
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-7 py-3.5 text-base font-semibold text-obsidian hover:brightness-110 transition no-underline min-h-[44px] whitespace-nowrap">
+              <svg class="w-5 h-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Explorar Mapa do Evento</span>
             </a>
             <a href="/programa.html"
-              class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-7 py-3.5 text-base font-semibold text-white hover:border-white/60 hover:bg-white/5 transition no-underline min-h-[44px]">
-              <svg class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-              Ver Programa
+              class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/40 bg-obsidian/40 backdrop-blur-xs px-7 py-3.5 text-base font-semibold text-white hover:border-white hover:bg-white/10 transition no-underline min-h-[44px] whitespace-nowrap">
+              <svg class="w-5 h-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+              <span>Ver Programa</span>
             </a>
           </div>
         </div>
 
-        <!-- Event metadata strip + Faixa subtil das escolas UPL — bottom of hero -->
-        <div class="relative border-t border-white/10 w-full">
+        <!-- Clean event strip -->
+        <div class="relative border-t border-white/15 w-full bg-[#04070A]/65 backdrop-blur-xs">
           <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center gap-x-8 gap-y-3 py-4 text-sm text-white/50">
-              <span class="inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-mint/60 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-                2 Dias
-              </span>
-              <span class="inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-mint/60 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
-                5 Escolas no Mapa
-              </span>
-              <span class="inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-mint/60 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                +30 Comunicações
-              </span>
-              <span class="inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-mint/60 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
-                8 Projetos EcoCampus
-              </span>
-              <span data-hero-scroll-cue class="eco-mode-off-only ml-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-mint">
-                <span class="inline-block h-2 w-2 rounded-full bg-mint"></span>
-                Scroll para explorar ↓
-              </span>
-            </div>
-            <div class="eco-mode-off-only border-t border-white/[0.06] py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/35">
-              <span>Rede Académica de Sustentabilidade</span>
-              <span>UPL · ESCS · ESELx · ESML · ISEL · ESSL</span>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-4 text-sm text-white/75 tabular-nums">
+              <span>2 Dias de Encontro</span>
+              <span aria-hidden="true" class="text-white/30">·</span>
+              <span>5 Espaços no Recinto</span>
+              <span aria-hidden="true" class="text-white/30">·</span>
+              <span>11 Sessões &amp; Workshops</span>
+              <span aria-hidden="true" class="text-white/30">·</span>
+              <span>6 Pontos de Interesse Eco</span>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Contentor WebGL 3D Metálico (apenas carregado e renderizado em Eco Mode OFF) -->
-      <div data-hero-3d-stage class="eco-mode-off-only pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
-
-      <!-- Palco editorial de scroll em desktop (apenas Eco Mode OFF) -->
-      <div class="eco-mode-off-only hidden lg:block pointer-events-none absolute inset-0 z-20" aria-hidden="true">
-        <div class="relative mx-auto w-full h-full max-w-6xl px-8">
-          <!-- Beat Editorial 1 (Objeto 3D à Esquerda, Texto à Direita) -->
-          <div data-hero-beat="1" class="absolute right-8 top-1/2 -translate-y-1/2 w-[45%] p-6 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(4,7,10,0.88)_0%,rgba(4,7,10,0)_72%)] opacity-0">
-            <span class="eyebrow text-[#6EE7B7] block mb-3 drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">Rede Politécnica em Lisboa</span>
-            <p class="display-h2 font-extrabold tracking-tight text-white mb-4 drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">8 Escolas.<br /><span class="text-[#6EE7B7]">3 Campus.</span></p>
-            <p class="text-white/85 text-lg leading-relaxed max-w-md drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">
-              Uma rede académica interligada por Benfica, Chelas e Parque das Nações com foco em ação climática real.
-            </p>
-          </div>
-
-          <!-- Beat Editorial 2 (Objeto 3D à Direita, Texto à Esquerda) -->
-          <div data-hero-beat="2" class="absolute left-8 top-1/2 -translate-y-1/2 w-[45%] p-6 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(4,7,10,0.88)_0%,rgba(4,7,10,0)_72%)] opacity-0">
-            <span class="eyebrow text-[#6EE7B7] block mb-3 drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">Compromisso Coletivo</span>
-            <p class="display-h2 font-extrabold tracking-tight text-white mb-4 drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">Feito para<br /><span class="text-[#6EE7B7]">durar.</span></p>
-            <p class="text-white/85 text-lg leading-relaxed max-w-md drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">
-              Metas mensuráveis rumo à neutralidade carbónica em todos os campus da UPL até 2035.
-            </p>
-          </div>
-        </div>
-
-        <!-- Beat Editorial 3 (Terço inferior centrado sob o emblema 3D, com respiro garantido) -->
-        <div data-hero-beat="3" class="absolute left-1/2 -translate-x-1/2 bottom-[10vh] md:bottom-[12vh] w-full max-w-2xl px-6 py-4 rounded-2xl text-center z-20 bg-[radial-gradient(ellipse_at_center,rgba(4,7,10,0.88)_0%,rgba(4,7,10,0)_72%)] opacity-0">
-          <span class="block text-[#6EE7B7] text-xs font-semibold tracking-[0.22em] uppercase mb-3 drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">CCS 2027 · UPL Lisboa</span>
-          <p class="text-white text-3xl md:text-5xl font-extrabold tracking-tight leading-tight drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">Ideias em <span class="text-[#6EE7B7]">ação climática.</span></p>
-          <p class="text-white/85 text-sm md:text-base mt-3 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_16px_rgba(4,7,10,0.9)]">
-            Da investigação aplicada à ação diária nos campus da Universidade Politécnica de Lisboa.
-          </p>
         </div>
       </div>
     </section>
 
     <!-- ════════════════════════════════════════════════════
-         ROLE CARDS — Blush (#F3E8EE) with crisp Lavender cards
+         CONFERENCE EXPERIENCE — Photo-led Journey Cards (#F3E8EE)
          ════════════════════════════════════════════════════ -->
-    <section data-index-next class="light-section bg-blush py-16 md:py-24 lg:py-28 relative z-10">
+    <section class="light-section bg-blush py-16 md:py-24">
       <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-        <div class="text-center mb-12" data-reveal>
-          <span class="eyebrow text-forest mb-3 block">O Seu Percurso</span>
-          <h2 class="display-h2 font-bold tracking-tight text-obsidian">O Essencial da Conferência.</h2>
+        <div class="max-w-2xl mb-12" data-reveal>
+          <span class="eyebrow text-forest mb-2 block">O Encontro em Lisboa</span>
+          <h2 class="display-h2 font-bold tracking-tight text-obsidian text-balance">Feita por pessoas, para viver ao vivo.</h2>
+          <p class="mt-3 text-obsidian/75 text-base md:text-lg leading-relaxed">
+            Mais do que apresentações formais, a CCS 2027 é um espaço de conversa entre estudantes, investigadores,
+            técnicos e comunidade local.
+          </p>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <!-- Card 1 -->
-          <a href="/mapa.html" data-reveal data-reveal-delay="0" data-motion-card data-tilt-card data-cursor-card data-cursor-label="Explorar"
-            class="group flex flex-col h-full rounded-lg bg-lavender border border-[rgba(6,7,14,0.12)] p-8 no-underline transition hover:shadow-lg hover:border-forest hover:-translate-y-0.5">
-            <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-forest text-white">
-              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+          <!-- Card 1: Mapa do Evento -->
+          <a href="/mapa.html" data-reveal data-reveal-delay="0" data-motion-card
+            class="group flex flex-col h-full rounded-lg bg-white border border-[rgba(6,7,14,0.12)] overflow-hidden no-underline transition hover:shadow-lg hover:border-forest hover:-translate-y-0.5">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-forest/10">
+              <img
+                src="/src/assets/images/ecocampus_atrio_credenciacao.jpg"
+                alt="Participantes e voluntários no balcão de acolhimento e credenciação com sacos reutilizáveis"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
             </div>
-            <h3 class="display-h3 text-obsidian mb-3">Orientar-me nas Escolas UPL</h3>
-            <p class="text-obsidian/70 text-sm leading-relaxed mb-4">
-              Mapa interativo com todas as escolas e campus da Universidade Politécnica de Lisboa, estações de Metro, Comboio, autocarros Carris e pontos de alimentação.
-            </p>
-            <span class="mt-auto pt-4 self-start inline-flex items-center justify-center gap-1 text-forest font-semibold text-sm group-hover:gap-2 transition-all">
-              Abrir Mapa
-              <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-forest mb-2">Recinto · Orientação</p>
+              <h3 class="display-h3 text-obsidian mb-2">Mapa da Conferência</h3>
+              <p class="text-obsidian/70 text-sm leading-relaxed mb-5">
+                Veja exatamente onde ficam o Auditório Principal, as salas de workshops, o átrio de café e os pontos eco do recinto.
+              </p>
+              <span class="mt-auto inline-flex items-center gap-1.5 text-forest font-semibold text-sm group-hover:gap-2.5 transition-all">
+                <span>Abrir Mapa do Recinto</span>
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
           </a>
 
-          <!-- Card 2 -->
-          <a href="/programa.html" data-reveal data-reveal-delay="80" data-motion-card data-tilt-card data-cursor-card data-cursor-label="Explorar"
-            class="group flex flex-col h-full rounded-lg bg-lavender border border-[rgba(6,7,14,0.12)] p-8 no-underline transition hover:shadow-lg hover:border-forest hover:-translate-y-0.5">
-            <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-forest text-white">
-              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+          <!-- Card 2: Workshops & Programa -->
+          <a href="/programa.html" data-reveal data-reveal-delay="80" data-motion-card
+            class="group flex flex-col h-full rounded-lg bg-white border border-[rgba(6,7,14,0.12)] overflow-hidden no-underline transition hover:shadow-lg hover:border-forest hover:-translate-y-0.5">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-forest/10">
+              <img
+                src="/src/assets/images/ecocampus_conversa_participantes.jpg"
+                alt="Participantes em conversa animada no espaço de acolhimento e exposição"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
             </div>
-            <h3 class="display-h3 text-obsidian mb-3">Planear o Meu Percurso</h3>
-            <p class="text-obsidian/70 text-sm leading-relaxed mb-4">
-              Consulte o programa completo dos dois dias de conferência, filtre por eixo temático e guarde as sessões que não quer perder.
-            </p>
-            <span class="mt-auto pt-4 self-start inline-flex items-center justify-center gap-1 text-forest font-semibold text-sm group-hover:gap-2 transition-all">
-              Ver Programa
-              <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-forest mb-2">14–15 Outubro · Agenda</p>
+              <h3 class="display-h3 text-obsidian mb-2">Workshops &amp; Percurso</h3>
+              <p class="text-obsidian/70 text-sm leading-relaxed mb-5">
+                Explore os debates, laboratórios abertos e oficinas práticas dos dois dias e guarde as suas sessões favoritas.
+              </p>
+              <span class="mt-auto inline-flex items-center gap-1.5 text-forest font-semibold text-sm group-hover:gap-2.5 transition-all">
+                <span>Planear o Meu Percurso</span>
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
           </a>
 
-          <!-- Card 3 -->
-          <a href="/projetos.html" data-reveal data-reveal-delay="160" data-motion-card data-tilt-card data-cursor-card data-cursor-label="Explorar"
-            class="group flex flex-col h-full rounded-lg bg-lavender border border-[rgba(6,7,14,0.12)] p-8 no-underline transition hover:shadow-lg hover:border-forest hover:-translate-y-0.5 md:col-span-2 lg:col-span-1">
-            <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-forest text-white">
-              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+          <!-- Card 3: Jardim & Pontos Eco -->
+          <a href="/guia.html" data-reveal data-reveal-delay="160" data-motion-card
+            class="group flex flex-col h-full rounded-lg bg-white border border-[rgba(6,7,14,0.12)] overflow-hidden no-underline transition hover:shadow-lg hover:border-forest hover:-translate-y-0.5 md:col-span-2 lg:col-span-1">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-forest/10">
+              <img
+                src="/src/assets/images/ecocampus_convivio_foyer.jpg"
+                alt="Participantes em momento de convívio e partilha no átrio da conferência"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
             </div>
-            <h3 class="display-h3 text-obsidian mb-3">Explorar Projetos EcoCampus</h3>
-            <p class="text-obsidian/70 text-sm leading-relaxed mb-4">
-              Descubra as iniciativas do Eco-Politécnico de Lisboa que estão a tornar os campus da UPL mais verdes, circulares e resilientes.
-            </p>
-            <span class="mt-auto pt-4 self-start inline-flex items-center justify-center gap-1 text-forest font-semibold text-sm group-hover:gap-2 transition-all">
-              Ver Projetos
-              <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-forest mb-2">Vivência Sustentável</p>
+              <h3 class="display-h3 text-obsidian mb-2">Convívio, Água &amp; Mobilidade</h3>
+              <p class="text-obsidian/70 text-sm leading-relaxed mb-5">
+                Traga a sua garrafa reutilizável, desfrute das pausas e refeições sustentáveis e calcule a sua deslocação.
+              </p>
+              <span class="mt-auto inline-flex items-center gap-1.5 text-forest font-semibold text-sm group-hover:gap-2.5 transition-all">
+                <span>Abrir Guia Prático</span>
+                <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
           </a>
         </div>
       </div>
     </section>
 
     <!-- ════════════════════════════════════════════════════
-         IMPACT STRIP — Deep Forest (#29524A)
+         HUMAN SPOTLIGHT — Oradores & Vozes (#FFFFFF)
          ════════════════════════════════════════════════════ -->
-    <section data-impact-section class="bg-forest text-white py-14 md:py-20 relative overflow-hidden">
-      <!-- Gráficos vetoriais decorativos animados por scroll scrub (Eco Mode OFF) -->
-      <svg data-motion-svg aria-hidden="true" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none"
-        class="pointer-events-none absolute inset-0 h-full w-full opacity-35">
-        <path d="M-40 310 C 260 220, 480 370, 760 250 C 1020 140, 1240 270, 1480 175" stroke="#ACF39D" stroke-width="1.75" />
-        <path d="M-40 365 C 310 290, 560 400, 840 290 C 1100 185, 1280 310, 1480 230" stroke="#E9E6FF" stroke-opacity="0.55" stroke-width="1.25" />
-        <circle cx="1220" cy="110" r="88" stroke="#ACF39D" stroke-opacity="0.5" stroke-width="1.5" />
-        <circle cx="210" cy="95" r="64" stroke="#E9E6FF" stroke-opacity="0.4" stroke-width="1.25" />
-      </svg>
+    <section class="light-section bg-white py-16 md:py-24 border-y border-[rgba(6,7,14,0.08)]">
+      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 items-center">
 
-      <div class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-        <div data-impact-header class="text-center mb-10">
-          <span class="eyebrow text-mint mb-3 block">Impacto Real</span>
-          <h2 class="display-h2 font-extrabold tracking-tight text-white">Compromisso com <span class="text-mint">a Sustentabilidade.</span></h2>
-        </div>
+          <!-- Portrait Spotlight (5 cols) -->
+          <div class="lg:col-span-5" data-reveal>
+            <div class="overflow-hidden rounded-lg border border-[rgba(6,7,14,0.12)] bg-blush aspect-[4/3] max-w-md mx-auto lg:max-w-none">
+              <img
+                src="/src/assets/images/ecocampus_oradora_palco.jpg"
+                alt="Oradora no púlpito durante intervenção no encontro Eco-Campus"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
 
-        <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          <div data-impact-kpi class="text-center">
-            <p class="text-mint font-extrabold mb-1" data-count-to="8" style="font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1;">8</p>
-            <p class="text-white/70 text-sm font-medium">Escolas UPL<br>envolvidas</p>
-          </div>
-          <div data-impact-kpi class="text-center">
-            <p class="text-mint font-extrabold mb-1" data-count-to="11" style="font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1;">11</p>
-            <p class="text-white/70 text-sm font-medium">Sessões em<br>2 dias</p>
-          </div>
-          <div data-impact-kpi class="text-center">
-            <p class="text-mint font-extrabold mb-1" style="font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1;">Top 200</p>
-            <p class="text-white/70 text-sm font-medium">UI GreenMetric<br>mundial</p>
-          </div>
-          <div data-impact-kpi class="text-center">
-            <p class="text-mint font-extrabold mb-1" data-count-to="2035" style="font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1;">2035</p>
-            <p class="text-white/70 text-sm font-medium">Meta neutralidade<br>carbónica</p>
-          </div>
-        </div>
+          <!-- Voices & Speakers List (7 cols) -->
+          <div class="lg:col-span-7 space-y-8" data-reveal data-reveal-delay="80">
+            <div>
+              <span class="eyebrow text-forest mb-2 block">Quem Faz o Encontro</span>
+              <h2 class="display-h2 font-bold tracking-tight text-obsidian mb-4 text-balance">
+                Conversas reais com quem constrói o futuro sustentável.
+              </h2>
+              <blockquote class="text-lg md:text-xl text-obsidian/85 leading-relaxed mb-3">
+                “Queremos uma conferência próxima das pessoas — onde se aprende com os erros e conquistas do terreno,
+                se partilha uma refeição no jardim e se sai com ideias práticas para aplicar na semana seguinte.”
+              </blockquote>
+              <p class="text-sm font-semibold text-forest">
+                Prof.ª Maria Teresa Pinto · Presidente da Comissão Organizadora
+              </p>
+            </div>
 
-        <div class="mt-10 flex flex-wrap justify-center gap-3 text-xs">
-          <span data-impact-pill class="rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-white/70">Eco-Politécnico de Lisboa</span>
-          <span data-impact-pill class="rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-white/70">Rede Campus Sustentável</span>
-          <span data-impact-pill class="rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-white/70">UI GreenMetric</span>
-          <span data-impact-pill class="rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-white/70">EcoCampus UPL</span>
+            <div class="border-t border-[rgba(6,7,14,0.1)] pt-6">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-obsidian/55 mb-4">
+                Alguns dos oradores e facilitadores presentes
+              </h3>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <a href="/programa.html?local=auditorio-principal"
+                  class="rounded-lg border border-[rgba(6,7,14,0.1)] bg-blush/60 p-4 no-underline transition hover:border-forest">
+                  <p class="text-sm font-bold text-obsidian">Prof. João Santos</p>
+                  <p class="text-xs text-forest font-medium mt-0.5">Rede Campus Sustentável</p>
+                  <p class="text-xs text-obsidian/65 mt-2 tabular-nums">Dia 1 · 09:45 · Auditório Principal</p>
+                </a>
+                <a href="/programa.html?local=sala-workshops-a"
+                  class="rounded-lg border border-[rgba(6,7,14,0.1)] bg-blush/60 p-4 no-underline transition hover:border-forest">
+                  <p class="text-sm font-bold text-obsidian">Chef Miguel Pires &amp; Dra. Catarina Nobre</p>
+                  <p class="text-xs text-forest font-medium mt-0.5">Alimentação &amp; Produtores Locais</p>
+                  <p class="text-xs text-obsidian/65 mt-2 tabular-nums">Dia 2 · 09:30 · Sala de Workshops A</p>
+                </a>
+                <a href="/programa.html?local=sala-paineis-b"
+                  class="rounded-lg border border-[rgba(6,7,14,0.1)] bg-blush/60 p-4 no-underline transition hover:border-forest">
+                  <p class="text-sm font-bold text-obsidian">Eng.ª Sofia Lopes &amp; Eng. Carlos Mendes</p>
+                  <p class="text-xs text-forest font-medium mt-0.5">Autoconsumo &amp; Energia Limpa</p>
+                  <p class="text-xs text-obsidian/65 mt-2 tabular-nums">Dia 1 · 11:00 · Sala de Painéis B</p>
+                </a>
+                <a href="/programa.html?local=jardim-exterior"
+                  class="rounded-lg border border-[rgba(6,7,14,0.1)] bg-blush/60 p-4 no-underline transition hover:border-forest">
+                  <p class="text-sm font-bold text-obsidian">Dra. Helena Marques &amp; QUERCUS</p>
+                  <p class="text-xs text-forest font-medium mt-0.5">Hortas &amp; Polinizadores</p>
+                  <p class="text-xs text-obsidian/65 mt-2 tabular-nums">Dia 2 · 11:00 · Jardim Exterior</p>
+                </a>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
     <!-- ════════════════════════════════════════════════════
-         FEATURED PREVIEW — Blush (#F3E8EE)
-         Highlighted sessions + EcoCampus initiatives
+         CONFERENCE VENUE MAP SPOTLIGHT — Deep Forest (#29524A)
+         ════════════════════════════════════════════════════ -->
+    <section class="bg-forest text-white py-16 md:py-24 relative overflow-hidden">
+      <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-5" data-reveal>
+            <span class="eyebrow text-mint mb-3 block">Planta Interativa do Recinto</span>
+            <h2 class="display-h2 font-extrabold tracking-tight text-white mb-4 text-balance">
+              Tudo no mesmo recinto, a passos de distância.
+            </h2>
+            <p class="text-white/80 text-base leading-relaxed mb-6">
+              Consulte no mapa onde decorre cada sessão e localize de imediato os pontos eco preparados para o seu dia:
+            </p>
+            <ul class="space-y-3 text-sm text-white/85 list-none m-0 p-0 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-2 w-2 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+                <span><strong>Espaços do Evento:</strong> Auditório Principal, Átrio &amp; Café, Sala de Workshops A, Sala de Painéis B e Jardim Exterior.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-2 w-2 rounded-full bg-mint shrink-0" aria-hidden="true"></span>
+                <span><strong>Pontos de Interesse Eco:</strong> Estação de Água Filtrada, Terraço Solar, Parque de Bicicletas, Ilha Resíduo Zero e Cantina Plant-Based.</span>
+              </li>
+            </ul>
+            <a href="/mapa.html"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-7 py-3.5 text-base font-semibold text-obsidian hover:brightness-110 transition no-underline min-h-[44px] whitespace-nowrap">
+              <svg class="w-5 h-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Abrir Mapa Interativo</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-7" data-reveal data-reveal-delay="80">
+            <a href="/mapa.html" class="group block rounded-lg overflow-hidden border border-white/20 bg-[#F7F6F3] shadow-2xl no-underline">
+              <img
+                src="/images/conference-venue-map.svg"
+                alt="Pré-visualização da planta ilustrada do recinto com salas da conferência e pontos eco"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block transition duration-300 group-hover:scale-[1.02]"
+              />
+              <div class="bg-obsidian/95 text-white px-5 py-3.5 flex items-center justify-between gap-4 text-xs">
+                <span class="font-semibold text-white/90">Planta do Evento · Auditórios, Oficinas &amp; Pontos Eco</span>
+                <span class="font-semibold text-mint inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                  Explorar agora
+                  <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         FEATURED SESSIONS & Q&A MOMENT — Blush (#F3E8EE)
          ════════════════════════════════════════════════════ -->
     <section class="light-section bg-blush py-16 md:py-24">
       <div class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
 
-        <!-- Featured Sessions -->
-        <div class="mb-16">
-          <div class="flex flex-wrap items-end justify-between gap-4 mb-8" data-reveal>
-            <div>
-              <span class="eyebrow text-forest mb-2 block">Em Destaque</span>
-              <h2 class="display-h2 font-bold tracking-tight text-obsidian">Sessões Principais.</h2>
+        <div class="grid gap-10 lg:grid-cols-12 items-start">
+          <!-- Candid Q&A Photo + Intro (5 cols) -->
+          <div class="lg:col-span-5" data-reveal>
+            <span class="eyebrow text-forest mb-2 block">Programa em Destaque</span>
+            <h2 class="display-h2 font-bold tracking-tight text-obsidian mb-4 text-balance">Debates abertos ao público.</h2>
+            <p class="text-obsidian/75 text-base leading-relaxed mb-6">
+              Todas as sessões reservam tempo para perguntas da plateia e diálogo direto com os oradores.
+              Consulte as salas diretamente no mapa do recinto.
+            </p>
+            <div class="overflow-hidden rounded-lg border border-[rgba(6,7,14,0.12)] bg-white aspect-[4/3] mb-6">
+              <img
+                src="/src/assets/images/ecocampus_painel_debate.jpg"
+                alt="Painel de quatro oradores em mesa redonda no palco da conferência"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover"
+              />
             </div>
             <a href="/programa.html"
-              class="inline-flex items-center justify-center gap-1 text-forest font-semibold text-sm hover:gap-2 transition-all no-underline min-h-[44px]">
-              Ver programa completo
-              <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white hover:brightness-110 transition no-underline min-h-[44px] whitespace-nowrap">
+              <span>Ver programa completo</span>
+              <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
 
-          <div class="grid gap-5 md:grid-cols-2">
-            <!-- Session preview card 1 -->
-            <div data-reveal data-reveal-delay="0" data-motion-card class="flex flex-col h-full rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 transition hover:shadow-md hover:border-forest">
-              <div class="flex items-center gap-3 mb-3">
-                <span class="eyebrow rounded-full bg-forest/10 text-forest px-3 py-1">Dia 1</span>
-                <span class="text-obsidian/50 text-sm">09:45 — ESCS (Auditório Vítor Macieira, Piso -1)</span>
-              </div>
-              <h3 class="text-lg font-bold text-obsidian mb-2 leading-tight">Da Declaração à Ação — Governação Climática nas IES Portuguesas</h3>
-              <p class="text-obsidian/60 text-sm mb-4">
-                Análise do percurso das instituições de ensino superior portuguesas na implementação de políticas climáticas.
+          <!-- Highlighted Sessions List (7 cols) -->
+          <div class="lg:col-span-7 grid gap-4" data-reveal data-reveal-delay="80">
+            <article data-motion-card class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 transition hover:border-forest">
+              <p class="text-xs font-semibold text-forest mb-2 tabular-nums">
+                Dia 1 · 09:00 · Auditório Principal
               </p>
-              <p class="mt-auto pt-2 text-sm font-medium text-forest">Prof. João Santos, Rede Campus Sustentável</p>
-            </div>
-
-            <!-- Session preview card 2 -->
-            <div data-reveal data-reveal-delay="80" data-motion-card class="flex flex-col h-full rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 transition hover:shadow-md hover:border-forest">
-              <div class="flex items-center gap-3 mb-3">
-                <span class="eyebrow rounded-full bg-forest/10 text-forest px-3 py-1">Dia 2</span>
-                <span class="text-obsidian/50 text-sm">09:30 — ISEL (Edifício P, Piso 1)</span>
-              </div>
-              <h3 class="text-lg font-bold text-obsidian mb-2 leading-tight">Mobilidade Sustentável — Ligar os Campus da UPL sem Carbono</h3>
-              <p class="text-obsidian/60 text-sm mb-4">
-                Plano de mobilidade inter-campus: ligações de Metro, Comboio, rede Carris, shuttle elétrico e incentivos ao transporte público.
+              <h3 class="text-lg font-bold text-obsidian mb-2 leading-snug">
+                Sessão de Abertura — Compromisso Coletivo com a Sustentabilidade
+              </h3>
+              <p class="text-obsidian/70 text-sm mb-4 leading-relaxed">
+                Boas-vindas aos participantes, apresentação dos espaços do recinto Resíduo Zero e partilha de prioridades para os dois dias.
               </p>
-              <p class="mt-auto pt-2 text-sm font-medium text-forest">Eng. Pedro Rodrigues, CML &amp; UPL</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- EcoCampus Initiatives Preview -->
-        <div>
-          <div class="flex flex-wrap items-end justify-between gap-4 mb-8" data-reveal>
-            <div>
-              <span class="eyebrow text-forest mb-2 block">Eco-Politécnico de Lisboa</span>
-              <h2 class="display-h2 font-bold tracking-tight text-obsidian">Iniciativas EcoCampus.</h2>
-            </div>
-            <a href="/projetos.html"
-              class="inline-flex items-center justify-center gap-1 text-forest font-semibold text-sm hover:gap-2 transition-all no-underline min-h-[44px]">
-              Ver todos os projetos
-              <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
-
-          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <!-- Project preview 1 -->
-            <a href="/projetos.html?projeto=p01" data-reveal data-reveal-delay="0" data-motion-card data-tilt-card data-cursor-card data-cursor-label="Ver"
-              class="group flex flex-col h-full rounded-lg bg-lavender border border-[rgba(6,7,14,0.12)] p-6 no-underline transition hover:shadow-md hover:border-forest overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-forest">
-              <div class="eco-media -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[7px] bg-obsidian/15 aspect-[16/9]" aria-hidden="true">
-                <img data-eco-src="/images/eco/proj-solarpoli.svg" alt="" loading="lazy" decoding="async"
-                  class="eco-media-img h-full w-full object-cover block" />
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[rgba(6,7,14,0.08)]">
+                <span class="text-xs font-medium text-obsidian/75">Prof.ª Maria Teresa Pinto</span>
+                <a href="/mapa.html?local=auditorio-principal" class="text-xs font-semibold text-forest hover:underline no-underline">
+                  Ver sala no mapa →
+                </a>
               </div>
-              <span class="eyebrow text-forest/80 block mb-3">Energia e Água</span>
-              <h3 class="text-lg font-bold text-obsidian group-hover:text-forest transition-colors mb-2">SolarPoli — Autoconsumo Fotovoltaico</h3>
-              <p class="text-obsidian/60 text-sm mb-4">
-                480 painéis fotovoltaicos nos telhados do ISEL e da ESCS, cobrindo 38% das necessidades energéticas.
+            </article>
+
+            <article data-motion-card class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 transition hover:border-forest">
+              <p class="text-xs font-semibold text-forest mb-2 tabular-nums">
+                Dia 1 · 14:00 · Auditório Principal
               </p>
-              <div class="mt-auto pt-2 flex gap-4 text-sm">
-                <span class="font-bold text-forest">210 kWp</span>
-                <span class="text-obsidian/50">– 92 ton CO₂/ano</span>
-              </div>
-            </a>
-
-            <!-- Project preview 2 -->
-            <a href="/projetos.html?projeto=p05" data-reveal data-reveal-delay="80" data-motion-card data-tilt-card data-cursor-card data-cursor-label="Ver"
-              class="group flex flex-col h-full rounded-lg bg-lavender border border-[rgba(6,7,14,0.12)] p-6 no-underline transition hover:shadow-md hover:border-forest overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-forest">
-              <div class="eco-media -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[7px] bg-obsidian/15 aspect-[16/9]" aria-hidden="true">
-                <img data-eco-src="/images/eco/proj-moveupl.svg" alt="" loading="lazy" decoding="async"
-                  class="eco-media-img h-full w-full object-cover block" />
-              </div>
-              <span class="eyebrow text-forest/80 block mb-3">Mobilidade</span>
-              <h3 class="text-lg font-bold text-obsidian group-hover:text-forest transition-colors mb-2">MoveUPL — Mobilidade Inter-Campus</h3>
-              <p class="text-obsidian/60 text-sm mb-4">
-                6 linhas de transporte interligadas, passes intermodais subsidiados e ligação direta por Metro, Comboio e Carris.
+              <h3 class="text-lg font-bold text-obsidian mb-2 leading-snug">
+                Mesa Redonda: Economia Circular — Do Desperdício ao Recurso
+              </h3>
+              <p class="text-obsidian/70 text-sm mb-4 leading-relaxed">
+                Compostagem comunitária, reutilização de equipamentos e eliminação de descartáveis em grandes eventos públicos.
               </p>
-              <div class="mt-auto pt-2 flex gap-4 text-sm">
-                <span class="font-bold text-forest">3.200 deslocações/mês</span>
-                <span class="text-obsidian/50">– 18 ton CO₂/ano</span>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[rgba(6,7,14,0.08)]">
+                <span class="text-xs font-medium text-obsidian/75">Moderadora: Dra. Inês Duarte</span>
+                <a href="/mapa.html?local=auditorio-principal" class="text-xs font-semibold text-forest hover:underline no-underline">
+                  Ver sala no mapa →
+                </a>
               </div>
-            </a>
+            </article>
 
-            <!-- Project preview 3 -->
-            <a href="/projetos.html?projeto=p06" data-reveal data-reveal-delay="160" data-motion-card data-tilt-card data-cursor-card data-cursor-label="Ver"
-              class="group flex flex-col h-full rounded-lg bg-lavender border border-[rgba(6,7,14,0.12)] p-6 no-underline transition hover:shadow-md hover:border-forest md:col-span-2 lg:col-span-1 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-forest">
-              <div class="eco-media -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[7px] bg-obsidian/15 aspect-[16/9]" aria-hidden="true">
-                <img data-eco-src="/images/eco/proj-cantinaverde.svg" alt="" loading="lazy" decoding="async"
-                  class="eco-media-img h-full w-full object-cover block" />
-              </div>
-              <span class="eyebrow text-forest/80 block mb-3">Alimentação</span>
-              <h3 class="text-lg font-bold text-obsidian group-hover:text-forest transition-colors mb-2">Cantina Verde — Alimentação Sustentável</h3>
-              <p class="text-obsidian/60 text-sm mb-4">
-                60% de opções vegetais, fornecedores locais e eliminação de 94% do plástico descartável nas cantinas.
+            <article data-motion-card class="rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 transition hover:border-forest">
+              <p class="text-xs font-semibold text-forest mb-2 tabular-nums">
+                Dia 2 · 11:00 · Jardim &amp; Pérgola Exterior
               </p>
-              <div class="mt-auto pt-2 flex gap-4 text-sm">
-                <span class="font-bold text-forest">1.800 refeições/dia</span>
-                <span class="text-obsidian/50">– 94% plástico</span>
+              <h3 class="text-lg font-bold text-obsidian mb-2 leading-snug">
+                Workshop ao Ar Livre: Hortas Urbanas e Jardins de Polinizadores
+              </h3>
+              <p class="text-obsidian/70 text-sm mb-4 leading-relaxed">
+                Oficina prática no pátio verde com canteiros produtivos, plantas autóctones e compostagem ao vivo.
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[rgba(6,7,14,0.08)]">
+                <span class="text-xs font-medium text-obsidian/75">Dra. Helena Marques &amp; Associação QUERCUS</span>
+                <a href="/mapa.html?local=jardim-exterior" class="text-xs font-semibold text-forest hover:underline no-underline">
+                  Ver espaço no mapa →
+                </a>
               </div>
-            </a>
+            </article>
           </div>
         </div>
 
@@ -374,25 +395,24 @@
 
     <!-- ════════════════════════════════════════════════════
          CTA BAND — Dark Obsidian (#06070E)
-         Final call-to-action before footer
          ════════════════════════════════════════════════════ -->
     <section class="bg-obsidian text-white py-16 md:py-20 relative overflow-hidden">
       <div class="hero-dot-grid absolute inset-0 pointer-events-none opacity-60" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8 text-center" data-reveal data-motion-cta>
-        <h2 class="display-h2 font-extrabold tracking-tight text-white mb-4">Desloque-se com menor <span class="text-mint">pegada ecológica.</span></h2>
-        <p class="max-w-xl mx-auto text-white/60 text-lg mb-8">
-          Consulte o guia prático de mobilidade sustentável e descubra como chegar às escolas e campus da UPL com o menor impacto ambiental.
+        <h2 class="display-h2 font-extrabold tracking-tight text-white mb-4 text-balance">Desloque-se com menor pegada ecológica.</h2>
+        <p class="max-w-xl mx-auto text-white/75 text-lg mb-8">
+          Veja como chegar ao recinto em transportes públicos ou bicicleta, calcule a sua pegada de viagem e prepare a sua lista sustentável.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a href="/guia.html"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-7 py-3.5 text-base font-semibold text-obsidian hover:brightness-110 transition no-underline min-h-[44px]">
-            <svg class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            Guia de Mobilidade
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-7 py-3.5 text-base font-semibold text-obsidian hover:brightness-110 transition no-underline min-h-[44px] whitespace-nowrap">
+            <svg class="w-5 h-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>Guia de Mobilidade</span>
           </a>
           <a href="/mapa.html"
-            class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-7 py-3.5 text-base font-semibold text-white hover:border-white/60 hover:bg-white/5 transition no-underline min-h-[44px]">
-            <svg class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-            Mapa Interativo
+            class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/30 px-7 py-3.5 text-base font-semibold text-white hover:border-white/60 hover:bg-white/5 transition no-underline min-h-[44px] whitespace-nowrap">
+            <svg class="w-5 h-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Mapa da Conferência</span>
           </a>
         </div>
       </div>

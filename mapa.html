@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mapa Interativo — CCS 2027</title>
-  <meta name="description" content="Mapa interativo das escolas e campus da Universidade Politécnica de Lisboa, transportes públicos e pontos sustentáveis." />
+  <title>Mapa da Conferência &amp; Pontos Eco — CCS 2027</title>
+  <meta name="description" content="Planta interativa do recinto da 9.ª Conferência Campus Sustentável 2027: espaços dos eventos, auditórios, oficinas e pontos de interesse eco." />
   <script>
     (function(){try{var d=document.documentElement;localStorage.removeItem('ccs2027_eco_mode');var m=localStorage.getItem('ccs2027_eco_mode_v2');var off=m==='off';d.classList.add(off?'eco-mode-off':'eco-mode-on');if(off&&sessionStorage.getItem('ccs_curtain_in')==='1'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('ccs_curtain_in');window.__ccsCurtainIn=true;d.classList.add('curtain-loading');}}catch(e){document.documentElement.classList.add('eco-mode-on');}})();
   </script>
@@ -15,42 +15,42 @@
   <main id="main-content" data-page="mapa">
 
     <!-- ════════════════════════════════════════════════════
-         HEADER BAND — Dark Obsidian (#06070E)
+         HEADER BAND — Warm Conference Photo + Dark Scrim
          ════════════════════════════════════════════════════ -->
     <section class="ccs-mapa-hero bg-obsidian text-white relative overflow-hidden pt-16 pb-12 md:pt-20 md:pb-16">
-      <div class="eco-media eco-hero-media pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <img data-eco-src="/images/eco/banner-mapa.svg" alt="" decoding="async"
-          class="eco-media-img h-full w-full object-cover opacity-30 mix-blend-luminosity" />
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="/src/assets/images/ecocampus_atrio_credenciacao.jpg" alt="" decoding="async" referrerpolicy="no-referrer"
+          class="h-full w-full object-cover opacity-35" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#06070E]/92 via-[#06070E]/80 to-[#06070E]/55"></div>
       </div>
-      <div class="hero-dot-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
       <div data-mapa-hero-inner class="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8 w-full">
-        <span data-hero-stagger class="eyebrow text-mint mb-3 block">Mapa Interativo</span>
-        <h1 data-hero-stagger class="display-h2 font-extrabold tracking-tight text-white mb-3">Mapa das Escolas e <span class="text-mint">Campus da UPL.</span></h1>
-        <p data-hero-stagger class="text-white/65 text-base md:text-lg max-w-2xl leading-relaxed">
-          Explore todas as escolas da Universidade Politécnica de Lisboa, ligações de Metro, Comboio (CP) e Carris,
-          e pontos de água e alimentação sustentável.
+        <span data-hero-stagger class="eyebrow text-mint mb-3 block">Orientação no Recinto</span>
+        <h1 data-hero-stagger class="display-h2 font-extrabold tracking-tight text-white mb-3 text-balance">Mapa da Conferência &amp; Pontos Eco.</h1>
+        <p data-hero-stagger class="text-white/80 text-base md:text-lg max-w-2xl leading-relaxed">
+          Descubra onde decorrem os keynotes, workshops e painéis da conferência, e localize os pontos de água filtrada,
+          cobertura solar, parque de bicicletas e espaços verdes do recinto.
         </p>
       </div>
     </section>
 
     <!-- ════════════════════════════════════════════════════
-         INTERACTIVE MAP WORKSPACE — Blush (#F3E8EE)
+         INTERACTIVE CONFERENCE MAP WORKSPACE — Blush (#F3E8EE)
          ════════════════════════════════════════════════════ -->
     <section class="light-section bg-blush py-8 md:py-12">
       <div data-mapa-workspace class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
 
         <!-- Category Filters + Controls Bar -->
         <div class="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div id="map-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar locais por categoria">
+          <div id="map-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar espaços do recinto">
             <!-- Preenchido via src/pages/mapa.js -->
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <span id="location-count" class="rounded-full bg-lavender border border-[rgba(6,7,14,0.12)] px-3.5 py-1.5 text-xs font-semibold text-obsidian">
-              0 locais
+            <span id="location-count" class="text-xs font-semibold text-obsidian/70 tabular-nums">
+              0 pontos no recinto
             </span>
             <button type="button" id="reset-map-btn"
-              class="inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(6,7,14,0.16)] bg-white px-4 py-2 text-xs font-semibold text-obsidian hover:border-forest transition min-h-[44px] cursor-pointer">
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(6,7,14,0.16)] bg-white px-4 py-2 text-xs font-semibold text-obsidian hover:border-forest transition min-h-[44px] whitespace-nowrap shrink-0 cursor-pointer">
               <svg class="w-4 h-4 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
               <span>Centrar Mapa</span>
             </button>
@@ -60,10 +60,10 @@
         <!-- Split View: Map top on mobile / right 62% on desktop; List bottom on mobile / left 38% on desktop -->
         <div class="flex flex-col lg:flex-row gap-5 items-stretch">
 
-          <!-- Leaflet Map Container -->
+          <!-- Leaflet Venue Map Container -->
           <div id="map-wrapper" data-lenis-prevent
-            class="isolate z-0 order-1 lg:order-2 w-full lg:w-[62%] h-[55vh] min-h-[340px] lg:h-[70vh] relative rounded-lg overflow-hidden border border-[rgba(6,7,14,0.16)] bg-white shadow-sm">
-            <div id="upl-map" data-lenis-prevent class="w-full h-full" aria-label="Mapa interativo de Lisboa com as escolas da UPL e transportes públicos"></div>
+            class="isolate z-0 order-1 lg:order-2 w-full lg:w-[62%] h-[55vh] min-h-[360px] lg:h-[70vh] relative rounded-lg overflow-hidden border border-[rgba(6,7,14,0.16)] bg-[#F7F6F3] shadow-sm">
+            <div id="upl-map" data-lenis-prevent class="w-full h-full bg-[#F7F6F3]" aria-label="Mapa interativo do recinto da conferência com salas de eventos e pontos eco"></div>
 
             <!-- Scroll-hijack prevention subtle status pill -->
             <div id="map-zoom-hint"
@@ -73,11 +73,11 @@
             </div>
           </div>
 
-          <!-- Scrollable Location List -->
+          <!-- Scrollable Venue Directory List -->
           <div id="location-list" data-lenis-prevent
             class="order-2 lg:order-1 w-full lg:w-[38%] lg:h-[70vh] lg:overflow-y-auto space-y-3 lg:pr-1"
             role="region"
-            aria-label="Lista de locais no mapa">
+            aria-label="Lista de espaços do evento e pontos eco">
             <!-- Preenchido via src/pages/mapa.js -->
           </div>
 
@@ -85,18 +85,14 @@
 
         <!-- Compact Legend -->
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-[rgba(6,7,14,0.12)] bg-white px-4 py-3 text-xs text-obsidian/80">
-          <span class="font-semibold text-obsidian uppercase tracking-wider text-[11px]">Legenda:</span>
+          <span class="font-semibold text-obsidian uppercase tracking-wider text-[11px]">Legenda do Recinto:</span>
           <span class="inline-flex items-center gap-2">
             <span class="inline-block h-3.5 w-3.5 rounded bg-forest border border-white shadow-xs" aria-hidden="true"></span>
-            Escolas &amp; Auditórios UPL
+            Espaços do Evento (Auditórios, Oficinas &amp; Átrio)
           </span>
           <span class="inline-flex items-center gap-2">
-            <span class="inline-block h-3.5 w-3.5 rounded-full bg-obsidian border border-white shadow-xs" aria-hidden="true"></span>
-            Metro, Comboio (CP) &amp; Carris
-          </span>
-          <span class="inline-flex items-center gap-2">
-            <span class="inline-block h-3.5 w-3.5 rounded-full bg-lavender border-2 border-forest shadow-xs" aria-hidden="true"></span>
-            Água &amp; Alimentação Sustentável
+            <span class="inline-block h-3.5 w-3.5 rounded-full bg-white border-2 border-forest shadow-xs" aria-hidden="true"></span>
+            Pontos de Interesse Eco (Água, Solar, Bicicletas &amp; Resíduo Zero)
           </span>
         </div>
 

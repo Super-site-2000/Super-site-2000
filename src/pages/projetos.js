@@ -291,9 +291,9 @@ function renderProjects() {
 
     card.innerHTML = `
       <div>
-        <div class="eco-media -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[7px] bg-obsidian/15 aspect-[16/9]" aria-hidden="true">
-          <img data-eco-src="${escapeHtml(ecoImageSrc)}" alt="" loading="lazy" decoding="async"
-            class="eco-media-img h-full w-full object-cover block" />
+        <div class="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[7px] bg-obsidian/15 aspect-[16/9]" aria-hidden="true">
+          <img src="${escapeHtml(ecoImageSrc)}" alt="" loading="lazy" decoding="async"
+            class="h-full w-full object-cover block" />
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span class="eyebrow rounded-full bg-lavender border border-forest/20 px-3 py-1 text-forest">
