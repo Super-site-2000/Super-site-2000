@@ -22,8 +22,8 @@ const LEGACY_ECO_STORAGE_KEY = 'ccs2027_eco_mode';
 
 const NAV_ITEMS = [
   { href: '/index.html', label: 'Início', page: 'index' },
-  { href: '/mapa.html', label: 'Mapa', page: 'mapa' },
   { href: '/programa.html', label: 'Programa', page: 'programa' },
+  { href: '/mapa.html', label: 'Mapa', page: 'mapa' },
   { href: '/parcerias.html', label: 'Parcerias', page: 'parcerias' },
   { href: '/guia.html', label: 'Guia', page: 'guia' },
 ];
