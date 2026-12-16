@@ -6,6 +6,15 @@ import { initLayout } from '../components/layout.js';
 import { icon } from '../components/icons.js';
 import { days, axes, sessions } from '../data/schedule.js';
 import { locations } from '../data/locations.js';
+import {
+  getLang,
+  onLangChange,
+  ui,
+  localizeDay,
+  localizeAxis,
+  localizeSession,
+  localizeLocation,
+} from '../i18n/translations.js';
 
 initLayout();
 
@@ -82,8 +91,9 @@ function updateSavedCounter() {
 }
 
 function renderLocalBanner() {
+  const lang = getLang();
   if (localFilter && locationById.has(localFilter)) {
-    const loc = locationById.get(localFilter);
+    const loc = localizeLocation(locationById.get(localFilter), lang);
     localFilterNameEl.textContent = loc.name;
     localBannerEl.classList.remove('hidden');
   } else {
@@ -93,11 +103,15 @@ function renderLocalBanner() {
 }
 
 function renderDayFilters() {
+  const lang = getLang();
   dayFiltersEl.innerHTML = '';
 
   const dayOptions = [
-    ...days.map(d => ({ id: d.id, label: d.label })),
-    { id: 'all', label: 'Todos os Dias' },
+    ...days.map(d => {
+      const ld = localizeDay(d, lang);
+      return { id: ld.id, label: ld.label };
+    }),
+    { id: 'all', label: ui('program.allDays', {}, lang) },
   ];
 
   dayOptions.forEach(opt => {
@@ -121,18 +135,21 @@ function renderDayFilters() {
 
   if (activeDay === 'all') {
     dayThemeTitleEl.textContent = onlySaved
-      ? 'O Meu Percurso — Dia 1 e Dia 2'
-      : 'Programa Completo — 14 e 15 de Outubro';
+      ? ui('program.myRouteAll', {}, lang)
+      : ui('program.fullProgramTitle', {}, lang);
   } else {
-    const dayObj = dayById.get(activeDay);
+    const rawDay = dayById.get(activeDay);
+    const dayObj = rawDay ? localizeDay(rawDay, lang) : null;
     dayThemeTitleEl.textContent = dayObj ? `${dayObj.label}: ${dayObj.title}` : '';
   }
 }
 
 function renderAxisFilters() {
+  const lang = getLang();
   axisFiltersEl.innerHTML = '';
 
-  axes.forEach(axis => {
+  axes.forEach(rawAxis => {
+    const axis = localizeAxis(rawAxis, lang);
     const isActive = activeAxis === axis.id;
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -178,8 +195,13 @@ function toggleSaveSession(sessionId) {
 }
 
 function renderSessions() {
+  const lang = getLang();
   const filtered = getFilteredSessions();
-  sessionsCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'sessão' : 'sessões'}`;
+  sessionsCountEl.textContent = `${filtered.length} ${
+    filtered.length === 1
+      ? ui('program.sessionSingular', {}, lang)
+      : ui('program.sessionPlural', {}, lang)
+  }`;
   sessionsGridEl.innerHTML = '';
 
   if (filtered.length === 0) {
@@ -188,18 +210,22 @@ function renderSessions() {
       'lg:col-span-2 rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-10 text-center';
     emptyCard.innerHTML = `
       <p class="text-lg font-bold text-obsidian mb-2">
-        ${onlySaved && savedIds.size === 0 ? 'Ainda não guardou sessões no seu percurso' : 'Nenhuma sessão corresponde aos filtros selecionados'}
+        ${escapeHtml(
+          onlySaved && savedIds.size === 0
+            ? ui('program.emptySavedTitle', {}, lang)
+            : ui('program.emptyFilterTitle', {}, lang)
+        )}
       </p>
       <p class="text-sm text-obsidian/70 max-w-md mx-auto mb-6">
-        ${
+        ${escapeHtml(
           onlySaved && savedIds.size === 0
-            ? 'Explore o programa e clique em "Guardar no Percurso" nas sessões que pretende acompanhar.'
-            : 'Experimente limpar os filtros ou consultar todos os dias da conferência.'
-        }
+            ? ui('program.emptySavedDesc', {}, lang)
+            : ui('program.emptyFilterDesc', {}, lang)
+        )}
       </p>
       <button type="button" id="reset-program-filters"
         class="inline-flex items-center justify-center gap-2 rounded-full bg-mint px-6 py-3 text-sm font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer">
-        Ver todo o programa
+        ${escapeHtml(ui('program.viewAllProgram', {}, lang))}
       </button>
     `;
     sessionsGridEl.appendChild(emptyCard);
@@ -220,10 +246,11 @@ function renderSessions() {
     return;
   }
 
-  filtered.forEach(s => {
+  filtered.forEach(rawSession => {
+    const s = localizeSession(rawSession, lang);
     const isSaved = savedIds.has(s.id);
-    const dayInfo = dayById.get(s.day);
-    const axisLabel = axisLabelById.get(s.axis) || s.axis;
+    const axisObj = axes.find(a => a.id === s.axis);
+    const axisLabel = axisObj ? localizeAxis(axisObj, lang).label : axisLabelById.get(s.axis) || s.axis;
 
     const card = document.createElement('article');
     card.setAttribute('data-motion-card', '');
@@ -238,7 +265,7 @@ function renderSessions() {
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="eyebrow rounded-full bg-obsidian text-white px-3 py-1">
-              ${escapeHtml(s.day === 'dia1' ? 'Dia 1 · 14 Out' : 'Dia 2 · 15 Out')}
+              ${escapeHtml(s.day === 'dia1' ? ui('program.day1Pill', {}, lang) : ui('program.day2Pill', {}, lang))}
             </span>
             <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-obsidian/80">
               ${icon('clock', 'w-3.5 h-3.5 text-forest shrink-0')}
@@ -263,7 +290,7 @@ function renderSessions() {
         <div class="flex flex-wrap items-center justify-between gap-3">
           <a href="/mapa.html?local=${encodeURIComponent(s.locationId)}"
             class="inline-flex items-center gap-1.5 text-xs font-semibold text-obsidian/85 hover:text-forest no-underline min-h-[44px]"
-            aria-label="Ver ${escapeHtml(s.location)} no mapa interativo">
+            aria-label="${escapeHtml(ui('program.viewMapAria', { location: s.location }, lang))}">
             ${icon('map-pin', 'w-4 h-4 text-forest shrink-0')}
             <span>${escapeHtml(s.location)}</span>
           </a>
@@ -271,7 +298,11 @@ function renderSessions() {
           <button type="button"
             data-session-id="${escapeHtml(s.id)}"
             aria-pressed="${isSaved ? 'true' : 'false'}"
-            aria-label="${isSaved ? `Remover ${escapeHtml(s.title)} do meu percurso` : `Guardar ${escapeHtml(s.title)} no meu percurso`}"
+            aria-label="${escapeHtml(
+              isSaved
+                ? ui('program.removeAria', { title: s.title }, lang)
+                : ui('program.saveAria', { title: s.title }, lang)
+            )}"
             class="save-session-btn ${
               isSaved
                 ? 'is-saved bg-forest text-white border border-forest hover:bg-white hover:text-crimson hover:border-crimson focus-visible:bg-white focus-visible:text-crimson focus-visible:border-crimson'
@@ -279,9 +310,9 @@ function renderSessions() {
             } inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition min-h-[44px] cursor-pointer">
             ${
               isSaved
-                ? `<span class="saved-default-label inline-flex items-center gap-1.5">${icon('check', 'w-4 h-4 shrink-0')} Guardada no Percurso</span>
-                   <span class="saved-hover-label items-center gap-1.5">${icon('trash', 'w-4 h-4 shrink-0')} Remover</span>`
-                : `${icon('bookmark', 'w-4 h-4 shrink-0')} <span>Guardar no Percurso</span>`
+                ? `<span class="saved-default-label inline-flex items-center gap-1.5">${icon('check', 'w-4 h-4 shrink-0')} ${escapeHtml(ui('program.savedLabel', {}, lang))}</span>
+                   <span class="saved-hover-label items-center gap-1.5">${icon('trash', 'w-4 h-4 shrink-0')} ${escapeHtml(ui('program.removeLabel', {}, lang))}</span>`
+                : `${icon('bookmark', 'w-4 h-4 shrink-0')} <span>${escapeHtml(ui('program.saveBtnLabel', {}, lang))}</span>`
             }
           </button>
         </div>
@@ -330,3 +361,10 @@ updateSavedCounter();
 renderDayFilters();
 renderAxisFilters();
 renderSessions();
+
+onLangChange(() => {
+  renderLocalBanner();
+  renderDayFilters();
+  renderAxisFilters();
+  renderSessions();
+});

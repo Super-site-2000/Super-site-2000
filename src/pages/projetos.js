@@ -7,6 +7,14 @@ import { icon } from '../components/icons.js';
 import { prefersReducedMotion } from '../components/animations.js';
 import { axes } from '../data/schedule.js';
 import { projects } from '../data/projects.js';
+import {
+  getLang,
+  onLangChange,
+  ui,
+  localizeAxis,
+  localizeProject,
+  localizeOdsName,
+} from '../i18n/translations.js';
 
 initLayout();
 
@@ -60,23 +68,31 @@ function normalizeText(str) {
 }
 
 function getFilteredProjects() {
+  const lang = getLang();
   const q = normalizeText(searchQuery.trim());
-  return projects.filter(p => {
-    if (activeAxis !== 'all' && p.axis !== activeAxis) return false;
+  return projects.filter(rawProject => {
+    if (activeAxis !== 'all' && rawProject.axis !== activeAxis) return false;
     if (!q) return true;
 
-    const odsText = p.ods.map(n => `ods ${n} ${ODS_NAMES[n] || ''}`).join(' ');
+    const p = localizeProject(rawProject, lang);
+    const axisObj = axes.find(a => a.id === p.axis);
+    const axisText = axisObj ? `${axisObj.label} ${localizeAxis(axisObj, 'en').label}` : '';
+    const odsText = p.ods
+      .map(n => `ods ${n} sdg ${n} ${ODS_NAMES[n] || ''} ${localizeOdsName(n, ODS_NAMES[n] || '', 'en')}`)
+      .join(' ');
     const haystack = normalizeText(
-      `${p.title} ${p.school} ${p.partner} ${p.summary} ${p.objectives} ${axisLabelById.get(p.axis) || ''} ${odsText}`
+      `${rawProject.title} ${p.title} ${p.school} ${p.partner} ${rawProject.summary} ${p.summary} ${p.objectives} ${axisText} ${odsText}`
     );
     return haystack.includes(q);
   });
 }
 
 function renderFilters() {
+  const lang = getLang();
   filtersEl.innerHTML = '';
 
-  axes.forEach(axis => {
+  axes.forEach(rawAxis => {
+    const axis = localizeAxis(rawAxis, lang);
     const isActive = activeAxis === axis.id;
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -96,13 +112,17 @@ function renderFilters() {
   });
 }
 
-function openProjectModal(project, triggerEl) {
+function openProjectModal(rawProject, triggerEl) {
+  const lang = getLang();
+  const project = localizeProject(rawProject, lang);
   if (closeTimer) {
     clearTimeout(closeTimer);
     closeTimer = null;
   }
   lastFocusedElement = triggerEl || document.activeElement;
-  const axisLabel = axisLabelById.get(project.axis) || project.axis;
+  const axisObj = axes.find(a => a.id === project.axis);
+  const axisLabel = axisObj ? localizeAxis(axisObj, lang).label : axisLabelById.get(project.axis) || project.axis;
+  const odsPrefix = ui('projects.odsPrefix', {}, lang);
 
   modalPanelEl.innerHTML = `
     <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[rgba(6,7,14,0.1)] bg-blush px-6 py-5">
@@ -117,7 +137,7 @@ function openProjectModal(project, triggerEl) {
       </div>
       <button type="button" id="project-modal-close"
         class="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-obsidian/70 hover:bg-white hover:text-obsidian transition cursor-pointer"
-        aria-label="Fechar detalhes do projeto">
+        aria-label="${escapeHtml(ui('projects.closeModalAria', {}, lang))}">
         ${icon('x', 'w-5 h-5')}
       </button>
     </div>
@@ -125,27 +145,27 @@ function openProjectModal(project, triggerEl) {
     <div class="p-6 space-y-6">
       <div class="grid gap-3 sm:grid-cols-2 rounded-lg border border-[rgba(6,7,14,0.1)] bg-blush/50 p-4 text-sm">
         <div>
-          <span class="eyebrow text-forest block mb-0.5">Escola / Âmbito UPL</span>
+          <span class="eyebrow text-forest block mb-0.5">${escapeHtml(ui('projects.schoolLabel', {}, lang))}</span>
           <p class="font-semibold text-obsidian">${escapeHtml(project.school)}</p>
         </div>
         <div>
-          <span class="eyebrow text-forest block mb-0.5">Parceiro Institucional</span>
+          <span class="eyebrow text-forest block mb-0.5">${escapeHtml(ui('projects.partnerLabel', {}, lang))}</span>
           <p class="font-semibold text-obsidian">${escapeHtml(project.partner)}</p>
         </div>
       </div>
 
       <div>
-        <h3 class="eyebrow text-forest mb-2">Resumo da Iniciativa</h3>
+        <h3 class="eyebrow text-forest mb-2">${escapeHtml(ui('projects.summaryLabel', {}, lang))}</h3>
         <p class="text-sm md:text-base text-obsidian/80 leading-relaxed">${escapeHtml(project.summary)}</p>
       </div>
 
       <div>
-        <h3 class="eyebrow text-forest mb-2">Objetivos</h3>
+        <h3 class="eyebrow text-forest mb-2">${escapeHtml(ui('projects.objectivesLabel', {}, lang))}</h3>
         <p class="text-sm md:text-base text-obsidian/80 leading-relaxed">${escapeHtml(project.objectives)}</p>
       </div>
 
       <div>
-        <h3 class="eyebrow text-forest mb-3">Indicadores de Impacto</h3>
+        <h3 class="eyebrow text-forest mb-3">${escapeHtml(ui('projects.impactLabel', {}, lang))}</h3>
         <div class="grid gap-3 sm:grid-cols-3">
           ${project.impact
             .map(
@@ -160,16 +180,17 @@ function openProjectModal(project, triggerEl) {
       </div>
 
       <div>
-        <h3 class="eyebrow text-forest mb-2.5">Objetivos de Desenvolvimento Sustentável (ODS)</h3>
+        <h3 class="eyebrow text-forest mb-2.5">${escapeHtml(ui('projects.odsLabel', {}, lang))}</h3>
         <div class="flex flex-wrap gap-2">
           ${project.ods
-            .map(
-              n => `
+            .map(n => {
+              const odsName = localizeOdsName(n, ODS_NAMES[n] || '', lang);
+              return `
             <span class="inline-flex items-center gap-1.5 rounded-full border border-forest/30 bg-white px-3 py-1.5 text-xs font-semibold text-obsidian">
               <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-forest text-white text-[11px] font-bold">${n}</span>
-              <span>ODS ${n}${ODS_NAMES[n] ? ` · ${escapeHtml(ODS_NAMES[n])}` : ''}</span>
-            </span>`
-            )
+              <span>${escapeHtml(odsPrefix)} ${n}${odsName ? ` · ${escapeHtml(odsName)}` : ''}</span>
+            </span>`;
+            })
             .join('')}
         </div>
       </div>
@@ -177,12 +198,12 @@ function openProjectModal(project, triggerEl) {
       <div class="pt-3 border-t border-[rgba(6,7,14,0.1)] flex flex-wrap items-center justify-between gap-3">
         <a href="/programa.html"
           class="inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(6,7,14,0.2)] bg-white px-5 py-2.5 text-sm font-semibold text-obsidian hover:border-forest transition no-underline min-h-[44px]">
-          <span>Ver Programa da Conferência</span>
+          <span>${escapeHtml(ui('projects.viewProgramBtn', {}, lang))}</span>
           ${icon('arrow-right', 'w-4 h-4 shrink-0')}
         </a>
         <button type="button" id="project-modal-done"
           class="inline-flex items-center justify-center rounded-full bg-mint px-6 py-2.5 text-sm font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer">
-          Fechar
+          ${escapeHtml(ui('projects.closeBtn', {}, lang))}
         </button>
       </div>
     </div>
@@ -243,8 +264,13 @@ function closeProjectModal() {
 }
 
 function renderProjects() {
+  const lang = getLang();
   const filtered = getFilteredProjects();
-  countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'projeto' : 'projetos'}`;
+  countEl.textContent = `${filtered.length} ${
+    filtered.length === 1
+      ? ui('projects.projectSingular', {}, lang)
+      : ui('projects.projectPlural', {}, lang)
+  }`;
   gridEl.innerHTML = '';
 
   if (filtered.length === 0) {
@@ -252,13 +278,13 @@ function renderProjects() {
     empty.className =
       'md:col-span-2 lg:col-span-3 rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-10 text-center';
     empty.innerHTML = `
-      <p class="text-lg font-bold text-obsidian mb-2">Nenhum projeto encontrado</p>
+      <p class="text-lg font-bold text-obsidian mb-2">${escapeHtml(ui('projects.emptyTitle', {}, lang))}</p>
       <p class="text-sm text-obsidian/70 max-w-md mx-auto mb-6">
-        Não existem iniciativas que correspondam à sua pesquisa atual. Experimente outro termo ou limpe os filtros.
+        ${escapeHtml(ui('projects.emptyDesc', {}, lang))}
       </p>
       <button type="button" id="reset-project-filters"
         class="inline-flex items-center justify-center rounded-full bg-mint px-6 py-3 text-sm font-semibold text-obsidian hover:brightness-110 transition min-h-[44px] cursor-pointer">
-        Limpar filtros e pesquisa
+        ${escapeHtml(ui('projects.resetFiltersBtn', {}, lang))}
       </button>
     `;
     gridEl.appendChild(empty);
@@ -274,18 +300,21 @@ function renderProjects() {
     return;
   }
 
-  filtered.forEach(project => {
-    const axisLabel = axisLabelById.get(project.axis) || project.axis;
+  filtered.forEach(rawProject => {
+    const project = localizeProject(rawProject, lang);
+    const axisObj = axes.find(a => a.id === project.axis);
+    const axisLabel = axisObj ? localizeAxis(axisObj, lang).label : axisLabelById.get(project.axis) || project.axis;
+    const odsPrefix = ui('projects.odsPrefix', {}, lang);
     const ecoImageSrc = project.image;
     const card = document.createElement('article');
     card.setAttribute('data-motion-card', '');
     card.setAttribute('data-tilt-card', '');
     card.setAttribute('data-cursor-card', '');
-    card.setAttribute('data-cursor-label', 'Ver');
+    card.setAttribute('data-cursor-label', lang === 'en' ? 'View' : 'Ver');
     card.setAttribute('data-project-id', project.id);
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `Ver detalhes e impacto de ${project.title}`);
+    card.setAttribute('aria-label', ui('projects.cardAria', { title: project.title }, lang));
     card.className =
       'group rounded-lg bg-white border border-[rgba(6,7,14,0.12)] p-6 flex flex-col h-full justify-between transition hover:border-forest hover:shadow-md overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-forest';
 
@@ -328,7 +357,7 @@ function renderProjects() {
               .map(
                 n => `
               <span class="rounded-full bg-lavender px-2.5 py-0.5 text-[11px] font-semibold text-obsidian">
-                ODS ${n}
+                ${escapeHtml(odsPrefix)} ${n}
               </span>`
               )
               .join('')}
@@ -337,18 +366,18 @@ function renderProjects() {
           <span
             class="open-project-btn inline-flex items-center justify-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white group-hover:brightness-110 transition min-h-[44px]"
             aria-hidden="true">
-            <span>Ver detalhes</span>
+            <span>${escapeHtml(ui('projects.viewDetailsBtn', {}, lang))}</span>
             ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
           </span>
         </div>
       </div>
     `;
 
-    card.addEventListener('click', () => openProjectModal(project, card));
+    card.addEventListener('click', () => openProjectModal(rawProject, card));
     card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openProjectModal(project, card);
+        openProjectModal(rawProject, card);
       }
     });
 
@@ -415,6 +444,11 @@ modalEl.addEventListener('keydown', e => {
 // ── Boot ──
 renderFilters();
 renderProjects();
+
+onLangChange(() => {
+  renderFilters();
+  renderProjects();
+});
 
 const requestedProjectId = new URLSearchParams(window.location.search).get('projeto');
 if (requestedProjectId) {

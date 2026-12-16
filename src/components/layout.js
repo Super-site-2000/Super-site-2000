@@ -9,6 +9,13 @@ import '@fontsource/inter/latin-700.css';
 import '@fontsource/inter/latin-800.css';
 import { icon } from './icons.js';
 import { initAnimations } from './animations.js';
+import {
+  getLang,
+  toggleLang,
+  applyDocumentLanguage,
+  applyPageTranslations,
+  ui,
+} from '../i18n/translations.js';
 
 const ECO_STORAGE_KEY = 'ccs2027_eco_mode_v2';
 const LEGACY_ECO_STORAGE_KEY = 'ccs2027_eco_mode';
@@ -80,7 +87,7 @@ function renderSkipLink() {
   const link = document.createElement('a');
   link.href = '#main-content';
   link.className = 'skip-link';
-  link.textContent = 'Saltar para o conteúdo principal';
+  link.textContent = ui('skipLink');
   return link;
 }
 
@@ -146,18 +153,17 @@ function createEcoToast() {
  */
 function syncEcoButtons(buttons, ecoOn) {
   buttons.forEach(btn => {
-    const isMobile = btn.dataset.variant === 'mobile';
+    const variant = btn.dataset.variant;
+    const isMobile = variant === 'mobile';
+    const isHeader = variant === 'header';
     btn.setAttribute('aria-checked', ecoOn ? 'true' : 'false');
-    btn.setAttribute(
-      'aria-label',
-      ecoOn
-        ? 'Eco Mode ativo — desativar para ativar Motion Graphics e efeitos'
-        : 'Eco Mode desativado — ativar modo leve e baixa energia'
-    );
+    btn.setAttribute('aria-label', ecoOn ? ui('ecoOnAria') : ui('ecoOffAria'));
     btn.className = `${
       isMobile
         ? 'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition min-h-[44px] whitespace-nowrap cursor-pointer'
-        : 'inline-flex items-center justify-center rounded-full px-3.5 py-2 text-xs font-semibold transition min-h-[44px] whitespace-nowrap cursor-pointer'
+        : isHeader
+          ? 'hidden md:inline-flex items-center justify-center rounded-full px-3 py-2 text-xs font-semibold transition min-h-[44px] whitespace-nowrap cursor-pointer'
+          : 'inline-flex items-center justify-center rounded-full px-3.5 py-2 text-xs font-semibold transition min-h-[44px] whitespace-nowrap cursor-pointer'
     } ${
       ecoOn
         ? 'bg-mint/15 text-mint border border-mint/60 hover:bg-mint/25'
@@ -167,24 +173,37 @@ function syncEcoButtons(buttons, ecoOn) {
   });
 }
 
+function syncLangButton(btn, lang = getLang()) {
+  if (!btn) return;
+  const isEn = lang === 'en';
+  btn.setAttribute('aria-label', isEn ? ui('langSwitchToPt', {}, 'en') : ui('langSwitchToEn', {}, 'pt'));
+  btn.setAttribute('title', isEn ? 'Português' : 'English');
+  btn.innerHTML = `
+    ${icon('globe', 'w-3.5 h-3.5 text-mint shrink-0')}
+    <span class="${!isEn ? 'text-mint font-bold' : 'text-white/60 font-medium'}">PT</span>
+    <span class="text-white/30" aria-hidden="true">/</span>
+    <span class="${isEn ? 'text-mint font-bold' : 'text-white/60 font-medium'}">EN</span>
+  `;
+}
+
 /**
  * Renderiza a Navbar sticky
  */
-function renderNavbar(activePage, onToggleEco) {
+function renderNavbar(activePage, onToggleEco, onToggleLang) {
   const header = document.createElement('header');
   header.className = 'sticky top-0 z-50 bg-obsidian border-b border-white/10';
   header.setAttribute('role', 'banner');
 
   const nav = document.createElement('nav');
   nav.className = 'mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 md:px-6 lg:px-8';
-  nav.setAttribute('aria-label', 'Navegação principal');
+  nav.setAttribute('aria-label', ui('navAria'));
 
   // ── Marca simples ──
   const logoLink = document.createElement('a');
   logoLink.href = '/index.html';
   logoLink.className =
     'inline-flex items-center justify-center text-white font-bold text-lg tracking-tight no-underline min-h-[44px] shrink-0 whitespace-nowrap';
-  logoLink.setAttribute('aria-label', 'CCS 2027 — Página Inicial');
+  logoLink.setAttribute('aria-label', ui('logoAria'));
   logoLink.innerHTML = '<span>CCS 2027</span>';
 
   // ── Desktop nav links pill + Barra de Progresso + Percentagem (Eco Mode OFF) ──
@@ -197,11 +216,14 @@ function renderNavbar(activePage, onToggleEco) {
   const desktopLinks = document.createElement('ul');
   desktopLinks.className = 'flex items-center gap-0.5 lg:gap-1 list-none m-0 p-0';
 
+  const navAnchorRefs = [];
+
   NAV_ITEMS.forEach(item => {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = item.href;
-    a.textContent = item.label;
+    a.dataset.navPage = item.page;
+    a.textContent = ui(`nav.${item.page}`);
     a.className = `ccs-nav-link px-2 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium transition-colors no-underline min-h-[44px] inline-flex items-center justify-center whitespace-nowrap ${
       activePage === item.page
         ? 'text-mint bg-white/10'
@@ -213,19 +235,43 @@ function renderNavbar(activePage, onToggleEco) {
     a.addEventListener('click', () => {
       document.body.style.overflow = '';
     });
+    navAnchorRefs.push(a);
     li.appendChild(a);
     desktopLinks.appendChild(li);
   });
+
+  // ── Controlos à direita do header (Idioma PT/EN + Eco Mode + Hamburger mobile) ──
+  const rightControls = document.createElement('div');
+  rightControls.className = 'flex items-center gap-2 shrink-0';
+
+  const langBtn = document.createElement('button');
+  langBtn.type = 'button';
+  langBtn.id = 'lang-toggle-btn';
+  langBtn.className =
+    'inline-flex items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-3 py-2 text-xs font-semibold text-white hover:border-mint/60 hover:bg-white/10 transition min-h-[44px] whitespace-nowrap cursor-pointer';
+  syncLangButton(langBtn, getLang());
+  langBtn.addEventListener('click', onToggleLang);
+
+  const ecoHeaderBtn = document.createElement('button');
+  ecoHeaderBtn.type = 'button';
+  ecoHeaderBtn.id = 'eco-mode-toggle-header';
+  ecoHeaderBtn.dataset.variant = 'header';
+  ecoHeaderBtn.setAttribute('role', 'switch');
+  ecoHeaderBtn.addEventListener('click', onToggleEco);
 
   // ── Mobile hamburger ──
   const hamburger = document.createElement('button');
   hamburger.type = 'button';
   hamburger.className =
     'md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-white hover:bg-white/10 transition cursor-pointer';
-  hamburger.setAttribute('aria-label', 'Abrir menu de navegação');
+  hamburger.setAttribute('aria-label', ui('openMenuAria'));
   hamburger.setAttribute('aria-expanded', 'false');
   hamburger.setAttribute('aria-controls', 'mobile-menu');
   hamburger.innerHTML = icon('menu', 'w-6 h-6');
+
+  rightControls.appendChild(langBtn);
+  rightControls.appendChild(ecoHeaderBtn);
+  rightControls.appendChild(hamburger);
 
   // ── Mobile drawer ──
   const drawer = document.createElement('div');
@@ -239,7 +285,7 @@ function renderNavbar(activePage, onToggleEco) {
   closeBtn.type = 'button';
   closeBtn.className =
     'absolute top-4 right-4 inline-flex items-center justify-center w-11 h-11 rounded-lg text-white hover:bg-white/10 transition cursor-pointer';
-  closeBtn.setAttribute('aria-label', 'Fechar menu de navegação');
+  closeBtn.setAttribute('aria-label', ui('closeMenuAria'));
   closeBtn.innerHTML = icon('x', 'w-6 h-6');
 
   const mobileLinks = document.createElement('ul');
@@ -249,7 +295,8 @@ function renderNavbar(activePage, onToggleEco) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = item.href;
-    a.textContent = item.label;
+    a.dataset.navPage = item.page;
+    a.textContent = ui(`nav.${item.page}`);
     a.className = `px-8 py-3 rounded-xl text-xl font-semibold no-underline min-h-[44px] inline-flex items-center justify-center ${
       activePage === item.page
         ? 'text-obsidian bg-mint'
@@ -261,6 +308,7 @@ function renderNavbar(activePage, onToggleEco) {
     a.addEventListener('click', () => {
       closeDrawer(false);
     });
+    navAnchorRefs.push(a);
     li.appendChild(a);
     mobileLinks.appendChild(li);
   });
@@ -324,11 +372,23 @@ function renderNavbar(activePage, onToggleEco) {
   // ── Assemble nav ──
   nav.appendChild(logoLink);
   nav.appendChild(desktopNavWrap);
-  nav.appendChild(hamburger);
+  nav.appendChild(rightControls);
 
   header.appendChild(nav);
 
-  return { header, drawer, ecoMobileBtn };
+  function syncNavbarLang(lang) {
+    nav.setAttribute('aria-label', ui('navAria', {}, lang));
+    logoLink.setAttribute('aria-label', ui('logoAria', {}, lang));
+    hamburger.setAttribute('aria-label', ui('openMenuAria', {}, lang));
+    closeBtn.setAttribute('aria-label', ui('closeMenuAria', {}, lang));
+    navAnchorRefs.forEach(a => {
+      const p = a.dataset.navPage;
+      if (p) a.textContent = ui(`nav.${p}`, {}, lang);
+    });
+    syncLangButton(langBtn, lang);
+  }
+
+  return { header, drawer, ecoHeaderBtn, ecoMobileBtn, langBtn, syncNavbarLang };
 }
 
 /**
@@ -347,68 +407,68 @@ function renderFooter(onToggleEco) {
           <div class="mb-4">
             <span class="text-white font-bold">CCS 2027</span>
           </div>
-          <p class="text-sm leading-relaxed mb-5">
-            9.ª Conferência Campus Sustentável — dois dias de encontro, partilha de experiências e ação climática em Lisboa.
+          <p data-footer-i18n="aboutText" class="text-sm leading-relaxed mb-5">
+            ${ui('footer.aboutText')}
           </p>
           <button type="button" id="eco-mode-toggle-desktop" data-variant="desktop" role="switch"></button>
         </div>
 
         <!-- Coluna 2: Ligações -->
         <div>
-          <h3 class="text-white font-semibold text-sm mb-4">Conferência</h3>
+          <h3 data-footer-i18n="conferenceTitle" class="text-white font-semibold text-sm mb-4">${ui('footer.conferenceTitle')}</h3>
           <ul class="space-y-2 list-none m-0 p-0">
-            <li><a href="/index.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Início</a></li>
-            <li><a href="/mapa.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Mapa da Conferência</a></li>
-            <li><a href="/programa.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Programa &amp; Meu Percurso</a></li>
-            <li><a href="/parcerias.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Parcerias &amp; Contactos</a></li>
-            <li><a href="/guia.html" class="text-sm text-white/60 hover:text-mint transition no-underline">Guia de Mobilidade</a></li>
-            <li><a href="/projetos.html" class="text-sm text-white/45 hover:text-mint transition no-underline">Arquivo de Projetos EcoCampus</a></li>
+            <li><a data-footer-i18n="linkHome" href="/index.html" class="text-sm text-white/60 hover:text-mint transition no-underline">${ui('footer.linkHome')}</a></li>
+            <li><a data-footer-i18n="linkMap" href="/mapa.html" class="text-sm text-white/60 hover:text-mint transition no-underline">${ui('footer.linkMap')}</a></li>
+            <li><a data-footer-i18n="linkProgram" href="/programa.html" class="text-sm text-white/60 hover:text-mint transition no-underline">${ui('footer.linkProgram')}</a></li>
+            <li><a data-footer-i18n="linkPartners" href="/parcerias.html" class="text-sm text-white/60 hover:text-mint transition no-underline">${ui('footer.linkPartners')}</a></li>
+            <li><a data-footer-i18n="linkGuide" href="/guia.html" class="text-sm text-white/60 hover:text-mint transition no-underline">${ui('footer.linkGuide')}</a></li>
+            <li><a data-footer-i18n="linkProjects" href="/projetos.html" class="text-sm text-white/45 hover:text-mint transition no-underline">${ui('footer.linkProjects')}</a></li>
           </ul>
         </div>
 
         <!-- Coluna 3: Institucional -->
         <div>
-          <h3 class="text-white font-semibold text-sm mb-4">Organização &amp; Parceiros</h3>
+          <h3 data-footer-i18n="orgTitle" class="text-white font-semibold text-sm mb-4">${ui('footer.orgTitle')}</h3>
           <ul class="space-y-2 list-none m-0 p-0 text-sm">
             <li>
               <a href="https://www.upl.pt/" target="_blank" rel="noopener noreferrer"
                 class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
-                <span>Universidade Politécnica de Lisboa</span>
+                <span data-footer-i18n="orgUpl">${ui('footer.orgUpl')}</span>
                 ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
               </a>
             </li>
             <li>
               <a href="https://www.redecampussustentavel.pt/" target="_blank" rel="noopener noreferrer"
                 class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
-                <span>Rede Campus Sustentável</span>
+                <span data-footer-i18n="orgRcs">${ui('footer.orgRcs')}</span>
                 ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
               </a>
             </li>
             <li>
               <a href="https://www.upl.pt/comunidade/sustentabilidade/eco-politecnico-de-lisboa" target="_blank" rel="noopener noreferrer"
                 class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
-                <span>Eco-Politécnico de Lisboa</span>
+                <span data-footer-i18n="orgEcoPl">${ui('footer.orgEcoPl')}</span>
                 ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
               </a>
             </li>
             <li>
               <a href="https://ecocampus.abaae.pt/" target="_blank" rel="noopener noreferrer"
                 class="text-sm text-white/60 hover:text-mint transition no-underline inline-flex items-center gap-1.5">
-                <span>Programa EcoCampus (ABAAE)</span>
+                <span data-footer-i18n="orgEcoCampus">${ui('footer.orgEcoCampus')}</span>
                 ${icon('external-link', 'w-3.5 h-3.5 shrink-0 opacity-70')}
               </a>
             </li>
           </ul>
           <a href="/parcerias.html"
             class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-mint hover:underline transition no-underline">
-            <span>Ver parceiros e contactos</span>
+            <span data-footer-i18n="viewPartners">${ui('footer.viewPartners')}</span>
             ${icon('arrow-right', 'w-3.5 h-3.5 shrink-0')}
           </a>
         </div>
       </div>
 
       <div class="mt-10 border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
-        <p>© 2027 CCS — Conferência Campus Sustentável · Lisboa.</p>
+        <p data-footer-i18n="copyright">${ui('footer.copyright')}</p>
         <!-- 3 botões invisíveis: substitua href="#" pelos URLs pretendidos -->
         <div class="flex items-center gap-2">
           <a href="https://www.instagram.com/lmo.martin/" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 1"
@@ -425,9 +485,9 @@ function renderFooter(onToggleEco) {
           </a>
         </div>
         <div class="flex flex-wrap items-center gap-4">
-          <a href="/privacidade.html#privacidade" class="text-white/60 hover:text-mint transition no-underline py-1">Política de Privacidade</a>
+          <a data-footer-i18n="privacy" href="/privacidade.html#privacidade" class="text-white/60 hover:text-mint transition no-underline py-1">${ui('footer.privacy')}</a>
           <span aria-hidden="true" class="text-white/25">·</span>
-          <a href="/privacidade.html#termos" class="text-white/60 hover:text-mint transition no-underline py-1">Termos de Utilização</a>
+          <a data-footer-i18n="terms" href="/privacidade.html#termos" class="text-white/60 hover:text-mint transition no-underline py-1">${ui('footer.terms')}</a>
         </div>
       </div>
 
@@ -445,7 +505,14 @@ function renderFooter(onToggleEco) {
     ecoFooterBtn.addEventListener('click', onToggleEco);
   }
 
-  return { footer, ecoFooterBtn };
+  function syncFooterLang(lang) {
+    footer.querySelectorAll('[data-footer-i18n]').forEach(el => {
+      const key = el.getAttribute('data-footer-i18n');
+      if (key) el.textContent = ui(`footer.${key}`, {}, lang);
+    });
+  }
+
+  return { footer, ecoFooterBtn, syncFooterLang };
 }
 
 const CURTAIN_LOADER_MARKUP = `
@@ -736,9 +803,7 @@ export function initLayout() {
 
     if (notify) {
       toast.show(
-        isEcoOn
-          ? 'Eco Mode ON — Modo leve ativo (animações reduzidas)'
-          : 'Eco Mode OFF — Motion Graphics e efeitos ativos',
+        isEcoOn ? ui('ecoOnToast') : ui('ecoOffToast'),
         isEcoOn
       );
     }
@@ -776,17 +841,37 @@ export function initLayout() {
     applyEcoState(nextMode, { persist: true, notify: true });
   }
 
-  const { header, drawer, ecoMobileBtn } = renderNavbar(
+  applyDocumentLanguage(getLang());
+  applyPageTranslations(getLang());
+
+  const skipLinkEl = renderSkipLink();
+  let syncNavbarLangFn = () => {};
+  let syncFooterLangFn = () => {};
+
+  function handleLangToggle() {
+    const nextLang = toggleLang();
+    skipLinkEl.textContent = ui('skipLink', {}, nextLang);
+    syncNavbarLangFn(nextLang);
+    syncFooterLangFn(nextLang);
+    syncEcoButtons(ecoToggleRefs, ecoMode === 'on');
+  }
+
+  const { header, drawer, ecoHeaderBtn, ecoMobileBtn, syncNavbarLang } = renderNavbar(
     activePage,
-    handleEcoToggle
+    handleEcoToggle,
+    handleLangToggle
   );
-  const { footer, ecoFooterBtn } = renderFooter(handleEcoToggle);
-  ecoToggleRefs = [ecoFooterBtn, ecoMobileBtn].filter(Boolean);
+  syncNavbarLangFn = syncNavbarLang;
+
+  const { footer, ecoFooterBtn, syncFooterLang } = renderFooter(handleEcoToggle);
+  syncFooterLangFn = syncFooterLang;
+
+  ecoToggleRefs = [ecoHeaderBtn, ecoFooterBtn, ecoMobileBtn].filter(Boolean);
   syncEcoButtons(ecoToggleRefs, ecoMode === 'on');
 
   // Ordem no DOM: skip-link -> header -> main -> footer -> drawer -> toast
   body.prepend(header);
-  body.prepend(renderSkipLink());
+  body.prepend(skipLinkEl);
 
   const main = document.querySelector('main') || document.querySelector('#main-content');
   if (main && main.nextSibling) {

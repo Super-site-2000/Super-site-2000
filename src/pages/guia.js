@@ -5,6 +5,13 @@
 import { initLayout } from '../components/layout.js';
 import { icon } from '../components/icons.js';
 import { animateNumberValue } from '../components/animations.js';
+import {
+  getLang,
+  onLangChange,
+  ui,
+  localizeTransportMode,
+  localizeChecklistItem,
+} from '../i18n/translations.js';
 
 initLayout();
 
@@ -102,14 +109,17 @@ const resultBadgeEl = document.getElementById('co2-result-badge');
 const comparisonBarsEl = document.getElementById('co2-comparison-bars');
 const presetBtns = document.querySelectorAll('.km-preset');
 
-function formatKg(val) {
-  return val.toFixed(2).replace('.', ',');
+function formatKg(val, lang = getLang()) {
+  const fixed = val.toFixed(2);
+  return lang === 'en' ? fixed : fixed.replace('.', ',');
 }
 
 function renderModeButtons() {
+  const lang = getLang();
   modeButtonsEl.innerHTML = '';
 
-  TRANSPORT_MODES.forEach(mode => {
+  TRANSPORT_MODES.forEach(rawMode => {
+    const mode = localizeTransportMode(rawMode, lang);
     const isSelected = mode.id === selectedModeId;
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -131,12 +141,13 @@ function renderModeButtons() {
   });
 }
 
-function updateCo2Estimator() {
+function updateCo2Estimator({ rebuildBars = false } = {}) {
+  const lang = getLang();
   const parsedKm = Number(distanceKm);
   const safeKm = Number.isFinite(parsedKm) ? Math.max(1, Math.min(300, Math.round(parsedKm))) : 12;
   distanceKm = safeKm;
   const roundTripKm = safeKm * 2;
-  roundtripLabelEl.textContent = `Ida e volta: ${roundTripKm} km`;
+  roundtripLabelEl.textContent = ui('guide.roundTrip', { km: roundTripKm }, lang);
 
   const selectedMode = TRANSPORT_MODES.find(m => m.id === selectedModeId) || TRANSPORT_MODES[2];
   const carMode = TRANSPORT_MODES[0];
@@ -149,8 +160,8 @@ function updateCo2Estimator() {
     element: resultValueEl,
     from: Number.isFinite(displayedCo2) ? displayedCo2 : selectedCo2,
     to: selectedCo2,
-    duration: 420,
-    format: val => `${formatKg(val)} kg CO₂`,
+    duration: rebuildBars ? 0 : 420,
+    format: val => `${formatKg(val, lang)} kg CO₂`,
   });
   displayedCo2 = selectedCo2;
 
@@ -159,13 +170,13 @@ function updateCo2Estimator() {
     resultValueEl.classList.add('text-crimson');
     resultBadgeEl.className =
       'rounded-lg border border-crimson/30 bg-blush px-3.5 py-2 text-xs font-semibold text-crimson flex items-center gap-2';
-    resultBadgeEl.innerHTML = `${icon('alert-triangle', 'w-4 h-4 shrink-0')} <span>Emissão elevada: considere Metro, Comboio ou Carris</span>`;
+    resultBadgeEl.innerHTML = `${icon('alert-triangle', 'w-4 h-4 shrink-0')} <span>${ui('guide.highImpactBadge', {}, lang)}</span>`;
   } else {
     resultValueEl.classList.remove('text-crimson');
     resultValueEl.classList.add('text-forest');
     resultBadgeEl.className =
       'rounded-lg bg-mint px-3.5 py-2 text-xs font-bold text-obsidian flex items-center gap-2';
-    resultBadgeEl.innerHTML = `${icon('check-circle', 'w-4 h-4 shrink-0')} <span>Poupa ${formatKg(savings)} kg CO₂ face ao automóvel</span>`;
+    resultBadgeEl.innerHTML = `${icon('check-circle', 'w-4 h-4 shrink-0')} <span>${ui('guide.savingsBadge', { kg: formatKg(savings, lang) }, lang)}</span>`;
   }
 
   // Preset active highlight
@@ -181,9 +192,10 @@ function updateCo2Estimator() {
   });
 
   // Render or update comparison bars in place so CSS width transitions animate smoothly
-  if (comparisonBarsEl.children.length !== TRANSPORT_MODES.length) {
+  if (rebuildBars || comparisonBarsEl.children.length !== TRANSPORT_MODES.length) {
     comparisonBarsEl.innerHTML = '';
-    TRANSPORT_MODES.forEach(mode => {
+    TRANSPORT_MODES.forEach(rawMode => {
+      const mode = localizeTransportMode(rawMode, lang);
       const row = document.createElement('div');
       row.setAttribute('data-mode-row', mode.id);
       const valueColor = mode.isHighImpact ? 'text-crimson' : 'text-forest';
@@ -192,14 +204,14 @@ function updateCo2Estimator() {
           <span class="inline-flex items-center gap-1.5 font-semibold text-obsidian">
             ${icon(mode.iconName, `w-3.5 h-3.5 shrink-0 ${valueColor}`)}
             <span>${mode.label}</span>
-            <span class="mode-selected-tag hidden rounded bg-lavender px-1.5 py-0.5 text-[10px] font-bold text-forest uppercase">Selecionado</span>
+            <span class="mode-selected-tag hidden rounded bg-lavender px-1.5 py-0.5 text-[10px] font-bold text-forest uppercase">${ui('guide.selectedTag', {}, lang)}</span>
           </span>
           <span class="mode-kg-value font-bold ${valueColor}"></span>
         </div>
         <div class="h-3 w-full overflow-hidden rounded-full bg-white border border-[rgba(6,7,14,0.1)]">
           ${
             mode.factor === 0
-              ? '<div class="h-full w-full bg-mint/40 flex items-center px-2 text-[9px] font-bold text-obsidian uppercase tracking-wider">Zero emissões</div>'
+              ? `<div class="h-full w-full bg-mint/40 flex items-center px-2 text-[9px] font-bold text-obsidian uppercase tracking-wider">${ui('guide.zeroEmissions', {}, lang)}</div>`
               : `<div class="mode-bar-fill h-full rounded-full ${mode.barClass} transition-all duration-300" style="width: 0%;"></div>`
           }
         </div>
@@ -221,7 +233,7 @@ function updateCo2Estimator() {
     if (selectedTag) selectedTag.classList.toggle('hidden', !isSelected);
 
     const kgEl = row.querySelector('.mode-kg-value');
-    if (kgEl) kgEl.textContent = `${formatKg(kg)} kg CO₂`;
+    if (kgEl) kgEl.textContent = `${formatKg(kg, lang)} kg CO₂`;
 
     const fillEl = row.querySelector('.mode-bar-fill');
     if (fillEl) fillEl.style.width = `${barWidth}%`;
@@ -299,11 +311,12 @@ function saveChecklist() {
 }
 
 function updateChecklistProgress() {
+  const lang = getLang();
   const total = CHECKLIST_ITEMS.length;
   const done = checkedIds.size;
   const pct = Math.round((done / total) * 100);
 
-  checklistStatusEl.textContent = `${done} de ${total} ações concluídas (${pct}%)`;
+  checklistStatusEl.textContent = ui('guide.checklistStatus', { done, total, pct }, lang);
   checklistBarEl.setAttribute('aria-valuenow', String(pct));
   checklistFillEl.style.width = `${pct}%`;
 
@@ -336,9 +349,11 @@ function applyChecklistItemStyle(li, isChecked) {
 }
 
 function renderChecklist() {
+  const lang = getLang();
   checklistListEl.innerHTML = '';
 
-  CHECKLIST_ITEMS.forEach(item => {
+  CHECKLIST_ITEMS.forEach(rawItem => {
+    const item = localizeChecklistItem(rawItem, lang);
     const isChecked = checkedIds.has(item.id);
     const li = document.createElement('li');
 
@@ -394,3 +409,9 @@ checklistResetBtn.addEventListener('click', () => {
 renderModeButtons();
 updateCo2Estimator();
 renderChecklist();
+
+onLangChange(() => {
+  renderModeButtons();
+  updateCo2Estimator({ rebuildBars: true });
+  renderChecklist();
+});
